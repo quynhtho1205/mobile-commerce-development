@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "ga-bongcai",
+  "name": "Gà xào bông cải",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "bongcai",
+    "qty": 0.5,
+    "unit": "cây"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Cắt gà miếng vừa ăn, ướp nước mắm và tiêu 10 phút.",
+   "Xào gà chín hẳn, cho cà rốt vào trước.",
+   "Thêm bông cải, đảo thêm 3 phút rồi nêm lại."
+  ]
+ },
+ {
+  "id": "chao-ga",
+  "name": "Cháo gà",
+  "meals": "STC",
+  "minutes": 45,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "gao",
+    "qty": 50.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Luộc gà chín hẳn, vớt ra xé nhỏ.",
+   "Nấu gạo với nước luộc gà đến khi nhừ.",
+   "Cho gà vào, nêm vừa ăn."
+  ]
+ },
+ {
+  "id": "canh-kimchi",
+  "name": "Canh kimchi đậu hũ",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món nước",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "kimchi",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "dauhu",
+    "qty": 0.5,
+    "unit": "miếng"
+   },
+   {
+    "food": "heo",
+    "qty": 75.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Xào thịt với kimchi 3 phút.",
+   "Thêm nước, nấu sôi 10 phút.",
+   "Cho đậu hũ vào, nấu thêm 3 phút."
+  ]
+ },
+ {
+  "id": "trung-cachua",
+  "name": "Trứng chiên cà chua",
+  "meals": "STC",
+  "minutes": 15,
+  "kind": "Chiên, nướng",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Xào cà chua cho mềm.",
+   "Đánh trứng, đổ vào chảo.",
+   "Đảo nhẹ đến khi trứng chín."
+  ]
+ },
+ {
+  "id": "raumuong-toi",
+  "name": "Rau muống xào tỏi",
+  "meals": "TC",
+  "minutes": 10,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "raumuong",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "toi",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Nhặt và rửa rau.",
+   "Phi thơm tỏi.",
+   "Xào lửa lớn 2 đến 3 phút, nêm vừa ăn."
+  ]
+ },
+ {
+  "id": "tom-rim",
+  "name": "Tôm rim nước mắm",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "tom",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Phi thơm hành.",
+   "Cho tôm vào đảo đến khi chín.",
+   "Thêm nước mắm, đường, rim đến khi sánh."
+  ]
+ },
+ {
+  "id": "comchien-trung",
+  "name": "Cơm chiên trứng cà rốt",
+  "meals": "STC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Dùng cơm nguội, hoặc nấu cơm trước.",
+   "Xào cà rốt cắt hạt lựu.",
+   "Cho cơm và trứng vào, đảo tơi."
+  ]
+ },
+ {
+  "id": "dauhu-sotca",
+  "name": "Đậu hũ sốt cà",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "dauhu",
+    "qty": 1.0,
+    "unit": "miếng"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Chiên vàng đậu hũ.",
+   "Nấu cà chua thành sốt.",
+   "Cho đậu vào rim 5 phút."
+  ]
+ },
+ {
+  "id": "thitkho-trung",
+  "name": "Thịt kho trứng",
+  "meals": "TC",
+  "minutes": 60,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "heo",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Ướp thịt với nước mắm và đường.",
+   "Xào săn thịt, thêm nước.",
+   "Cho trứng luộc vào, kho nhỏ lửa đến khi thịt mềm."
+  ]
+ },
+ {
+  "id": "yenmach-chuoi",
+  "name": "Yến mạch chuối sữa",
+  "meals": "S",
+  "minutes": 5,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "yenmach",
+    "qty": 40.0,
+    "unit": "g"
+   },
+   {
+    "food": "sua",
+    "qty": 200.0,
+    "unit": "ml"
+   },
+   {
+    "food": "chuoi",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Nấu yến mạch với sữa 3 phút.",
+   "Cắt chuối cho lên trên."
+  ]
+ },
+ {
+  "id": "ga-khongdau",
+  "name": "Gà chiên không dầu",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "Nồi chiên không dầu",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 200.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Ướp gà với muối, tiêu, tỏi 10 phút.",
+   "Chiên không dầu, lật mặt giữa chừng.",
+   "Cắt chỗ dày nhất để kiểm tra gà đã chín hẳn."
+  ]
+ },
+ {
+  "id": "ga-khogung",
+  "name": "Gà kho gừng cay",
+  "meals": "TC",
+  "minutes": 40,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": true,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 180.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Ướp gà với nước mắm, gừng, ớt.",
+   "Xào săn gà.",
+   "Thêm nước, kho nhỏ lửa đến khi chín mềm."
+  ]
+ },
+ {
+  "id": "canh-raumuong-tom",
+  "name": "Canh rau muống nấu tôm",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "raumuong",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "tom",
+    "qty": 60.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Giã sơ tôm, xào thơm.",
+   "Thêm nước, nấu sôi.",
+   "Cho rau vào, sôi lại là tắt bếp."
+  ]
+ },
+ {
+  "id": "cahoi-bongcai",
+  "name": "Cá hồi áp chảo bông cải",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ca",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "bongcai",
+    "qty": 0.5,
+    "unit": "cây"
+   }
+  ],
+  "steps": [
+   "Thấm khô cá, rắc muối tiêu.",
+   "Áp chảo mặt da trước, lật mặt đến khi chín.",
+   "Luộc bông cải ăn kèm."
+  ]
+ },
+ {
+  "id": "cahoi-nuong",
+  "name": "Cá hồi nướng cà rốt",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "Lò nướng",
+  "ingredients": [
+   {
+    "food": "ca",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Cắt cà rốt, xếp dưới cá.",
+   "Nướng đến khi cá chín đều.",
+   "Nêm lại rồi dọn ra."
+  ]
+ },
+ {
+  "id": "canh-trung",
+  "name": "Canh trứng cà chua",
+  "meals": "STC",
+  "minutes": 15,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Xào cà chua cho ra màu.",
+   "Thêm nước, nấu sôi.",
+   "Rót trứng đã đánh vào, khuấy nhẹ."
+  ]
+ },
+ {
+  "id": "heo-carot",
+  "name": "Thịt heo xào cà rốt",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "heo",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thái mỏng thịt, ướp nước mắm.",
+   "Xào thịt chín, để riêng.",
+   "Xào cà rốt và hành, trộn thịt vào."
+  ]
+ },
+ {
+  "id": "comchien-kimchi",
+  "name": "Cơm chiên kimchi",
+  "meals": "STC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "kimchi",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Dùng cơm nguội, hoặc nấu cơm trước.",
+   "Xào kimchi cho thơm.",
+   "Cho cơm vào đảo đều, thêm trứng chiên."
+  ]
+ },
+ {
+  "id": "dauhu-kimchi",
+  "name": "Đậu hũ xào kimchi",
+  "meals": "TC",
+  "minutes": 15,
+  "kind": "Món xào",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "dauhu",
+    "qty": 1.0,
+    "unit": "miếng"
+   },
+   {
+    "food": "kimchi",
+    "qty": 80.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Áp chảo đậu hũ.",
+   "Xào kimchi 3 phút.",
+   "Trộn đều, rắc mè nếu có."
+  ]
+ },
+ {
+  "id": "chao-yenmach",
+  "name": "Cháo yến mạch trứng",
+  "meals": "S",
+  "minutes": 10,
+  "kind": "Món nước",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "yenmach",
+    "qty": 40.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Nấu yến mạch với nước 5 phút.",
+   "Đánh trứng vào, khuấy đến khi chín."
+  ]
+ },
+ {
+  "id": "tom-bongcai",
+  "name": "Tôm xào bông cải",
+  "meals": "TC",
+  "minutes": 15,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "tom",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "bongcai",
+    "qty": 0.5,
+    "unit": "cây"
+   }
+  ],
+  "steps": [
+   "Xào tôm chín, để riêng.",
+   "Xào bông cải với tỏi.",
+   "Trộn tôm vào, nêm lại."
+  ]
+ },
+ {
+  "id": "sinhto-chuoi",
+  "name": "Sinh tố chuối sữa",
+  "meals": "S",
+  "minutes": 5,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "chuoi",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "sua",
+    "qty": 200.0,
+    "unit": "ml"
+   }
+  ],
+  "steps": [
+   "Cắt chuối.",
+   "Xay cùng sữa đến khi mịn."
+  ]
+ },
+ {
+  "id": "bo-hanhtay",
+  "name": "Bò xào hành tây",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 1.0,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thái mỏng bò, ướp tiêu và tỏi.",
+   "Xào bò lửa lớn vừa chín tới, để riêng.",
+   "Xào hành tây, trộn bò vào."
+  ]
+ },
+ {
+  "id": "bo-khoaitay",
+  "name": "Bò xào khoai tây ớt chuông",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Món xào",
+  "cuisine": "Âu",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "khoaitay",
+    "qty": 1.0,
+    "unit": "củ"
+   },
+   {
+    "food": "otchuong",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Cắt khoai que, chiên vàng.",
+   "Xào bò lửa lớn, để riêng.",
+   "Xào ớt chuông, cho khoai và bò vào đảo đều."
+  ]
+ },
+ {
+  "id": "canh-khoaitay",
+  "name": "Canh khoai tây cà rốt",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "khoaitay",
+    "qty": 1.0,
+    "unit": "củ"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   },
+   {
+    "food": "heo",
+    "qty": 100.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Hầm thịt với nước 15 phút.",
+   "Cho khoai và cà rốt vào.",
+   "Nấu đến khi mềm, nêm vừa ăn."
+  ]
+ },
+ {
+  "id": "canhcai-thitbam",
+  "name": "Canh cải thịt bằm",
+  "meals": "TC",
+  "minutes": 15,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "caingot",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "heoxay",
+    "qty": 60.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Xào sơ thịt bằm.",
+   "Thêm nước, nấu sôi 5 phút.",
+   "Cho cải vào, sôi lại là tắt bếp."
+  ]
+ },
+ {
+  "id": "nam-dauhu",
+  "name": "Nấm kho đậu hũ",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "nam",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "dauhu",
+    "qty": 1.0,
+    "unit": "miếng"
+   }
+  ],
+  "steps": [
+   "Chiên vàng đậu hũ.",
+   "Cho nấm vào đảo với nước tương.",
+   "Rim nhỏ lửa 10 phút."
+  ]
+ },
+ {
+  "id": "bapcai-xao",
+  "name": "Bắp cải xào cà chua",
+  "meals": "TC",
+  "minutes": 15,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bapcai",
+    "qty": 0.25,
+    "unit": "cây"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Thái sợi bắp cải.",
+   "Xào cà chua cho ra nước.",
+   "Cho bắp cải vào, đảo đến khi vừa mềm."
+  ]
+ },
+ {
+  "id": "mi-trung",
+  "name": "Mì trứng rau cải",
+  "meals": "STC",
+  "minutes": 10,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "mi",
+    "qty": 1.0,
+    "unit": "gói"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "caingot",
+    "qty": 80.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Nấu sôi nước, cho rau vào trần.",
+   "Cho mì vào nấu 3 phút.",
+   "Đập trứng vào, đậy nắp đến khi chín."
+  ]
+ },
+ {
+  "id": "salad",
+  "name": "Salad dưa leo trứng",
+  "meals": "SC",
+  "minutes": 15,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "xalach",
+    "qty": 0.5,
+    "unit": "cây"
+   },
+   {
+    "food": "duachuot",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Luộc trứng chín, cắt múi.",
+   "Rửa và cắt rau.",
+   "Trộn với dầu, chanh và chút muối."
+  ]
+ },
+ {
+  "id": "banhmi-trung",
+  "name": "Bánh mì trứng phô mai",
+  "meals": "S",
+  "minutes": 10,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "banhmi",
+    "qty": 0.25,
+    "unit": "gói"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "phomai",
+    "qty": 0.25,
+    "unit": "gói"
+   }
+  ],
+  "steps": [
+   "Chiên trứng.",
+   "Nướng bánh cho giòn.",
+   "Kẹp trứng và phô mai vào bánh."
+  ]
+ },
+ {
+  "id": "suachua-traicay",
+  "name": "Sữa chua trái cây",
+  "meals": "S",
+  "minutes": 5,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "suachua",
+    "qty": 1.0,
+    "unit": "hộp"
+   },
+   {
+    "food": "chuoi",
+    "qty": 0.5,
+    "unit": "quả"
+   },
+   {
+    "food": "tao",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Cắt nhỏ trái cây.",
+   "Trộn với sữa chua, ăn lạnh."
+  ]
+ },
+ {
+  "id": "bun-bo",
+  "name": "Bún bò xào",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bun",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "bo",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "duachuot",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Trần bún, để ráo.",
+   "Xào bò lửa lớn với tỏi.",
+   "Bày bún, dưa leo, bò, chan nước mắm pha."
+  ]
+ }
+]

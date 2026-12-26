@@ -1,0 +1,955 @@
+{
+ "note": "Mốc của thịt, cá, trứng dựa theo FoodSafety.gov; các món khác là số tạm của nhóm. 0 nghĩa là không có mốc riêng cho nơi cất đó.",
+ "foods": [
+  {
+   "id": "ga",
+   "name": "Thịt gà",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    2,
+    270,
+    0
+   ],
+   "icon": "ga",
+   "pack": 500,
+   "tags": [
+    "meat"
+   ],
+   "aliases": [
+    "gà",
+    "ức gà",
+    "đùi gà",
+    "cánh gà",
+    "gà ta",
+    "chicken"
+   ]
+  },
+  {
+   "id": "heo",
+   "name": "Thịt heo",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    4,
+    120,
+    0
+   ],
+   "icon": "heo",
+   "pack": 500,
+   "tags": [
+    "meat",
+    "pork"
+   ],
+   "aliases": [
+    "heo",
+    "lợn",
+    "thịt lợn",
+    "ba chỉ",
+    "ba rọi",
+    "sườn",
+    "sườn heo",
+    "nạc dăm",
+    "pork"
+   ]
+  },
+  {
+   "id": "heoxay",
+   "name": "Thịt heo xay",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    2,
+    90,
+    0
+   ],
+   "icon": "heo",
+   "pack": 300,
+   "tags": [
+    "meat",
+    "pork"
+   ],
+   "aliases": [
+    "thịt xay",
+    "heo xay",
+    "thịt lợn xay",
+    "thịt băm"
+   ]
+  },
+  {
+   "id": "bo",
+   "name": "Thịt bò",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    4,
+    180,
+    0
+   ],
+   "icon": "bo",
+   "pack": 300,
+   "tags": [
+    "meat"
+   ],
+   "aliases": [
+    "bò",
+    "bắp bò",
+    "bò phi lê",
+    "thăn bò",
+    "beef"
+   ]
+  },
+  {
+   "id": "ca",
+   "name": "Cá hồi",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    2,
+    60,
+    0
+   ],
+   "icon": "ca",
+   "pack": 300,
+   "tags": [
+    "fish"
+   ],
+   "aliases": [
+    "salmon",
+    "phi lê cá hồi"
+   ]
+  },
+  {
+   "id": "tom",
+   "name": "Tôm",
+   "category": 0,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    2,
+    90,
+    0
+   ],
+   "icon": "tom",
+   "pack": 300,
+   "tags": [
+    "shellfish"
+   ],
+   "aliases": [
+    "tôm sú",
+    "tôm thẻ",
+    "tép",
+    "shrimp"
+   ]
+  },
+  {
+   "id": "xucxich",
+   "name": "Xúc xích",
+   "category": 0,
+   "unit": "gói",
+   "place": 0,
+   "days": [
+    7,
+    60,
+    0
+   ],
+   "icon": "xx",
+   "pack": 1,
+   "tags": [
+    "meat",
+    "pork"
+   ],
+   "aliases": [
+    "lạp xưởng",
+    "sausage"
+   ]
+  },
+  {
+   "id": "trung",
+   "name": "Trứng",
+   "category": 2,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    28,
+    0,
+    0
+   ],
+   "icon": "trung",
+   "pack": 10,
+   "tags": [
+    "egg"
+   ],
+   "aliases": [
+    "trứng gà",
+    "trứng vịt",
+    "hột gà",
+    "hột vịt",
+    "egg",
+    "eggs"
+   ]
+  },
+  {
+   "id": "sua",
+   "name": "Sữa tươi",
+   "category": 2,
+   "unit": "ml",
+   "place": 0,
+   "days": [
+    7,
+    0,
+    0
+   ],
+   "icon": "sua",
+   "pack": 1000,
+   "tags": [
+    "milk"
+   ],
+   "aliases": [
+    "sữa",
+    "milk"
+   ]
+  },
+  {
+   "id": "suachua",
+   "name": "Sữa chua",
+   "category": 2,
+   "unit": "hộp",
+   "place": 0,
+   "days": [
+    14,
+    60,
+    0
+   ],
+   "icon": "sc",
+   "pack": 4,
+   "tags": [
+    "milk"
+   ],
+   "aliases": [
+    "yaourt",
+    "yogurt"
+   ]
+  },
+  {
+   "id": "phomai",
+   "name": "Phô mai",
+   "category": 2,
+   "unit": "gói",
+   "place": 0,
+   "days": [
+    21,
+    120,
+    0
+   ],
+   "icon": "pm",
+   "pack": 1,
+   "tags": [
+    "milk"
+   ],
+   "aliases": [
+    "cheese",
+    "phô mai lát"
+   ]
+  },
+  {
+   "id": "raumuong",
+   "name": "Rau muống",
+   "category": 1,
+   "unit": "bó",
+   "place": 0,
+   "days": [
+    4,
+    0,
+    0
+   ],
+   "icon": "rm",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "rau muống xanh"
+   ]
+  },
+  {
+   "id": "caingot",
+   "name": "Cải ngọt",
+   "category": 1,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    4,
+    0,
+    0
+   ],
+   "icon": "rm",
+   "pack": 400,
+   "tags": [],
+   "aliases": [
+    "cải",
+    "rau cải",
+    "cải xanh",
+    "cải thìa",
+    "cải bẹ"
+   ]
+  },
+  {
+   "id": "xalach",
+   "name": "Xà lách",
+   "category": 1,
+   "unit": "cây",
+   "place": 0,
+   "days": [
+    5,
+    0,
+    0
+   ],
+   "icon": "bcx",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "rau xà lách",
+    "lettuce"
+   ]
+  },
+  {
+   "id": "bongcai",
+   "name": "Bông cải xanh",
+   "category": 1,
+   "unit": "cây",
+   "place": 0,
+   "days": [
+    5,
+    240,
+    0
+   ],
+   "icon": "bc",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "bông cải",
+    "súp lơ",
+    "súp lơ xanh",
+    "broccoli"
+   ]
+  },
+  {
+   "id": "bapcai",
+   "name": "Bắp cải",
+   "category": 1,
+   "unit": "cây",
+   "place": 0,
+   "days": [
+    14,
+    0,
+    0
+   ],
+   "icon": "bcx",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "cải bắp",
+    "cải thảo",
+    "cabbage"
+   ]
+  },
+  {
+   "id": "carot",
+   "name": "Cà rốt",
+   "category": 1,
+   "unit": "củ",
+   "place": 0,
+   "days": [
+    14,
+    240,
+    0
+   ],
+   "icon": "cr",
+   "pack": 3,
+   "tags": [],
+   "aliases": [
+    "carrot"
+   ]
+  },
+  {
+   "id": "cachua",
+   "name": "Cà chua",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    6,
+    60,
+    0
+   ],
+   "icon": "cc",
+   "pack": 5,
+   "tags": [],
+   "aliases": [
+    "tomato"
+   ]
+  },
+  {
+   "id": "khoaitay",
+   "name": "Khoai tây",
+   "category": 1,
+   "unit": "củ",
+   "place": 2,
+   "days": [
+    21,
+    0,
+    21
+   ],
+   "icon": "kt",
+   "pack": 4,
+   "tags": [],
+   "aliases": [
+    "khoai",
+    "potato"
+   ]
+  },
+  {
+   "id": "duachuot",
+   "name": "Dưa leo",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    6,
+    0,
+    0
+   ],
+   "icon": "dl",
+   "pack": 3,
+   "tags": [],
+   "aliases": [
+    "dưa chuột",
+    "cucumber"
+   ]
+  },
+  {
+   "id": "bixanh",
+   "name": "Bí xanh",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    7,
+    0,
+    0
+   ],
+   "icon": "dl",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "bí đao",
+    "bí"
+   ]
+  },
+  {
+   "id": "nam",
+   "name": "Nấm rơm",
+   "category": 1,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    4,
+    120,
+    0
+   ],
+   "icon": "nam",
+   "pack": 200,
+   "tags": [],
+   "aliases": [
+    "nấm",
+    "nấm kim châm",
+    "nấm hương",
+    "nấm đùi gà",
+    "mushroom"
+   ]
+  },
+  {
+   "id": "otchuong",
+   "name": "Ớt chuông",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    8,
+    120,
+    0
+   ],
+   "icon": "ot",
+   "pack": 2,
+   "tags": [],
+   "aliases": [
+    "ớt đà lạt",
+    "bell pepper"
+   ]
+  },
+  {
+   "id": "hanhtay",
+   "name": "Hành tây",
+   "category": 1,
+   "unit": "củ",
+   "place": 2,
+   "days": [
+    20,
+    90,
+    20
+   ],
+   "icon": "ht",
+   "pack": 3,
+   "tags": [],
+   "aliases": [
+    "onion"
+   ]
+  },
+  {
+   "id": "toi",
+   "name": "Tỏi",
+   "category": 1,
+   "unit": "củ",
+   "place": 2,
+   "days": [
+    60,
+    120,
+    60
+   ],
+   "icon": "toi",
+   "pack": 5,
+   "tags": [],
+   "aliases": [
+    "garlic"
+   ]
+  },
+  {
+   "id": "chuoi",
+   "name": "Chuối",
+   "category": 1,
+   "unit": "quả",
+   "place": 2,
+   "days": [
+    5,
+    60,
+    5
+   ],
+   "icon": "ch",
+   "pack": 6,
+   "tags": [],
+   "aliases": [
+    "banana"
+   ]
+  },
+  {
+   "id": "tao",
+   "name": "Táo",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    28,
+    0,
+    10
+   ],
+   "icon": "tao",
+   "pack": 4,
+   "tags": [],
+   "aliases": [
+    "apple"
+   ]
+  },
+  {
+   "id": "cam",
+   "name": "Cam",
+   "category": 1,
+   "unit": "quả",
+   "place": 0,
+   "days": [
+    21,
+    0,
+    7
+   ],
+   "icon": "cam",
+   "pack": 5,
+   "tags": [],
+   "aliases": [
+    "orange"
+   ]
+  },
+  {
+   "id": "dauhu",
+   "name": "Đậu hũ",
+   "category": 4,
+   "unit": "miếng",
+   "place": 0,
+   "days": [
+    5,
+    60,
+    0
+   ],
+   "icon": "dh",
+   "pack": 2,
+   "tags": [
+    "soy"
+   ],
+   "aliases": [
+    "đậu phụ",
+    "tàu hũ",
+    "tofu"
+   ]
+  },
+  {
+   "id": "kimchi",
+   "name": "Kimchi",
+   "category": 4,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    30,
+    0,
+    0
+   ],
+   "icon": "kc",
+   "pack": 500,
+   "tags": [
+    "fish",
+    "shellfish"
+   ],
+   "aliases": [
+    "kim chi"
+   ]
+  },
+  {
+   "id": "gao",
+   "name": "Gạo",
+   "category": 3,
+   "unit": "g",
+   "place": 2,
+   "days": [
+    180,
+    180,
+    180
+   ],
+   "icon": "gao",
+   "pack": 2000,
+   "tags": [],
+   "aliases": [
+    "gạo thơm",
+    "gạo st25",
+    "rice"
+   ]
+  },
+  {
+   "id": "mi",
+   "name": "Mì gói",
+   "category": 3,
+   "unit": "gói",
+   "place": 2,
+   "days": [
+    150,
+    150,
+    150
+   ],
+   "icon": "mi",
+   "pack": 5,
+   "tags": [],
+   "aliases": [
+    "mì",
+    "mì ăn liền",
+    "mì tôm",
+    "noodle"
+   ]
+  },
+  {
+   "id": "bun",
+   "name": "Bún tươi",
+   "category": 4,
+   "unit": "g",
+   "place": 0,
+   "days": [
+    2,
+    0,
+    1
+   ],
+   "icon": "mi",
+   "pack": 500,
+   "tags": [],
+   "aliases": [
+    "bún",
+    "phở",
+    "bánh phở"
+   ]
+  },
+  {
+   "id": "yenmach",
+   "name": "Yến mạch",
+   "category": 3,
+   "unit": "g",
+   "place": 2,
+   "days": [
+    180,
+    180,
+    180
+   ],
+   "icon": "ym",
+   "pack": 500,
+   "tags": [],
+   "aliases": [
+    "oat",
+    "oats"
+   ]
+  },
+  {
+   "id": "banhmi",
+   "name": "Bánh mì",
+   "category": 4,
+   "unit": "gói",
+   "place": 2,
+   "days": [
+    7,
+    60,
+    3
+   ],
+   "icon": "bm",
+   "pack": 1,
+   "tags": [],
+   "aliases": [
+    "bánh mì sandwich",
+    "bread"
+   ]
+  }
+ ],
+ "iconAliases": [
+  {
+   "icon": "chanh",
+   "category": 1,
+   "names": [
+    "chanh",
+    "tắc"
+   ]
+  },
+  {
+   "icon": "ot",
+   "category": 1,
+   "names": [
+    "ớt"
+   ]
+  },
+  {
+   "icon": "toi",
+   "category": 1,
+   "names": [
+    "gừng"
+   ]
+  },
+  {
+   "icon": "la",
+   "category": 1,
+   "names": [
+    "hành lá",
+    "ngò",
+    "rau thơm",
+    "rau dền",
+    "mồng tơi",
+    "rau"
+   ]
+  },
+  {
+   "icon": "bap",
+   "category": 1,
+   "names": [
+    "bắp",
+    "ngô"
+   ]
+  },
+  {
+   "icon": "dua",
+   "category": 1,
+   "names": [
+    "dưa hấu",
+    "thanh long",
+    "dưa lưới"
+   ]
+  },
+  {
+   "icon": "nho",
+   "category": 1,
+   "names": [
+    "nho",
+    "dâu",
+    "việt quất",
+    "cherry"
+   ]
+  },
+  {
+   "icon": "qbo",
+   "category": 1,
+   "names": [
+    "bơ",
+    "quả bơ",
+    "trái bơ"
+   ]
+  },
+  {
+   "icon": "tao",
+   "category": 1,
+   "names": [
+    "lê",
+    "đào",
+    "mận",
+    "lựu"
+   ]
+  },
+  {
+   "icon": "cam",
+   "category": 1,
+   "names": [
+    "quýt",
+    "bưởi",
+    "xoài",
+    "đu đủ"
+   ]
+  },
+  {
+   "icon": "ht",
+   "category": 1,
+   "names": [
+    "hành",
+    "hành tím"
+   ]
+  },
+  {
+   "icon": "kt",
+   "category": 1,
+   "names": [
+    "khoai lang",
+    "khoai môn"
+   ]
+  },
+  {
+   "icon": "dl",
+   "category": 1,
+   "names": [
+    "bầu",
+    "mướp",
+    "khổ qua",
+    "cà tím",
+    "đậu bắp"
+   ]
+  },
+  {
+   "icon": "chai",
+   "category": 4,
+   "names": [
+    "nước mắm",
+    "nước tương",
+    "tương ớt",
+    "tương cà",
+    "dầu ăn",
+    "dầu hào",
+    "nước ngọt",
+    "nước ép",
+    "bia",
+    "mật ong"
+   ]
+  },
+  {
+   "icon": "gao",
+   "category": 3,
+   "names": [
+    "nếp",
+    "bột",
+    "đường"
+   ]
+  },
+  {
+   "icon": "ca",
+   "category": 0,
+   "names": [
+    "cá",
+    "cá thu",
+    "cá basa",
+    "cá ngừ",
+    "cá lóc",
+    "cá viên",
+    "chả cá",
+    "mực"
+   ]
+  },
+  {
+   "icon": "tom",
+   "category": 0,
+   "names": [
+    "cua",
+    "ghẹ",
+    "tôm khô"
+   ]
+  },
+  {
+   "icon": "bo",
+   "category": 0,
+   "names": [
+    "vịt",
+    "thịt vịt",
+    "bò viên"
+   ]
+  },
+  {
+   "icon": "heo",
+   "category": 0,
+   "names": [
+    "thịt",
+    "giò",
+    "chả",
+    "chả lụa"
+   ]
+  },
+  {
+   "icon": "trung",
+   "category": 2,
+   "names": [
+    "trứng cút"
+   ]
+  },
+  {
+   "icon": "sua",
+   "category": 2,
+   "names": [
+    "sữa đặc",
+    "sữa hạt",
+    "sữa đậu nành"
+   ]
+  },
+  {
+   "icon": "pm",
+   "category": 2,
+   "names": [
+    "bơ lạt",
+    "bơ thực vật"
+   ]
+  },
+  {
+   "icon": "kc",
+   "category": 4,
+   "names": [
+    "dưa chua",
+    "dưa cải"
+   ]
+  },
+  {
+   "icon": "ym",
+   "category": 3,
+   "names": [
+    "ngũ cốc",
+    "granola",
+    "cà phê",
+    "hạt"
+   ]
+  }
+ ]
+}

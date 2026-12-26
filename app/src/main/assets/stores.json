@@ -1,0 +1,508 @@
+{
+ "sample": true,
+ "updated": "2026-12-26",
+ "note": "Cửa hàng, vị trí và giá đều là số mẫu do nhóm đặt ra. Thay file này khi có giá thật.",
+ "center": {
+  "name": "Trường Đại học Kinh tế, Luật",
+  "lat": 10.8703,
+  "lng": 106.7781
+ },
+ "stores": [
+  {
+   "id": "sieuthi",
+   "name": "Siêu thị Lá Xanh",
+   "lat": 10.8712,
+   "lng": 106.7789,
+   "delivers": true,
+   "fee": 18000,
+   "prices": {
+    "ga": {
+     "qty": 500,
+     "price": 43500
+    },
+    "heo": {
+     "qty": 500,
+     "price": 70500
+    },
+    "heoxay": {
+     "qty": 300,
+     "price": 43500
+    },
+    "bo": {
+     "qty": 300,
+     "price": 90500
+    },
+    "ca": {
+     "qty": 300,
+     "price": 140500
+    },
+    "tom": {
+     "qty": 300,
+     "price": 68500
+    },
+    "xucxich": {
+     "qty": 1,
+     "price": 36500
+    },
+    "trung": {
+     "qty": 10,
+     "price": 35500
+    },
+    "sua": {
+     "qty": 1000,
+     "price": 37500
+    },
+    "suachua": {
+     "qty": 4,
+     "price": 29000
+    },
+    "phomai": {
+     "qty": 1,
+     "price": 47000
+    },
+    "raumuong": {
+     "qty": 1,
+     "price": 12500
+    },
+    "caingot": {
+     "qty": 400,
+     "price": 16500
+    },
+    "xalach": {
+     "qty": 1,
+     "price": 14500
+    },
+    "bongcai": {
+     "qty": 1,
+     "price": 26000
+    },
+    "bapcai": {
+     "qty": 1,
+     "price": 23000
+    },
+    "carot": {
+     "qty": 3,
+     "price": 13500
+    },
+    "cachua": {
+     "qty": 5,
+     "price": 18500
+    },
+    "khoaitay": {
+     "qty": 4,
+     "price": 21000
+    },
+    "duachuot": {
+     "qty": 3,
+     "price": 13500
+    },
+    "bixanh": {
+     "qty": 1,
+     "price": 21000
+    },
+    "nam": {
+     "qty": 200,
+     "price": 29000
+    },
+    "otchuong": {
+     "qty": 2,
+     "price": 25000
+    },
+    "hanhtay": {
+     "qty": 3,
+     "price": 15500
+    },
+    "toi": {
+     "qty": 5,
+     "price": 14500
+    },
+    "chuoi": {
+     "qty": 6,
+     "price": 23000
+    },
+    "tao": {
+     "qty": 4,
+     "price": 50000
+    },
+    "cam": {
+     "qty": 5,
+     "price": 41500
+    },
+    "dauhu": {
+     "qty": 2,
+     "price": 11500
+    },
+    "kimchi": {
+     "qty": 500,
+     "price": 48000
+    },
+    "gao": {
+     "qty": 2000,
+     "price": 46000
+    },
+    "mi": {
+     "qty": 5,
+     "price": 23000
+    },
+    "bun": {
+     "qty": 500,
+     "price": 9500
+    },
+    "yenmach": {
+     "qty": 500,
+     "price": 57000
+    },
+    "banhmi": {
+     "qty": 1,
+     "price": 21000
+    }
+   }
+  },
+  {
+   "id": "tienloi",
+   "name": "Tiện lợi Góc Phố",
+   "lat": 10.8697,
+   "lng": 106.7762,
+   "delivers": true,
+   "fee": 12000,
+   "prices": {
+    "ga": {
+     "qty": 500,
+     "price": 51000
+    },
+    "heo": {
+     "qty": 500,
+     "price": 83000
+    },
+    "heoxay": {
+     "qty": 300,
+     "price": 51000
+    },
+    "xucxich": {
+     "qty": 1,
+     "price": 42500
+    },
+    "trung": {
+     "qty": 10,
+     "price": 41500
+    },
+    "sua": {
+     "qty": 1000,
+     "price": 44000
+    },
+    "suachua": {
+     "qty": 4,
+     "price": 34000
+    },
+    "phomai": {
+     "qty": 1,
+     "price": 55000
+    },
+    "xalach": {
+     "qty": 1,
+     "price": 17000
+    },
+    "carot": {
+     "qty": 3,
+     "price": 16000
+    },
+    "cachua": {
+     "qty": 5,
+     "price": 22000
+    },
+    "khoaitay": {
+     "qty": 4,
+     "price": 24500
+    },
+    "duachuot": {
+     "qty": 3,
+     "price": 16000
+    },
+    "hanhtay": {
+     "qty": 3,
+     "price": 18500
+    },
+    "toi": {
+     "qty": 5,
+     "price": 17000
+    },
+    "chuoi": {
+     "qty": 6,
+     "price": 27000
+    },
+    "tao": {
+     "qty": 4,
+     "price": 58500
+    },
+    "cam": {
+     "qty": 5,
+     "price": 49000
+    },
+    "dauhu": {
+     "qty": 2,
+     "price": 13500
+    },
+    "kimchi": {
+     "qty": 500,
+     "price": 56000
+    },
+    "gao": {
+     "qty": 2000,
+     "price": 53500
+    },
+    "mi": {
+     "qty": 5,
+     "price": 27000
+    },
+    "yenmach": {
+     "qty": 500,
+     "price": 67000
+    },
+    "banhmi": {
+     "qty": 1,
+     "price": 24500
+    }
+   }
+  },
+  {
+   "id": "cho",
+   "name": "Chợ Sớm Mai",
+   "lat": 10.8801,
+   "lng": 106.7835,
+   "delivers": false,
+   "fee": 0,
+   "prices": {
+    "ga": {
+     "qty": 500,
+     "price": 37000
+    },
+    "heo": {
+     "qty": 500,
+     "price": 60000
+    },
+    "heoxay": {
+     "qty": 300,
+     "price": 37000
+    },
+    "bo": {
+     "qty": 300,
+     "price": 76500
+    },
+    "ca": {
+     "qty": 300,
+     "price": 119000
+    },
+    "tom": {
+     "qty": 300,
+     "price": 58000
+    },
+    "trung": {
+     "qty": 10,
+     "price": 30000
+    },
+    "raumuong": {
+     "qty": 1,
+     "price": 10500
+    },
+    "caingot": {
+     "qty": 400,
+     "price": 14000
+    },
+    "xalach": {
+     "qty": 1,
+     "price": 12500
+    },
+    "bongcai": {
+     "qty": 1,
+     "price": 22000
+    },
+    "bapcai": {
+     "qty": 1,
+     "price": 19500
+    },
+    "carot": {
+     "qty": 3,
+     "price": 11500
+    },
+    "cachua": {
+     "qty": 5,
+     "price": 16000
+    },
+    "khoaitay": {
+     "qty": 4,
+     "price": 17500
+    },
+    "duachuot": {
+     "qty": 3,
+     "price": 11500
+    },
+    "bixanh": {
+     "qty": 1,
+     "price": 17500
+    },
+    "nam": {
+     "qty": 200,
+     "price": 24500
+    },
+    "otchuong": {
+     "qty": 2,
+     "price": 21000
+    },
+    "hanhtay": {
+     "qty": 3,
+     "price": 13000
+    },
+    "toi": {
+     "qty": 5,
+     "price": 12500
+    },
+    "chuoi": {
+     "qty": 6,
+     "price": 19500
+    },
+    "tao": {
+     "qty": 4,
+     "price": 42000
+    },
+    "cam": {
+     "qty": 5,
+     "price": 35000
+    },
+    "dauhu": {
+     "qty": 2,
+     "price": 9500
+    },
+    "gao": {
+     "qty": 2000,
+     "price": 38500
+    },
+    "bun": {
+     "qty": 500,
+     "price": 8000
+    }
+   }
+  },
+  {
+   "id": "nongsan",
+   "name": "Nông sản Vườn Nhà",
+   "lat": 10.8653,
+   "lng": 106.7884,
+   "delivers": true,
+   "fee": 15000,
+   "prices": {
+    "ga": {
+     "qty": 500,
+     "price": 40500
+    },
+    "heo": {
+     "qty": 500,
+     "price": 65500
+    },
+    "heoxay": {
+     "qty": 300,
+     "price": 40500
+    },
+    "bo": {
+     "qty": 300,
+     "price": 83500
+    },
+    "ca": {
+     "qty": 300,
+     "price": 129500
+    },
+    "tom": {
+     "qty": 300,
+     "price": 63500
+    },
+    "trung": {
+     "qty": 10,
+     "price": 32500
+    },
+    "raumuong": {
+     "qty": 1,
+     "price": 11500
+    },
+    "caingot": {
+     "qty": 400,
+     "price": 15500
+    },
+    "xalach": {
+     "qty": 1,
+     "price": 13500
+    },
+    "bongcai": {
+     "qty": 1,
+     "price": 24000
+    },
+    "bapcai": {
+     "qty": 1,
+     "price": 21000
+    },
+    "carot": {
+     "qty": 3,
+     "price": 12500
+    },
+    "cachua": {
+     "qty": 5,
+     "price": 17500
+    },
+    "khoaitay": {
+     "qty": 4,
+     "price": 19000
+    },
+    "duachuot": {
+     "qty": 3,
+     "price": 12500
+    },
+    "bixanh": {
+     "qty": 1,
+     "price": 19000
+    },
+    "nam": {
+     "qty": 200,
+     "price": 27000
+    },
+    "otchuong": {
+     "qty": 2,
+     "price": 23000
+    },
+    "hanhtay": {
+     "qty": 3,
+     "price": 14500
+    },
+    "toi": {
+     "qty": 5,
+     "price": 13500
+    },
+    "chuoi": {
+     "qty": 6,
+     "price": 21000
+    },
+    "tao": {
+     "qty": 4,
+     "price": 46000
+    },
+    "cam": {
+     "qty": 5,
+     "price": 38500
+    },
+    "dauhu": {
+     "qty": 2,
+     "price": 10500
+    },
+    "kimchi": {
+     "qty": 500,
+     "price": 44000
+    },
+    "gao": {
+     "qty": 2000,
+     "price": 42000
+    },
+    "bun": {
+     "qty": 500,
+     "price": 8500
+    }
+   }
+  }
+ ]
+}
