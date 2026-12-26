@@ -1,0 +1,121 @@
+package vn.edu.uel.fridgemate.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import vn.edu.uel.fridgemate.R;
+import vn.edu.uel.fridgemate.data.Account;
+import vn.edu.uel.fridgemate.data.Draft;
+import vn.edu.uel.fridgemate.databinding.ActivityMainBinding;
+
+/** Màn hình chính chứa năm tab. */
+public class MainActivity extends BaseActivity {
+    public static final String EXTRA_TAB = "tab";
+    static final String EXTRA_MESSAGE = "message";
+    private static final int[] TABS = {R.id.tab_today, R.id.tab_pantry, R.id.tab_cook, R.id.tab_shop, R.id.tab_me};
+
+    private ActivityMainBinding view;
+    private boolean askedTaste;
+
+    @Override
+    protected void onCreate(@Nullable Bundle state) {
+        super.onCreate(state);
+        if (Account.uid(this) == null && !Account.isGuest(this)) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        view = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(view.getRoot());
+        view.nav.setOnItemSelectedListener(item -> {
+            showTab(item.getItemId());
+            return true;
+        });
+        view.add.setOnClickListener(v -> chooseHowToAdd());
+        if (state == null) {
+            view.nav.setSelectedItemId(getIntent().getIntExtra(EXTRA_TAB, R.id.tab_today));
+            greet(getIntent());
+        }
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle state) {
+        super.onRestoreInstanceState(state);
+        if (view != null) showTab(view.nav.getSelectedItemId());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.hasExtra(EXTRA_TAB)) openTab(intent.getIntExtra(EXTRA_TAB, R.id.tab_today));
+        greet(intent);
+    }
+
+    private void greet(Intent intent) {
+        String text = intent.getStringExtra(EXTRA_MESSAGE);
+        if (text != null) message(text);
+    }
+
+    @Override
+    protected void render() {
+        if (view == null || askedTaste || !kitchen.needsTaste()) return;
+        askedTaste = true;
+        startActivity(new Intent(this, TasteActivity.class).putExtra(TasteActivity.EXTRA_FIRST, true));
+    }
+
+    void openTab(int tab) {
+        view.nav.setSelectedItemId(tab);
+    }
+
+    void openPantry(String filter) {
+        openTab(R.id.tab_pantry);
+        getSupportFragmentManager().executePendingTransactions();
+        Fragment f = getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_pantry));
+        if (f instanceof PantryFragment) ((PantryFragment) f).filterBy(filter);
+    }
+
+    private void showTab(int tab) {
+        FragmentTransaction t = getSupportFragmentManager().beginTransaction();
+        for (int id : TABS) {
+            Fragment f = getSupportFragmentManager().findFragmentByTag(String.valueOf(id));
+            if (id == tab) {
+                if (f == null) t.add(R.id.content, create(id), String.valueOf(id));
+                else t.show(f);
+            } else if (f != null) t.hide(f);
+        }
+        t.commit();
+        Ui.show(view.add, tab == R.id.tab_today || tab == R.id.tab_pantry);
+    }
+
+    private static Fragment create(int tab) {
+        if (tab == R.id.tab_pantry) return new PantryFragment();
+        if (tab == R.id.tab_cook) return new CookFragment();
+        if (tab == R.id.tab_shop) return new ShopFragment();
+        if (tab == R.id.tab_me) return new MeFragment();
+        return new TodayFragment();
+    }
+
+    private void chooseHowToAdd() {
+        String[] ways = {"Chụp tủ lạnh", "Quét hóa đơn", "Nhập tay một món"};
+        new MaterialAlertDialogBuilder(this).setTitle("Thêm món vào tủ")
+                .setItems(ways, (d, i) -> {
+                    if (i == 2) addByHand();
+                    else scan(i == 1);
+                }).show();
+    }
+
+    void scan(boolean receipt) {
+        startActivity(new Intent(this, ScanActivity.class).putExtra(ScanActivity.EXTRA_RECEIPT, receipt));
+    }
+
+    void addByHand() {
+        kitchen.draft = new Draft(Draft.Source.MANUAL);
+        startActivity(new Intent(this, ReviewActivity.class));
+    }
+}
