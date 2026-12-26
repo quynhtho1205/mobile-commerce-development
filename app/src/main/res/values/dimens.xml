@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="step_gap">10dp</dimen>
+    <dimen name="question_gap">20dp</dimen>
+</resources>

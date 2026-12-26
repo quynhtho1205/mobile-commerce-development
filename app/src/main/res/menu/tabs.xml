@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_today" android:icon="@drawable/ic_today" android:title="@string/tab_today" />
+    <item android:id="@+id/tab_pantry" android:icon="@drawable/ic_pantry" android:title="@string/tab_pantry" />
+    <item android:id="@+id/tab_cook" android:icon="@drawable/ic_cook" android:title="@string/tab_cook" />
+    <item android:id="@+id/tab_shop" android:icon="@drawable/ic_shop" android:title="@string/tab_shop" />
+    <item android:id="@+id/tab_me" android:icon="@drawable/ic_me" android:title="@string/tab_me" />
+</menu>

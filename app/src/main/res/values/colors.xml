@@ -1,0 +1,20 @@
+<resources>
+    <color name="mist">#EDF3F1</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ink">#16241F</color>
+    <color name="muted">#54645D</color>
+    <color name="line">#D3DEDA</color>
+    <color name="leaf">#14594A</color>
+    <color name="leaf_soft">#D3E8E0</color>
+    <color name="soon">#B93220</color>
+    <color name="soon_soft">#FBE1DB</color>
+    <color name="check">#7A4F00</color>
+    <color name="check_soft">#FAEDC9</color>
+    <color name="fresh">#1C6244</color>
+    <color name="fresh_soft">#DBEEE2</color>
+    <color name="fridge">#E2F0F3</color>
+    <color name="freezer">#C9DFEA</color>
+    <color name="dry">#F0E4CE</color>
+    <color name="shelf">#8DB4C0</color>
+    <color name="shelf_dry">#B99767</color>
+</resources>

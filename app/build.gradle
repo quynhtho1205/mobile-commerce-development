@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// App vẫn build và chạy được khi chưa có file cấu hình Firebase: dữ liệu lưu trên máy.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'vn.edu.uel.fridgemate'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'vn.edu.uel.fridgemate'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests {
+            all { maxParallelForks = 2 }
+            includeAndroidResources = true
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.work:work-runtime:2.11.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.1'
+
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-ai'
+    implementation 'com.google.guava:guava:33.4.8-android'
+    debugImplementation 'com.google.firebase:firebase-appcheck-debug'
+
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18'
+    testImplementation 'androidx.test:core:1.7.0'
+    testImplementation 'androidx.work:work-testing:2.11.0'
+}
