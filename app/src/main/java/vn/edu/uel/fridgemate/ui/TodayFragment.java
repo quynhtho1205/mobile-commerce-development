@@ -1,0 +1,140 @@
+package vn.edu.uel.fridgemate.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import vn.edu.uel.fridgemate.R;
+import vn.edu.uel.fridgemate.databinding.FragmentTodayBinding;
+import vn.edu.uel.fridgemate.databinding.ViewSoonBinding;
+import vn.edu.uel.fridgemate.logic.Dates;
+import vn.edu.uel.fridgemate.logic.RecipeEngine;
+import vn.edu.uel.fridgemate.logic.Shelf;
+import vn.edu.uel.fridgemate.model.BuyItem;
+import vn.edu.uel.fridgemate.model.Recipe;
+import vn.edu.uel.fridgemate.notify.Reminders;
+
+/** Tab Hôm nay: món cần dùng sớm, câu hỏi sau khi nấu, gợi ý và việc cần để ý. */
+public class TodayFragment extends BaseFragment {
+    private FragmentTodayBinding view;
+    private final RowAdapter suggestions = new RowAdapter(), rest = new RowAdapter();
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
+        view = FragmentTodayBinding.inflate(inflater, parent, false);
+        view.suggestions.setAdapter(suggestions);
+        view.rest.setAdapter(rest);
+        view.emptyScan.setOnClickListener(v -> host().scan(false));
+        view.emptyManual.setOnClickListener(v -> host().addByHand());
+        view.cooked.setOnClickListener(v -> startActivity(new Intent(requireContext(), CookedActivity.class)
+                .putExtra(CookedActivity.EXTRA_AUTO, true)));
+        view.editUsed.setOnClickListener(v -> startActivity(new Intent(requireContext(), CookedActivity.class)));
+        view.notCooked.setOnClickListener(v -> {
+            kitchen.setPending(null);
+            Reminders.cancelCook(requireContext());
+            host().message("Giữ nguyên kho");
+        });
+        return view.getRoot();
+    }
+
+    @Override
+    public void onDestroyView() {
+        view = null;
+        super.onDestroyView();
+    }
+
+    /** Bữa sắp tới tính theo giờ hiện tại. */
+    static String nextMeal(LocalTime now) {
+        return now.getHour() < 9 ? Recipe.BREAKFAST : now.getHour() < 13 ? Recipe.LUNCH : Recipe.DINNER;
+    }
+
+    @Override
+    protected void render() {
+        List<Shelf.Group> groups = kitchen.groups(), soon = new ArrayList<>();
+        List<String> check = new ArrayList<>(), low = new ArrayList<>();
+        for (Shelf.Group g : groups) {
+            if (g.status == Shelf.Status.SOON) soon.add(g);
+            if (g.status == Shelf.Status.CHECK) check.add(g.name);
+            if (g.isLow()) low.add(g.name);
+        }
+        boolean empty = groups.isEmpty();
+        view.date.setText("Hôm nay, " + Dates.full(Dates.today()));
+        view.headline.setText(empty ? "Tủ bếp đang trống"
+                : soon.isEmpty() ? "Chưa có món nào cần gấp" : soon.size() + " món nên dùng sớm");
+        Ui.show(view.empty, empty);
+        renderSoon(soon);
+        renderPending();
+        renderSuggestions(empty);
+        renderRest(check, low);
+    }
+
+    private void renderSoon(List<Shelf.Group> soon) {
+        Ui.show(view.soonShelf, !soon.isEmpty());
+        view.soonRow.removeAllViews();
+        for (Shelf.Group g : soon.subList(0, Math.min(3, soon.size()))) {
+            ViewSoonBinding v = ViewSoonBinding.inflate(getLayoutInflater(), view.soonRow, false);
+            ((LinearLayout.LayoutParams) v.getRoot().getLayoutParams()).weight = 1;
+            v.left.setText(kitchen.shelf.timeLeft(g.worst, Dates.today()));
+            v.name.setText(g.name);
+            v.icon.setImageResource(Ui.icon(requireContext(), g.icon));
+            v.getRoot().setOnClickListener(x -> ItemActivity.open(requireContext(), g.key));
+            view.soonRow.addView(v.getRoot());
+        }
+    }
+
+    private void renderPending() {
+        Ui.show(view.pending, kitchen.pending() != null);
+        if (kitchen.pending() != null) {
+            view.pendingTitle.setText("Bạn đã nấu "
+                    + kitchen.catalog.recipe(kitchen.pending().recipeId).name + " chưa?");
+        }
+    }
+
+    private void renderSuggestions(boolean empty) {
+        RecipeEngine.Request q = new RecipeEngine.Request();
+        q.meal = nextMeal(LocalTime.now());
+        q.minutes = 60;
+        q.people = kitchen.request.people;
+        List<RecipeEngine.Suggestion> found = kitchen.recipes.suggest(q, kitchen.taste(), kitchen.ratings(),
+                kitchen.lots(), Dates.today());
+        List<RowItem> rows = new ArrayList<>();
+        for (RecipeEngine.Suggestion s : found.subList(0, Math.min(3, found.size()))) {
+            rows.add(CookFragment.row(requireContext(), s));
+        }
+        boolean show = !empty && !rows.isEmpty();
+        Ui.show(view.suggestTitle, show);
+        Ui.show(view.suggestions, show);
+        view.suggestTitle.setText("Nấu gì cho bữa " + Recipe.mealName(q.meal));
+        suggestions.submit(rows);
+    }
+
+    private void renderRest(List<String> check, List<String> low) {
+        List<RowItem> rows = new ArrayList<>();
+        if (!check.isEmpty()) {
+            rows.add(RowItem.of(check.size() + " món cần kiểm tra").subtitle(String.join(", ", check))
+                    .tag("Xem", Shelf.Status.CHECK).click(() -> host().openPantry(PantryFragment.CHECK)));
+        }
+        if (!low.isEmpty()) {
+            rows.add(RowItem.of(low.size() + " món sắp hết").subtitle(String.join(", ", low))
+                    .click(() -> host().openTab(R.id.tab_pantry)));
+        }
+        List<String> buys = new ArrayList<>();
+        for (BuyItem b : kitchen.buys()) if (!b.done) buys.add(b.name);
+        if (!buys.isEmpty()) {
+            rows.add(RowItem.of(buys.size() + " món cần mua").subtitle(String.join(", ", buys))
+                    .tag("Mở", Shelf.Status.FRESH).click(() -> host().openTab(R.id.tab_shop)));
+        }
+        Ui.show(view.restTitle, !rows.isEmpty());
+        rest.submit(rows);
+    }
+}
