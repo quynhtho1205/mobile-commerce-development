@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="96dp"
+        android:focusableInTouchMode="true"
+        android:descendantFocusability="beforeDescendants"
+        android:orientation="vertical">
+        <TextView
+            style="@style/H1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tab_me" />
+        <LinearLayout
+            android:id="@+id/account_box"
+            style="@style/Box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/account"
+                style="@style/Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/account_note"
+                style="@style/Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/account_action"
+                style="@style/BtnAlt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+        <TextView
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/taste_title" />
+        <TextView
+            android:id="@+id/taste"
+            style="@style/Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_taste"
+            style="@style/BtnAlt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_edit_taste" />
+        <TextView
+            android:id="@+id/rated_title"
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_rated_title" />
+        <TextView
+            android:id="@+id/rated"
+            style="@style/Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_text" />
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/notify"
+            style="@style/Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/me_notify" />
+        <TextView
+            android:id="@+id/notify_note"
+            style="@style/Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/soon"
+            android:visibility="gone" />
+        <TextView
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_text_2" />
+        <TextView
+            style="@style/Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_text_3" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/test_soon"
+            style="@style/BtnAlt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_test_soon" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/test_cook"
+            style="@style/BtnAlt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_test_cook" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sample"
+            style="@style/BtnAlt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_sample" />
+        <TextView
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_text_4" />
+        <TextView
+            android:id="@+id/about"
+            style="@style/Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
