@@ -34,7 +34,7 @@ import vn.edu.uel.fridgemate.model.Taste;
 public class CookFragment extends BaseFragment {
     static final int ANY_TIME = 999;
     private static final int[] MINUTES = {10, 15, 20, 30, 45, 60, ANY_TIME};
-    private static final int MAX_PEOPLE = 10;
+    private static final int MAX_PEOPLE = 10, ANY_MISSING = 99;
 
     private FragmentCookBinding view;
     private final RowAdapter list = new RowAdapter();
@@ -109,7 +109,7 @@ public class CookFragment extends BaseFragment {
         for (RecipeEngine.Need n : s.needs) if (n.soon) soon.add(Text.lower(n.food.name));
         String minutes = Words.get(R.string.minutes, s.recipe.minutes) + (s.recipe.spicy ? ", " + Words.get(R.string.spicy) : "");
         RowItem row = RowItem.of(s.recipe.name).icon(mainFood(s).icon, false)
-                .subtitle(!soon.isEmpty() ? Words.get(R.string.row_soon, minutes, String.join(", ", soon))
+                .subtitle(!soon.isEmpty() ? Words.get(R.string.row_soon, minutes, String.join(", ", soon.subList(0, Math.min(2, soon.size()))))
                         : minutes + ", " + (s.liking >= 2 ? Words.get(R.string.liked) : Text.lower(s.recipe.kindName())))
                 .click(() -> RecipeActivity.open(c, s.recipe.id));
         if (s.missingCount > 0) return row.tag(Words.get(R.string.missing_count, s.missingCount), Shelf.Status.CHECK);
@@ -209,7 +209,7 @@ public class CookFragment extends BaseFragment {
                 refresh.run();
             });
         }
-        int[] missing = {0, 1, 99};
+        int[] missing = {0, 1, ANY_MISSING};
         String[] missingNames = Words.list(R.array.missing_options);
         for (int i = 0; i < missing.length; i++) {
             int max = missing[i];
@@ -219,6 +219,13 @@ public class CookFragment extends BaseFragment {
                 refresh.run();
             });
         }
+        boolean usesMore = !q.kinds.isEmpty() || q.cuisine != null || q.level > 0 || q.maxMissing < ANY_MISSING;
+        Ui.show(f.moreBox, usesMore);
+        Ui.show(f.more, !usesMore);
+        f.more.setOnClickListener(v -> {
+            Ui.show(f.moreBox, true);
+            Ui.show(f.more, false);
+        });
         f.done.setOnClickListener(v -> dialog.dismiss());
         f.clear.setOnClickListener(v -> {
             q.clearExtras();
