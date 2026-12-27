@@ -63,7 +63,9 @@ public final class Shelf {
         Food f = catalog.food(lot.foodId);
         if (f != null && f.days[lot.place] > 0) return f.days[lot.place];
         if (lot.place == Food.FREEZER) return DEFAULT_FREEZER_DAYS;
-        return f != null ? f.days[Food.FRIDGE] : DEFAULT_DAYS[lot.category];
+        if (f != null) return f.days[Food.FRIDGE];
+        Catalog.Guess g = catalog.guess(lot.name);
+        return g != null && g.food == null && g.days > 0 ? g.days : DEFAULT_DAYS[lot.category];
     }
 
     /** Tính lại hạn từ ngày mua. Không đụng tới hạn trên nhãn hoặc do người dùng nhập. */

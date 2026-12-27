@@ -11,8 +11,10 @@ import androidx.annotation.Nullable;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.util.Collections;
 import java.util.List;
 
+import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.databinding.ActivityDemoBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
@@ -67,6 +69,8 @@ public class DemoActivity extends BaseActivity {
                 .setPositiveButton(Words.get(R.string.replace), (d, i) -> {
                     Reminders.cancelCook(this);
                     kitchen.loadSample();
+                    // Dữ liệu mới thì coi như chưa xem tin nào, để chuông có chấm đỏ.
+                    AppPrefs.setSeenNotices(this, Collections.emptySet());
                     startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_pantry)
                             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
                     finish();

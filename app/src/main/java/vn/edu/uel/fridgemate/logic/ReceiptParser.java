@@ -33,7 +33,7 @@ public final class ReceiptParser {
 
     /** Chỉ giữ dòng có món app nhận ra. Người dùng thêm phần còn sót ở bước xem lại. */
     public List<FoodLot> parse(List<String> lines) {
-        Map<String, FoodLot> found = new LinkedHashMap<>();
+        List<FoodLot> found = new ArrayList<>();
         FoodLot last = null;
         boolean totalSeen = false;
         for (String raw : lines) {
@@ -62,14 +62,21 @@ public final class ReceiptParser {
                 lot.unit = g.food.unit;
             }
             readAmount(line, lot);
-            FoodLot before = found.get(lot.name);
-            if (before == null) {
-                found.put(lot.name, lot);
-                last = lot;
-            }
-            else if (before.qty != null && lot.qty != null && before.unit.equals(lot.unit)) before.qty += lot.qty;
+            found.add(lot);
+            last = lot;
         }
-        return new ArrayList<>(found.values());
+        return merge(found);
+    }
+
+    /** Cùng một món in nhiều dòng thì cộng lại. Có dòng không rõ lượng thì tổng cũng để trống, không báo thiếu. */
+    private static List<FoodLot> merge(List<FoodLot> found) {
+        Map<String, FoodLot> out = new LinkedHashMap<>();
+        for (FoodLot lot : found) {
+            FoodLot before = out.putIfAbsent(lot.name, lot);
+            if (before == null) continue;
+            before.qty = before.qty == null || lot.qty == null || !before.unit.equals(lot.unit) ? null : before.qty + lot.qty;
+        }
+        return new ArrayList<>(out.values());
     }
 
     private static boolean has(String plain, String[] words) {

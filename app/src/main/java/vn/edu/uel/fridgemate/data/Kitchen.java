@@ -505,6 +505,8 @@ public final class Kitchen {
     public void loadSample() {
         removeLots(lots);
         removeBuys(buys);
+        for (Order o : orders) store.remove(KitchenStore.ORDERS, o.id);
+        orders.clear();
         setPending(null);
         long t = Dates.today();
         sample("Thịt gà", 500.0, t - 1);

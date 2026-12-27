@@ -123,6 +123,7 @@ final class Ui {
                 p.height = p.weight > 0 ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT;
                 p.width = 0;
                 p.weight = 1;
+                p.topMargin = 0;
                 if (i > 0) p.setMarginStart(Math.round(20 * box.getResources().getDisplayMetrics().density));
             }
             child.setLayoutParams(p);

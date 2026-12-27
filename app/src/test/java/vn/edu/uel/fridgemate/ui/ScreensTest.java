@@ -258,6 +258,23 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void sampleDataStartsTheDemoAgain() {
+        readyKitchen();
+        kitchen.saveOrder(new Order());
+        Notices.markSeen(app, kitchen);
+        MainActivity main = tab(R.id.tab_today);
+        View dot = main.findViewById(R.id.bell_dot);
+        assertEquals(View.GONE, dot.getVisibility());
+        DemoActivity demo = open(DemoActivity.class);
+        click(demo, R.id.sample);
+        dialog().getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
+        settle();
+        main = tab(R.id.tab_today);
+        assertEquals(View.VISIBLE, main.findViewById(R.id.bell_dot).getVisibility());
+        assertEquals("Đơn cũ đã xóa", 0, kitchen.orders().size());
+    }
+
+    @Test
     public void storedItemIsVisibleDespiteAnOldSearch() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_pantry);

@@ -329,7 +329,10 @@ public class ShopFragment extends BaseFragment {
         @NonNull
         @Override
         public BuyHolder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            return new BuyHolder(RowBuyBinding.inflate(getLayoutInflater(), parent, false));
+            RowBuyBinding row = RowBuyBinding.inflate(getLayoutInflater(), parent, false);
+            // Chữ lớn thì lượng nằm dưới tên món, bỏ lề trong để hai dòng thẳng hàng.
+            if (AdaptiveRow.isLargeText(requireContext())) row.qty.setPaddingRelative(0, 0, row.qty.getPaddingEnd(), 0);
+            return new BuyHolder(row);
         }
 
         @Override

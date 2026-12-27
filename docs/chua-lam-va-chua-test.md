@@ -19,6 +19,8 @@ Các phần trên được thử với giao diện ver1, khi máy ảo còn đ�
 
 Với project Firebase thật, đã thử trên máy ảo: tạo tài khoản, chuyển dữ liệu dùng thử lên tài khoản, lưu lên Firestore, sửa khi mất mạng rồi tự gửi lên khi có mạng lại, tắt hẳn app rồi mở lại vẫn còn đăng nhập.
 
+Ngày 27/12/2026 đã chạy các thao tác trong tám bước đầu của [kịch bản demo](kich-ban-demo.md) trên máy ảo, cả dọc và ngang, app không bị văng. Đã thử được cả nhận diện khi xoay máy, tên món tiếng Anh, lọc dị ứng, nơi hay mua, đường đi tới Co.opmart và lúc mất mạng. Chưa bấm giờ theo lời nói nên 7 phút chỉ là ước chừng.
+
 ## Kết quả nhận diện ảnh
 
 Thử ngày 27/12/2026 trên máy ảo với ảnh trong `docs/anh-thu`, mỗi ảnh tủ lạnh và hóa đơn một lần. Đúng hay sai do người thử nhìn ảnh rồi so, nên đây là số tham khảo, chưa phải phép đo độ chính xác.
@@ -38,11 +40,11 @@ Hai hóa đơn: Big C ra đủ 7 món tươi, Co.opmart ra đúng 1 món. Bộ �
 
 ## Chưa test được
 
-Cả 106 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 108 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng xuất rồi đăng nhập lại, mở cùng tài khoản trên máy thứ hai và đổi mật khẩu với project Firebase thật.
-3. Gemini với ảnh tự chụp tại nhà và tên món tiếng Anh. Mới thử với 5 ảnh sưu tầm ở phần trên.
+3. Gemini với ảnh tự chụp tại nhà. Mới thử với 5 ảnh sưu tầm ở phần trên.
 4. Máy ảnh thật của OPPO.
 5. ML Kit đọc hóa đơn giấy chụp trực tiếp bằng OPPO. Mới thử với ảnh của hai hóa đơn thật. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.
 6. Thông báo tới đúng giờ, nhất là khi ColorOS tiết kiệm pin. Mới thử bằng nút gửi thông báo thử.

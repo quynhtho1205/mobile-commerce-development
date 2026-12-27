@@ -18,6 +18,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import vn.edu.uel.fridgemate.logic.Text;
 import vn.edu.uel.fridgemate.logic.Words;
@@ -35,12 +36,18 @@ public final class Catalog {
         public int category;
         /** Tên món khi app nhận ra nhưng chưa có trong danh mục, null nếu chỉ đoán được hình. */
         public String name;
+        /** Số ngày giữ trong ngăn mát của món chưa có trong danh mục, 0 nếu chưa rõ. */
+        public int days;
     }
 
     private static class Alias {
         String name;
         Guess guess;
     }
+
+    /** "Sốt táo" là một món sốt, không phải táo. */
+    private static final Pattern SAUCE = Pattern.compile("^(sot|xot|mut) .+|.+ (sauce|jam)$");
+    private static final Pattern SAUCE_WORD = Pattern.compile("(^| )(sot|xot|mut|sauce|jam)( |$)");
 
     private static final String[] CATEGORY_ICON = {"heo", "la", "sua", "ym", "x"};
     private static Catalog instance;
@@ -139,9 +146,11 @@ public final class Catalog {
     public Guess guess(String name) {
         String typed = " " + Text.lower(name).replaceAll("[^\\p{L}\\p{N} ]", " ").replaceAll("\\s+", " ").trim() + " ";
         boolean noAccents = Text.plain(typed).equals(typed.trim());
+        boolean sauce = SAUCE.matcher(Text.plain(typed)).matches();
         Alias best = null;
         int bestAt = 0;
         for (Alias a : aliases) {
+            if (sauce && !SAUCE_WORD.matcher(Text.plain(a.name)).find()) continue;
             String alias = noAccents ? Text.plain(a.name) : a.name;
             int at = typed.indexOf(" " + alias + " ");
             if (at < 0) continue;
@@ -194,6 +203,7 @@ public final class Catalog {
             Guess g = new Guess();
             g.icon = j.getString("icon");
             g.category = j.getInt("category");
+            g.days = j.optInt("days");
             if (j.has("name")) g.name = j.getString(Words.english() ? "nameEn" : "name");
             for (String s : strings(j.getJSONArray("names"))) addAlias(s, g);
         }

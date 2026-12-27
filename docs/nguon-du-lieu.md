@@ -17,6 +17,8 @@ Rau muống (ngăn mát); Cải ngọt (ngăn mát); Bí xanh (ngăn mát); Chu�
 
 Các món này được ghi rõ là ước chừng ở màn hình chi tiết món trong app.
 
+Gia vị đóng chai như nước mắm, mù tạt, tương cà và mứt chưa có trong danh mục, app tạm tính 60 ngày trong ngăn mát. Đây là số nhóm tự ước chừng. Các loại sốt khác vẫn tính 5 ngày.
+
 ## Bảng đầy đủ (số ngày)
 
 Ô trống là app không có mốc riêng cho nơi cất đó.

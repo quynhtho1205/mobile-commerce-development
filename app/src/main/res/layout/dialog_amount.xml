@@ -20,7 +20,8 @@
             android:id="@+id/qty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:imeOptions="flagNoFullscreen|flagNoExtractUi" />
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.textfield.TextInputLayout
         style="@style/FieldMenu"

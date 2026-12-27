@@ -165,7 +165,8 @@
                         android:id="@+id/address"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPostalAddress|textCapSentences" />
+                        android:inputType="textPostalAddress|textCapSentences"
+                        android:imeOptions="flagNoFullscreen|flagNoExtractUi" />
                 </com.google.android.material.textfield.TextInputLayout>
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/FieldMenu"

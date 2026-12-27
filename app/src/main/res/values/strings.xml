@@ -43,7 +43,7 @@
     <string name="cook_text_4">Mình chưa tìm được món hợp hết các điều kiện. Bạn thử tăng thời gian, đổi bữa hoặc bỏ bớt điều kiện nhé.</string>
     <string name="cook_clear">Bỏ hết điều kiện</string>
     <string name="shop_orders">Đơn đã đặt</string>
-    <string name="shop_text">Thêm món cần mua</string>
+    <string name="shop_text">Món cần mua</string>
     <string name="shop_empty">Chưa có gì cần mua. Bạn mở một món trong Nấu gì, mình sẽ thêm giúp nguyên liệu còn thiếu.</string>
     <string name="shop_text_2">Mua ở đâu</string>
     <string name="shop_text_3">Mình so giá cả danh sách ở các nơi bán gần bạn. Mình chỉ xin vị trí khi bạn mở phần này.</string>
@@ -95,7 +95,7 @@
     <string name="recipe_plus">+</string>
     <string name="recipe_plus_desc">Thêm một người</string>
     <string name="recipe_text_2">Nguyên liệu</string>
-    <string name="recipe_text_3">Bạn chuẩn bị thêm gia vị quen thuộc như dầu ăn, nước mắm, tỏi nhé.</string>
+    <string name="recipe_text_3">Bạn chuẩn bị thêm gia vị quen thuộc như dầu ăn, nước mắm, muối nhé.</string>
     <string name="recipe_text_4">Cách nấu</string>
     <string name="recipe_cook">Nấu món này</string>
     <string name="cooked_title">Sau khi nấu</string>
@@ -225,7 +225,7 @@
     <string name="allow_then_retry">Bạn cho phép thông báo rồi bấm lại nhé</string>
     <string name="cook_first">Bạn mở một công thức và bấm Nấu món này trước nhé</string>
     <string name="sample_title">Thay đồ trong tủ bằng dữ liệu mẫu?</string>
-    <string name="sample_text">Mình sẽ xóa đồ trong tủ và danh sách mua hiện tại. Bạn sẽ không lấy lại được.</string>
+    <string name="sample_text">Mình sẽ xóa đồ trong tủ, danh sách mua và đơn đặt thử hiện tại. Bạn sẽ không lấy lại được.</string>
     <string name="replace">Thay</string>
     <string name="cancel">Hủy</string>
     <string name="sign_out_title">Đăng xuất?</string>

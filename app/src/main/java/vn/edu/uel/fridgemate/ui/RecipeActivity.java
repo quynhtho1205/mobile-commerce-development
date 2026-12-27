@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -90,6 +91,11 @@ public class RecipeActivity extends BaseActivity {
         out.putInt(PEOPLE, people);
     }
 
+    @Override
+    protected void onRotate(boolean landscape) {
+        Ui.sideBySide(view.bottomBar, landscape && view.missing.getVisibility() == View.VISIBLE);
+    }
+
     private boolean isCooking() {
         return kitchen.pending() != null && kitchen.pending().recipeId.equals(recipe.id);
     }
@@ -127,6 +133,7 @@ public class RecipeActivity extends BaseActivity {
         Ui.text(view.reason, fits ? null : Words.get(R.string.does_not_fit));
         view.reason.setTextColor(getColor(R.color.soon));
         Ui.show(view.missing, missing > 0);
+        Ui.sideBySide(view.bottomBar, isLandscape() && missing > 0);
         view.missing.setText(Words.count(R.plurals.add_missing, missing));
         view.cook.setText(cooking ? Words.get(R.string.cook_finished) : Words.get(R.string.recipe_cook));
     }

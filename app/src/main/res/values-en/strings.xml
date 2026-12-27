@@ -43,7 +43,7 @@
     <string name="cook_text_4">I could not find a dish that meets every condition. Try more time, another meal or fewer conditions.</string>
     <string name="cook_clear">Clear all conditions</string>
     <string name="shop_orders">Orders</string>
-    <string name="shop_text">Add an item to buy</string>
+    <string name="shop_text">Item to buy</string>
     <string name="shop_empty">There is nothing to buy yet. Open a dish in Cook and I can add the ingredients you are missing.</string>
     <string name="shop_text_2">Where to buy</string>
     <string name="shop_text_3">I compare the price of your whole list at stores near you. I ask for your location only when you open this.</string>
@@ -225,7 +225,7 @@
     <string name="allow_then_retry">Allow notifications, then tap again</string>
     <string name="cook_first">Open a recipe and tap Cook this first</string>
     <string name="sample_title">Replace your kitchen with sample data?</string>
-    <string name="sample_text">I will delete your current food and shopping list. You cannot get them back.</string>
+    <string name="sample_text">I will delete your current food, shopping list and sample orders. You cannot get them back.</string>
     <string name="replace">Replace</string>
     <string name="cancel">Cancel</string>
     <string name="sign_out_title">Sign out?</string>

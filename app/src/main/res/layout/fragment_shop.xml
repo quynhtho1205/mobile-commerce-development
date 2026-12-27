@@ -54,7 +54,7 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp"
                     android:inputType="text"
-                    android:imeOptions="actionDone"
+                    android:imeOptions="actionDone|flagNoFullscreen|flagNoExtractUi"
                     android:maxLines="1"
                     android:completionThreshold="1" />
             </com.google.android.material.textfield.TextInputLayout>

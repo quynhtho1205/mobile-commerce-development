@@ -68,6 +68,7 @@ public class PantryFragment extends BaseFragment {
     void filterBy(int position) {
         view.search.setText("");
         show(position, -1);
+        view.scroll.scrollTo(0, 0);
     }
 
     private void show(int filter, int category) {

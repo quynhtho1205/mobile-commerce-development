@@ -957,6 +957,8 @@
   {"id": "miy", "name": "Mì Ý", "nameEn": "Spaghetti", "source": ["estimate", "estimate", "estimate"], "category": 3, "unit": "g", "place": 2, "days": [365, 365, 365], "icon": "miy", "pack": 500, "tags": [], "aliases": ["spaghetti", "pasta", "nui"]}
  ],
  "iconAliases": [
+  {"icon": "chai", "category": 4, "days": 60, "names": ["nước mắm", "nước tương", "tương ớt", "tương cà", "dầu ăn", "dầu hào", "mật ong", "mù tạt", "mayonnaise", "mứt", "fish sauce", "soy sauce", "chili sauce", "ketchup", "oyster sauce", "honey", "mustard", "jam"]},
+  {"icon": "chai", "category": 4, "names": ["sốt", "xốt", "sauce"]},
   {"icon": "x", "category": 4, "names": ["dừa", "dừa xiêm", "dừa tươi", "nước dừa", "nước cốt dừa"]},
   {"icon": "qbo", "category": 1, "name": "Quả bơ", "nameEn": "Avocado", "names": ["quả bơ", "trái bơ", "bơ sáp", "bơ booth", "bơ hass", "bơ 034"]},
   {"icon": "le", "category": 1, "name": "Lê", "nameEn": "Pear", "names": ["lê"]},

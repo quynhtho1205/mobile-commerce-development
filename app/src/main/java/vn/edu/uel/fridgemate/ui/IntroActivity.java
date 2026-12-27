@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -120,13 +121,26 @@ public class IntroActivity extends BaseActivity {
         @Override
         public void onBindViewHolder(@NonNull Page holder, int page) {
             PageIntroBinding v = holder.view;
-            Ui.sideBySide(v.columns, v.getRoot().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
+            boolean landscape = v.getRoot().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+            Ui.sideBySide(v.columns, landscape);
+            fit(v, landscape);
             v.title.setText(Words.get(TITLES[page]));
             v.text.setText(Words.get(TEXTS[page]));
             v.icon1.setImageResource(ICONS[page][0]);
             v.icon2.setImageResource(ICONS[page][1]);
             v.icon3.setImageResource(ICONS[page][2]);
             tags(v, page);
+        }
+
+        /** Xoay ngang thì chiều cao còn rất ít, nên thu hình và khoảng trống lại để chữ không bị khuất. */
+        private static void fit(PageIntroBinding v, boolean landscape) {
+            float dp = v.getRoot().getResources().getDisplayMetrics().density;
+            v.picture.setPadding(0, Math.round((landscape ? 8 : 40) * dp), 0, 0);
+            ((ViewGroup.MarginLayoutParams) v.title.getLayoutParams()).topMargin = Math.round((landscape ? 0 : 36) * dp);
+            for (ImageView icon : new ImageView[]{v.icon1, v.icon2, v.icon3}) {
+                icon.getLayoutParams().width = icon.getLayoutParams().height = Math.round((landscape ? 64 : 92) * dp);
+            }
+            v.getRoot().requestLayout();
         }
 
         @Override

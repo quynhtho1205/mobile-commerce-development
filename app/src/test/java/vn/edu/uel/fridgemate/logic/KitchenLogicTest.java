@@ -299,6 +299,20 @@ public class KitchenLogicTest {
     }
 
     @Test
+    public void saucesAreNotTheirIngredient() {
+        for (String s : new String[]{"Sốt táo", "sot ca chua", "Apple sauce", "Mứt dâu", "Strawberry jam"}) {
+            assertNull(s, catalog.guess(s).food);
+            assertEquals(s, 4, catalog.guess(s).category);
+        }
+        assertNotNull(catalog.guess("Táo").food);
+        FoodLot mustard = new FoodLot();
+        mustard.name = "Mù tạt";
+        mustard.bought = 100L;
+        new Shelf(catalog).estimate(mustard);
+        assertEquals(160L, (long) mustard.expires);
+    }
+
+    @Test
     public void receiptCountsPiecesInAPack() {
         List<FoodLot> found = new ReceiptParser(catalog).parse(Arrays.asList(
                 "Trứng gà 10 quả x1 35.000", "Ca rot 3 cu 12.000", "Dau hu x2 14.000"));
@@ -319,6 +333,7 @@ public class KitchenLogicTest {
                 Arrays.asList("Táo", "Lê", "Quả bơ", "Dứa", "Củ dền", "Cá trứng", "Thịt bò"), names(bigC));
         assertNull("Táo tính theo quả nên không đổi từ ký", bigC.get(0).qty);
         assertEquals(1114.0, bigC.get(1).qty, 0);
+        assertEquals("Hai dòng bơ cộng lại", 2210.0, bigC.get(2).qty, 0);
         assertEquals(778.0, bigC.get(4).qty, 0);
         assertEquals(688.0, bigC.get(6).qty, 0);
 
