@@ -58,6 +58,13 @@ public class PantryFragment extends BaseFragment {
         super.onDestroyView();
     }
 
+    /** Đang gõ tìm thì cất hình tủ đi, để kết quả nằm ngay dưới ô tìm. */
+    void onKeyboard(boolean open) {
+        if (view == null) return;
+        Ui.show(view.fridge, !(open && view.search.hasFocus()));
+        if (open) view.scroll.scrollTo(0, 0);
+    }
+
     void filterBy(int position) {
         view.search.setText("");
         show(position, -1);

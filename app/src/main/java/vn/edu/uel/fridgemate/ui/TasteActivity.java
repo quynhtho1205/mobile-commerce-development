@@ -79,7 +79,9 @@ public class TasteActivity extends BaseActivity {
         view.dislike.setOnItemClickListener((parent, v, position, id) -> addDislike());
         view.dislike.setOnEditorActionListener((v, action, event) -> {
             addDislike();
-            return true;
+            view.dislike.dismissDropDown();
+            // Trả về false để máy tự đóng bàn phím.
+            return false;
         });
         for (int i = 0; i < Recipe.CUISINES.length; i++) {
             toggle(view.cuisines, Words.list(R.array.cuisines)[i], Recipe.CUISINES[i], taste.cuisines);

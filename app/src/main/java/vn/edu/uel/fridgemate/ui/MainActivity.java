@@ -104,25 +104,30 @@ public class MainActivity extends BaseActivity {
         showAdd(tab);
     }
 
-    /** Khi gõ tìm món, nút Thêm món che mất kết quả nên ẩn đi tới lúc đóng bàn phím. */
+    /** Khi gõ tìm món, nút Thêm món và thanh năm tab che mất kết quả nên ẩn đi tới lúc đóng bàn phím. */
     @Override
     protected void onKeyboard(boolean open) {
+        if (keyboardOpen == open) return;
         keyboardOpen = open;
+        Ui.show(view.nav, !open);
+        Fragment pantry = getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_pantry));
+        if (pantry instanceof PantryFragment) ((PantryFragment) pantry).onKeyboard(open);
         showAdd(view.nav.getSelectedItemId());
     }
 
     @Override
     View bottomBar() {
-        return view.add.getVisibility() == View.VISIBLE ? view.add : view.nav;
+        if (view.add.getVisibility() == View.VISIBLE) return view.add;
+        return view.nav.getVisibility() == View.VISIBLE ? view.nav : null;
     }
 
     private void showAdd(int tab) {
         Ui.show(view.add, !keyboardOpen && (tab == R.id.tab_today || tab == R.id.tab_pantry));
     }
 
-    /** Đang cuộn thì nút Thêm món thu lại còn dấu cộng để đỡ che nội dung. */
+    /** Đang cuộn hoặc chữ lớn thì nút Thêm món thu lại còn dấu cộng để đỡ che nội dung. */
     void shrinkAdd(boolean small) {
-        if (small) view.add.shrink();
+        if (small || AdaptiveRow.isLargeText(this)) view.add.shrink();
         else view.add.extend();
     }
 
