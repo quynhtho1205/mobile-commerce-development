@@ -14,7 +14,7 @@
     <string name="cook_answer_edit">Edit first</string>
     <string name="cook_answer_no">Not cooked</string>
     <string name="taste_title">Your tastes</string>
-    <string name="no_conditions">Clear all conditions</string>
+    <string name="no_conditions">Clear all</string>
     <string name="main_add">Add food</string>
     <string name="login_text">Know what you have, what to cook, what to buy</string>
     <string name="login_intro">Sign in and I will keep your kitchen in your account, so you can open it on another phone.</string>
@@ -164,9 +164,9 @@
     <string name="taste_has">Has %1$s</string>
     <string name="used_hint">%1$s used</string>
     <string name="cooked_none">None of these ingredients are in your kitchen, so I have nothing to deduct.</string>
-    <string name="deduct">Update stock</string>
+    <string name="deduct">Update my kitchen</string>
     <string name="error_number">Enter a number</string>
-    <string name="cooked_done">Stock updated</string>
+    <string name="cooked_done">Kitchen updated</string>
     <string name="cooked_no_change">I did not deduct any amounts.</string>
     <string name="cooked_deducted">I have updated your kitchen, using the oldest food first:</string>
     <string name="finish">Done</string>
@@ -252,7 +252,7 @@
     <string name="not_in_stock">Not in stock</string>
     <string name="is_it_enough">Is it enough?</string>
     <string name="does_not_fit">This dish does not match the tastes or tools you chose.</string>
-    <string name="cook_finished">Finished, update stock</string>
+    <string name="cook_finished">Finished, update my kitchen</string>
     <string name="open">Open</string>
     <string name="not_deducted">I have not updated your kitchen for that dish yet.</string>
     <string name="switch_dish">No, switch dish</string>
@@ -316,7 +316,7 @@
     <string name="error_address">Enter a delivery address</string>
     <string name="slot">%1$s, %2$d:00 to %3$d:00</string>
     <string name="spicy_ok">Spicy is fine</string>
-    <string name="stock_kept">Stock unchanged</string>
+    <string name="stock_kept">Your kitchen is unchanged</string>
     <string name="today_date">Today, %1$s</string>
     <string name="kitchen_empty">Your kitchen is empty</string>
     <string name="nothing_urgent">Nothing urgent today</string>
@@ -414,7 +414,18 @@
         <item>g</item>
         <item>ml</item>
         <item>piece</item>
-        <item>whole</item>
+        <item>piece</item>
+        <item>block</item>
+        <item>head</item>
+        <item>bunch</item>
+        <item>tub</item>
+        <item>pack</item>
+    </string-array>
+    <string-array name="unit_names">
+        <item>g</item>
+        <item>ml</item>
+        <item>piece (egg, fruit)</item>
+        <item>piece (root, bulb)</item>
         <item>block</item>
         <item>head</item>
         <item>bunch</item>
@@ -425,7 +436,7 @@
         <item>g</item>
         <item>ml</item>
         <item>pieces</item>
-        <item>whole</item>
+        <item>pieces</item>
         <item>blocks</item>
         <item>heads</item>
         <item>bunches</item>
@@ -578,4 +589,6 @@
     <string name="me_intro_text">Three pages that show how the app works</string>
     <string name="me_about_text">Where dates, recipes, prices and photos come from</string>
     <string name="item_dishes">What to cook with %1$s</string>
+    <string name="already_have_some">You already have this. I will save the new food as a separate purchase.</string>
+    <string name="filters_more">More options</string>
 </resources>

@@ -92,7 +92,7 @@ final class LotSheet {
 
     private void refresh() {
         view.icon.setImageResource(Ui.icon(activity, kitchen.catalog.iconFor(lot.name, lot.category)));
-        Ui.menu(view.unit, Words.list(R.array.units), Ui.indexOf(Food.UNITS, lot.unit), i -> lot.unit = Food.UNITS[i]);
+        Ui.menu(view.unit, Words.list(R.array.unit_names), Ui.indexOf(Food.UNITS, lot.unit), i -> lot.unit = Food.UNITS[i]);
         Ui.menu(view.place, Words.list(R.array.places), lot.place, i -> {
             lot.place = i;
             estimateAgain();

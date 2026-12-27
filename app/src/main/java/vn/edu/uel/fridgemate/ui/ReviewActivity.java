@@ -116,7 +116,8 @@ public class ReviewActivity extends BaseActivity {
                             + (l.expires == null ? "" : "\n" + Text.capital(Words.get(R.string.expires_on, Dates.day(l.expires), Shelf.sourceName(l)))))
                     .click(() -> edit(l));
             if (same != null) {
-                row.note(Words.get(R.string.already_have, Shelf.totalAmount(same.lots)));
+                row.note(Shelf.knowsAmount(same.lots) ? Words.get(R.string.already_have, Shelf.totalAmount(same.lots))
+                        : Words.get(R.string.already_have_some));
             }
             if (!unanswered || datesEdited.contains(l.id)) {
                 row.tag(kitchen.shelf.timeLeft(l, Dates.today()), kitchen.shelf.status(l, Dates.today()));

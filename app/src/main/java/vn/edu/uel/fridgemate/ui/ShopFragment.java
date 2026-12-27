@@ -289,7 +289,7 @@ public class ShopFragment extends BaseFragment {
         DialogAmountBinding v = DialogAmountBinding.inflate(getLayoutInflater());
         String[] unit = {b.unit};
         v.qty.setText(b.qty == null ? "" : Text.number(b.qty));
-        Ui.menu(v.unit, Words.list(R.array.units), Ui.indexOf(Food.UNITS, b.unit), i -> unit[0] = Food.UNITS[i]);
+        Ui.menu(v.unit, Words.list(R.array.unit_names), Ui.indexOf(Food.UNITS, b.unit), i -> unit[0] = Food.UNITS[i]);
         new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.how_much_to_buy, Text.lower(label(b))))
                 .setView(v.getRoot())
                 .setPositiveButton(Words.get(R.string.save), (d, i) -> {

@@ -14,7 +14,7 @@
     <string name="cook_answer_edit">Sửa lượng</string>
     <string name="cook_answer_no">Chưa nấu</string>
     <string name="taste_title">Khẩu vị của nhà</string>
-    <string name="no_conditions">Bỏ hết điều kiện</string>
+    <string name="no_conditions">Bỏ hết</string>
     <string name="main_add">Thêm món</string>
     <string name="login_text">Biết bếp còn gì, nấu gì, mua gì</string>
     <string name="login_intro">Bạn đăng nhập để mình lưu tủ bếp vào tài khoản, đổi máy vẫn mở lại được.</string>
@@ -164,9 +164,9 @@
     <string name="taste_has">Có %1$s</string>
     <string name="used_hint">%1$s đã dùng</string>
     <string name="cooked_none">Trong tủ không có nguyên liệu nào của món này nên mình không trừ gì cả.</string>
-    <string name="deduct">Trừ kho</string>
+    <string name="deduct">Trừ khỏi tủ</string>
     <string name="error_number">Nhập một số</string>
-    <string name="cooked_done">Đã cập nhật kho</string>
+    <string name="cooked_done">Đã cập nhật tủ bếp</string>
     <string name="cooked_no_change">Mình không trừ số lượng món nào cả.</string>
     <string name="cooked_deducted">Mình đã cập nhật đồ trong tủ, phần cũ được trừ trước:</string>
     <string name="finish">Xong</string>
@@ -225,7 +225,7 @@
     <string name="nothing_soon">Trong tủ chưa có món nào cần dùng sớm</string>
     <string name="allow_then_retry">Bạn cho phép thông báo rồi bấm lại nhé</string>
     <string name="cook_first">Bạn mở một công thức và bấm Nấu món này trước nhé</string>
-    <string name="sample_title">Thay kho bằng dữ liệu mẫu?</string>
+    <string name="sample_title">Thay đồ trong tủ bằng dữ liệu mẫu?</string>
     <string name="sample_text">Mình sẽ xóa đồ trong tủ và danh sách mua hiện tại. Bạn sẽ không lấy lại được.</string>
     <string name="replace">Thay</string>
     <string name="cancel">Hủy</string>
@@ -252,7 +252,7 @@
     <string name="not_in_stock">Chưa có</string>
     <string name="is_it_enough">Xem còn đủ không</string>
     <string name="does_not_fit">Món này không hợp với khẩu vị hoặc dụng cụ bạn đã chọn.</string>
-    <string name="cook_finished">Nấu xong, cập nhật kho</string>
+    <string name="cook_finished">Nấu xong, cập nhật tủ bếp</string>
     <string name="open">Mở</string>
     <string name="not_deducted">Mình chưa cập nhật đồ trong tủ cho món đó.</string>
     <string name="switch_dish">Chưa nấu, đổi món</string>
@@ -280,7 +280,7 @@
     <string name="nothing_on_receipt">Mình chưa thấy món ăn nào trên hóa đơn này. Bạn chụp lại rõ hơn hoặc nhập tay nhé.</string>
     <string name="reading_receipt">Mình đang đọc hóa đơn, bạn đợi chút nhé</string>
     <string name="recognising">Mình đang nhận diện, thường mất vài giây</string>
-    <string name="scan_hint_fridge">Bạn mở cửa tủ và chụp rõ từng ngăn, nhiều nhất %1$d ảnh. Mình sẽ ghi tên món để bạn xem lại trước khi lưu.</string>
+    <string name="scan_hint_fridge">Bạn mở cửa tủ và chụp rõ từng ngăn, nhiều nhất %1$d ảnh. Mình ghi tên món để bạn xem lại trước khi lưu.</string>
     <string name="take_more">Chụp thêm</string>
     <string name="location_denied">Bạn chưa cho phép vị trí</string>
     <string name="allow_location">Cho phép vị trí</string>
@@ -316,7 +316,7 @@
     <string name="error_address">Bạn nhập địa chỉ nhận nhé</string>
     <string name="slot">%1$s, %2$d đến %3$d giờ</string>
     <string name="spicy_ok">Ăn được cay</string>
-    <string name="stock_kept">Giữ nguyên kho</string>
+    <string name="stock_kept">Mình giữ nguyên đồ trong tủ</string>
     <string name="today_date">Hôm nay, %1$s</string>
     <string name="kitchen_empty">Tủ bếp đang trống</string>
     <string name="nothing_urgent">Chưa có món nào cần gấp</string>
@@ -389,6 +389,17 @@
         <item quantity="other">%1$d món cần mua</item>
     </plurals>
     <string-array name="units">
+        <item>g</item>
+        <item>ml</item>
+        <item>quả</item>
+        <item>củ</item>
+        <item>miếng</item>
+        <item>cây</item>
+        <item>bó</item>
+        <item>hộp</item>
+        <item>gói</item>
+    </string-array>
+    <string-array name="unit_names">
         <item>g</item>
         <item>ml</item>
         <item>quả</item>
@@ -554,4 +565,6 @@
     <string name="me_intro_text">Ba trang giúp bạn hiểu nhanh cách dùng app</string>
     <string name="me_about_text">Hạn dùng, công thức, giá và ảnh đến từ đâu</string>
     <string name="item_dishes">Nấu gì với %1$s</string>
+    <string name="already_have_some">Trong tủ đã có món này. Mình sẽ lưu phần mới thành lần mua riêng.</string>
+    <string name="filters_more">Thêm lựa chọn khác</string>
 </resources>

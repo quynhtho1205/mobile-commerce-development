@@ -135,6 +135,12 @@ public final class Shelf {
         return s == Status.CHECK ? 0 : s == Status.SOON ? 1 : 2;
     }
 
+    /** Mọi phần đều có số lượng và không phần nào sắp hết. */
+    public static boolean knowsAmount(List<FoodLot> lots) {
+        for (FoodLot l : lots) if (l.qty == null || l.isLow()) return false;
+        return true;
+    }
+
     /** Tổng lượng của nhiều lần mua, ví dụ "500 g + 1 gói + còn ít". */
     public static String totalAmount(List<FoodLot> lots) {
         Map<String, Double> sums = new LinkedHashMap<>();
