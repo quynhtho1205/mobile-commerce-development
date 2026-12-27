@@ -33,3 +33,8 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Firestore rule tests
+node_modules/
+firestore-debug.log
+firebase-debug.log
