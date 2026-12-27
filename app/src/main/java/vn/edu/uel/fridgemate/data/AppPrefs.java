@@ -5,11 +5,14 @@ import android.content.SharedPreferences;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-/** Lựa chọn dành riêng cho máy này: ngôn ngữ, giao diện sáng tối, đã xem phần giới thiệu chưa. */
+import java.util.Collections;
+import java.util.Set;
+
+/** Lựa chọn dành riêng cho máy này: ngôn ngữ, giao diện sáng tối, đã xem phần giới thiệu và các tin nào. */
 public final class AppPrefs {
     public static final String VIETNAMESE = "vi", ENGLISH = "en";
 
-    private static final String LANGUAGE = "language", NIGHT = "night", INTRO = "intro_seen";
+    private static final String LANGUAGE = "language", NIGHT = "night", INTRO = "intro_seen", NOTICES = "notices_seen";
 
     private AppPrefs() { }
 
@@ -37,6 +40,15 @@ public final class AppPrefs {
 
     public static void setIntroSeen(Context c) {
         prefs(c).edit().putBoolean(INTRO, true).apply();
+    }
+
+    /** Khóa của các tin sau nút chuông mà người dùng đã mở xem. */
+    public static Set<String> seenNotices(Context c) {
+        return prefs(c).getStringSet(NOTICES, Collections.emptySet());
+    }
+
+    public static void setSeenNotices(Context c, Set<String> keys) {
+        prefs(c).edit().putStringSet(NOTICES, keys).apply();
     }
 
     private static SharedPreferences prefs(Context c) {

@@ -28,13 +28,14 @@ import vn.edu.uel.fridgemate.notify.Reminders;
 /** Tab Hôm nay: món cần dùng sớm, câu hỏi sau khi nấu, gợi ý và việc cần để ý. */
 public class TodayFragment extends BaseFragment {
     private FragmentTodayBinding view;
-    private final RowAdapter suggestions = new RowAdapter(), rest = new RowAdapter();
+    private final RowAdapter rest = new RowAdapter();
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         view = FragmentTodayBinding.inflate(inflater, parent, false);
-        view.suggestions.setAdapter(suggestions);
         view.rest.setAdapter(rest);
+        view.bell.setOnClickListener(v -> startActivity(new Intent(requireContext(), NoticesActivity.class)));
+        view.moreDishes.setOnClickListener(v -> host().openTab(R.id.tab_cook));
         view.emptyScan.setOnClickListener(v -> host().scan(false));
         view.emptyManual.setOnClickListener(v -> host().addByHand());
         view.cooked.setOnClickListener(v -> startActivity(new Intent(requireContext(), CookedActivity.class)
@@ -73,9 +74,12 @@ public class TodayFragment extends BaseFragment {
         view.headline.setText(empty ? Words.get(R.string.kitchen_empty)
                 : soon.isEmpty() ? Words.get(R.string.nothing_urgent) : Words.count(R.plurals.soon_count, soon.size()));
         Ui.show(view.empty, empty);
+        boolean news = Notices.hasNew(requireContext(), kitchen);
+        Ui.show(view.bellDot, news);
+        view.bell.setContentDescription(Words.get(news ? R.string.notices_new : R.string.notices_title));
         renderSoon(soon);
         renderPending();
-        renderSuggestions(empty);
+        renderSuggestion(empty);
         renderRest(check, low);
     }
 
@@ -102,22 +106,26 @@ public class TodayFragment extends BaseFragment {
         }
     }
 
-    private void renderSuggestions(boolean empty) {
+    /** Một món hợp nhất cho bữa tới. Đang hỏi món vừa nấu thì chưa gợi ý thêm để màn hình khỏi rối. */
+    private void renderSuggestion(boolean empty) {
         RecipeEngine.Request q = new RecipeEngine.Request();
         q.meal = nextMeal(LocalTime.now());
         q.minutes = 60;
         q.people = kitchen.request.people;
         List<RecipeEngine.Suggestion> found = kitchen.recipes.suggest(q, kitchen.taste(), kitchen.ratings(),
                 kitchen.lots(), Dates.today());
-        List<RowItem> rows = new ArrayList<>();
-        for (RecipeEngine.Suggestion s : found.subList(0, Math.min(3, found.size()))) {
-            rows.add(CookFragment.row(requireContext(), s));
-        }
-        boolean show = !empty && !rows.isEmpty();
+        boolean show = !empty && kitchen.pending() == null && !found.isEmpty();
         Ui.show(view.suggestTitle, show);
-        Ui.show(view.suggestions, show);
+        Ui.show(view.suggestion, show);
+        if (!show) return;
+        RecipeEngine.Suggestion best = found.get(0);
         view.suggestTitle.setText(Words.get(R.string.cook_for, Words.list(R.array.meals)[Recipe.mealIndex(q.meal)]));
-        suggestions.submit(rows);
+        view.dishIcon.setImageResource(Ui.icon(requireContext(), CookFragment.mainFood(best).icon));
+        view.dish.setText(best.recipe.name);
+        view.dishMinutes.setText(Words.get(R.string.minutes, best.recipe.minutes)
+                + (best.recipe.spicy ? ", " + Words.get(R.string.spicy) : ""));
+        view.dishReason.setText(best.reason);
+        view.openDish.setOnClickListener(v -> RecipeActivity.open(requireContext(), best.recipe.id));
     }
 
     private void renderRest(List<String> check, List<String> low) {
