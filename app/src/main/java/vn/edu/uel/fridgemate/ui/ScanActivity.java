@@ -2,7 +2,9 @@ package vn.edu.uel.fridgemate.ui;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -69,6 +71,7 @@ public class ScanActivity extends BaseActivity {
         setContentView(view.getRoot());
         receipt = getIntent().getBooleanExtra(EXTRA_RECEIPT, false);
         view.title.setText(receipt ? Words.get(R.string.scan_receipt) : Words.get(R.string.today_empty_scan));
+        view.guideIcon.setImageResource(receipt ? R.drawable.ic_receipt : R.drawable.ic_pantry);
         view.hint.setText(receipt
                 ? Words.get(R.string.scan_hint_receipt)
                 : Words.get(R.string.scan_hint_fridge, MAX_PHOTOS));
@@ -132,9 +135,13 @@ public class ScanActivity extends BaseActivity {
     private void showPhotos() {
         boolean any = !photos.isEmpty();
         Ui.show(view.preview, any);
+        Ui.show(view.guide, !any);
         Ui.show(view.recognize, any);
         view.recognize.setEnabled(!working && (receipt || Account.firebaseReady(this)));
         view.camera.setText(any ? Words.get(R.string.take_more) : Words.get(R.string.scan_camera));
+        // Chưa có ảnh thì chụp là việc chính, có ảnh rồi thì nút chính là Nhận diện.
+        view.camera.setBackgroundTintList(ColorStateList.valueOf(any ? Color.TRANSPARENT : getColor(R.color.leaf)));
+        view.camera.setTextColor(getColor(any ? R.color.leaf : R.color.on_leaf));
         view.camera.setEnabled(!working && photos.size() < MAX_PHOTOS);
         view.gallery.setEnabled(!working && photos.size() < MAX_PHOTOS);
         Ui.text(view.photoCount, any ? Words.count(R.plurals.photo_count, photos.size()) : null);
