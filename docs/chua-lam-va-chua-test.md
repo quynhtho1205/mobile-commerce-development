@@ -2,18 +2,31 @@
 
 Cập nhật ngày 27/12/2026.
 
+## Đã thử trên máy ảo
+
+Ngày 27/12/2026, bản debug được cài và bấm thử trên máy ảo OPPO Reno8 T 5G (Android 15, API 35, 1080 x 2412), chưa phải máy thật. App không bị văng lần nào. Các phần đã chạy đúng:
+
+1. Giới thiệu, dùng không cần tài khoản, khẩu vị, dữ liệu mẫu và cả năm tab.
+2. Nhập tay, sửa món, đánh dấu còn ít, nấu món, thông báo thử sau bữa ăn và trừ kho.
+3. Thêm nguyên liệu thiếu, nhắc món vẫn còn trong tủ, so giá, đặt đơn thử, nhận hàng, cất vào tủ và hủy đơn.
+4. Vị trí khi từ chối, khi cho phép lại (kể cả qua trang cài đặt) và khi không lấy được. Khoảng cách thử bằng vị trí giả lập. Nút Xem đường đi mở đúng điểm trên Google Maps.
+5. Chụp bằng máy ảnh giả lập, chọn ảnh từ thư viện và đọc một ảnh hóa đơn tự tạo, kể cả khi tắt mạng.
+6. Thông báo thử cho món cần dùng sớm.
+7. Tiếng Anh, giao diện sáng, tối, theo máy, cỡ chữ 130% và 200%.
+8. Tắt mạng, tắt hẳn app rồi mở lại: dữ liệu và cài đặt vẫn còn.
+
 ## Chưa test được
 
-Cả 79 test tự động đều qua, nhưng chúng chạy trên máy chủ, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 86 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
-1. App chạy trên máy OPPO thật hoặc máy ảo. Giao diện mới được soi qua ảnh dựng đúng khổ 1080 x 2412.
+1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng nhập, tạo tài khoản, đồng bộ Firestore với project Firebase thật. Phần chuyển dữ liệu mới thử với tài khoản giả lập. `firestore.rules` đã qua 4 test trên bộ giả lập nhưng chưa chạy trên project thật.
 3. Gemini nhận diện ảnh tủ lạnh thật và độ chính xác. Mới biết yêu cầu đi tới được máy chủ Google và lỗi khóa sai được xử lý.
-4. Chụp bằng máy ảnh và chọn ảnh từ thư viện.
-5. ML Kit đọc hóa đơn thật. Mới thử phần lọc món từ chữ có sẵn. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.
-6. Thông báo tới đúng giờ khi ColorOS tiết kiệm pin.
-7. Lấy vị trí thật và mở bản đồ.
-8. TalkBack và cỡ chữ lớn bằng tay trên máy thật. Mới có test tự động soát nhãn, chữ bị cắt và cỡ nút tới mức 200%.
+4. Máy ảnh thật của OPPO.
+5. ML Kit đọc hóa đơn giấy thật. Mới thử với một ảnh hóa đơn tự tạo, chữ rõ. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.
+6. Thông báo tới đúng giờ, nhất là khi ColorOS tiết kiệm pin. Mới thử bằng nút gửi thông báo thử.
+7. Lấy vị trí thật từ điện thoại.
+8. TalkBack bằng tay và cỡ chữ lớn trên máy thật. Cỡ chữ mới thử trên máy ảo, nhãn đọc mới có test tự động soát.
 9. Bản tiếng Anh chưa được người bản ngữ đọc lại.
 
 ## Chưa làm
