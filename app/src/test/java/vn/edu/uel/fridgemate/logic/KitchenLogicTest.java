@@ -307,4 +307,28 @@ public class KitchenLogicTest {
         assertEquals(2.0, found.get(2).qty, 0);
         assertEquals(20.0, new ReceiptParser(catalog).parse(Arrays.asList("Trung ga 10 qua x2")).get(0).qty, 0);
     }
+
+    /** Chữ chép từ hai hóa đơn siêu thị thật, bỏ thông tin cửa hàng. */
+    @Test
+    public void receiptsFromRealSupermarkets() {
+        List<FoodLot> bigC = new ReceiptParser(catalog).parse(Arrays.asList("1 TAO MY RED DELICIO 62.005d", "1,554 x 39.900d/Kg",
+                "1 BO SAP 56.720d", "1,724 x 32.900d/Kg", "1 BO BOOTH 20.363d", "0,486 x 41.900d/Kg", "2 DAU COOKING RANEE 32.000d",
+                "1 CA TRUNG NAUY SIZE 69.900d", "1 THAN BO 214.656d", "0,688 x 312.000d/Kg", "1 A TAO MY -9.900d"));
+        assertEquals("Quả bơ không phải thịt bò, cá trứng không phải trứng", Arrays.asList("tao", "bo"), ids(bigC));
+        assertNull("Táo tính theo quả nên không đổi từ ký", bigC.get(0).qty);
+        assertEquals(688.0, bigC.get(1).qty, 0);
+
+        List<FoodLot> coop = new ReceiptParser(catalog).parse(Arrays.asList("8851932407922 NTT POND vitamin n.milk 4", "VAT10% 1 145.000 145.000",
+                "8934673100441 S-STuoiVNMGreenFarmitdg", "VAT8% 1 20.000 20.000", "Thit heo xay kg", "VAT5% 0,272kg 69.900 19.012",
+                "8938508492459 Nam ngan nhi kho LY TUONG", "VAT5% 1 20.600 20.600"));
+        assertEquals("Sữa rửa mặt không phải sữa", Arrays.asList("sua", "heoxay", "nam"), ids(coop));
+        assertEquals(272.0, coop.get(1).qty, 0);
+        assertNull(coop.get(0).qty);
+    }
+
+    private static List<String> ids(List<FoodLot> lots) {
+        List<String> out = new ArrayList<>();
+        for (FoodLot l : lots) out.add(l.foodId);
+        return out;
+    }
 }

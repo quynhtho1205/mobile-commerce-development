@@ -21,7 +21,7 @@ Với project Firebase thật, đã thử trên máy ảo: tạo tài khoản, c
 
 ## Chưa test được
 
-Cả 97 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 98 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng xuất rồi đăng nhập lại, mở cùng tài khoản trên máy thứ hai và đổi mật khẩu với project Firebase thật.

@@ -17,7 +17,11 @@ public final class ReceiptParser {
             Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(kg|gr|gram|g|ml|lít|lit|l)(?![\\p{L}])", Pattern.CASE_INSENSITIVE);
     private static final Pattern COUNT = Pattern.compile("(?:^|\\s)(?:x\\s?(\\d{1,2})|(\\d{1,2})\\s?x)(?=\\s|$)", Pattern.CASE_INSENSITIVE);
     private static final String[] SKIP = {"tong", "tien mat", "tien thua", "thanh toan", "vat", "giam gia", "khuyen mai",
-            "hoa don", "thu ngan", "dia chi", "hotline", "dien thoai", "ma so", "cam on", "so luong", "don gia", "the "};
+            "hoa don", "thu ngan", "dia chi", "hotline", "dien thoai", "ma so", "cam on", "so luong", "don gia", "the ",
+            "bot giat", "sua tam", "sua rua", "sua duong", "dau goi", "pond"};
+    /** Dòng cân ký nằm dưới tên món, ví dụ "0,688 x 312.000d/Kg". */
+    private static final Pattern WEIGHED = Pattern.compile("(\\d+[.,]\\d{3})\\s*x\\s.*/\\s*kg", Pattern.CASE_INSENSITIVE);
+    private static final Pattern NEGATIVE = Pattern.compile("\\s-\\s?\\d");
 
     private final Catalog catalog;
 
@@ -28,9 +32,15 @@ public final class ReceiptParser {
     /** Chỉ giữ dòng có món app nhận ra. Người dùng thêm phần còn sót ở bước xem lại. */
     public List<FoodLot> parse(List<String> lines) {
         Map<String, FoodLot> found = new LinkedHashMap<>();
-        for (String line : lines) {
+        FoodLot last = null;
+        for (String raw : lines) {
+            // Siêu thị hay viết tắt sữa tươi thành S.Tuoi hoặc S-STuoi rồi dính liền tên hãng.
+            String line = raw.replaceAll("(?i)(?<![\\p{L}])s[.-]?s?\\.?tuoi", "sua tuoi ");
+            if (last != null && last.qty == null) readWeightBelow(line, last);
+            last = null;
             String plain = " " + Text.plain(line) + " ";
-            if (shouldSkip(plain)) continue;
+            // Giá âm là món trả lại hoặc dòng bớt tiền.
+            if (shouldSkip(plain) || NEGATIVE.matcher(line).find()) continue;
             Catalog.Guess g = catalog.guess(line);
             if (g == null || g.food == null) continue;
             FoodLot lot = new FoodLot();
@@ -41,7 +51,10 @@ public final class ReceiptParser {
             lot.unit = g.food.unit;
             readAmount(line, lot);
             FoodLot before = found.get(lot.foodId);
-            if (before == null) found.put(lot.foodId, lot);
+            if (before == null) {
+                found.put(lot.foodId, lot);
+                last = lot;
+            }
             else if (before.qty != null && lot.qty != null && before.unit.equals(lot.unit)) before.qty += lot.qty;
         }
         return new ArrayList<>(found.values());
@@ -50,6 +63,16 @@ public final class ReceiptParser {
     private static boolean shouldSkip(String plain) {
         for (String s : SKIP) if (plain.contains(" " + s)) return true;
         return false;
+    }
+
+    /** Nhiều siêu thị in số ký ở dòng ngay dưới tên món. */
+    private void readWeightBelow(String line, FoodLot lot) {
+        if (!"g".equals(lot.unit)) return;
+        Catalog.Guess g = catalog.guess(line);
+        if (g != null && g.food != null) return;
+        Matcher m = WEIGHED.matcher(line);
+        if (m.find()) lot.qty = (double) Math.round(Double.parseDouble(m.group(1).replace(',', '.')) * 1000);
+        else readAmount(line, lot);
     }
 
     /** Hóa đơn ghi rõ thì lấy, không ghi thì để trống chứ không đoán. */
