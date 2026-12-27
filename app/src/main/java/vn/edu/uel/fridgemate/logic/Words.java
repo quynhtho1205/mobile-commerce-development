@@ -27,12 +27,13 @@ public final class Words {
     public static void use(Context c) {
         words = wrap(c.getApplicationContext());
         english = AppPrefs.ENGLISH.equals(AppPrefs.language(c));
-        // Bộ chọn ngày của Material lấy tên tháng theo ngôn ngữ mặc định của tiến trình.
-        Locale.setDefault(locale(c));
     }
 
     /** Bọc context để layout XML cũng lấy đúng ngôn ngữ. Chỉ ghi đè ngôn ngữ, giữ cỡ chữ và chế độ tối. */
     public static Context wrap(Context c) {
+        // Bộ chọn ngày của Material lấy tên tháng theo ngôn ngữ mặc định của tiến trình.
+        // Android trả nó về ngôn ngữ của máy mỗi lần mở màn hình nên phải đặt lại ở đây.
+        Locale.setDefault(locale(c));
         Configuration only = new Configuration();
         only.setLocale(locale(c));
         return c.createConfigurationContext(only);

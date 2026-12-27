@@ -21,6 +21,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 
+import java.util.Locale;
+
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.data.AppPrefs;
@@ -97,6 +99,19 @@ public class ChoicesTest extends ScreenTestBase {
         kitchen.setLanguage(AppPrefs.ENGLISH);
         Words.use(app);
         assertEquals("Chicken", TestKitchen.reopen().catalog.food("ga").name);
+    }
+
+    @Test
+    public void openingAScreenSetsTheLanguageOfTheDatePicker() {
+        Locale device = Locale.getDefault();
+        try {
+            // Android làm đúng như vậy mỗi lần mở một màn hình.
+            Locale.setDefault(Locale.US);
+            tab(R.id.tab_me);
+            assertEquals("vi", Locale.getDefault().getLanguage());
+        } finally {
+            Locale.setDefault(device);
+        }
     }
 
     @Test
