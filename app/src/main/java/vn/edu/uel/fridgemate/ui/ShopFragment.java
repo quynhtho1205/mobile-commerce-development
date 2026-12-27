@@ -8,8 +8,10 @@ import android.content.pm.PackageManager;
 import android.graphics.Paint;
 import android.location.Location;
 import android.location.LocationManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,15 +54,24 @@ public class ShopFragment extends BaseFragment {
     private FragmentShopBinding view;
     private final BuyAdapter list = new BuyAdapter();
     private final RowAdapter stores = new RowAdapter();
-    private boolean storesOpen, nearest;
+    private boolean storesOpen, nearest, denied, retrying, couldExplain, inSettings;
     private Location location;
     private String locationNote = "";
     private CancellationSignal locating;
 
     private final ActivityResultLauncher<String> askLocation = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) locate();
-                else useDefaultPlace(Words.get(R.string.location_denied));
+                boolean again = retrying;
+                retrying = false;
+                if (granted) {
+                    locate();
+                    return;
+                }
+                useDefaultPlace(Words.get(R.string.location_denied));
+                denied = true;
+                renderStores();
+                // Trước và sau khi hỏi đều không được giải thích nghĩa là Android đã thôi hiện hộp hỏi.
+                if (again && !couldExplain && !canExplain()) openAppSettings();
             });
 
     @Override
@@ -77,11 +88,23 @@ public class ShopFragment extends BaseFragment {
         view.orders.setOnClickListener(v -> startActivity(new Intent(requireContext(), OrdersActivity.class)));
         view.bought.setOnClickListener(v -> storeBought());
         view.findStores.setOnClickListener(v -> openStores());
+        view.allowLocation.setOnClickListener(v -> {
+            retrying = true;
+            openStores();
+        });
         Ui.chip(view.sort, Words.get(R.string.cheapest), !nearest, on -> sortBy(!on));
         Ui.chip(view.sort, Words.get(R.string.nearest), nearest, this::sortBy);
         view.priceNote.setText(Words.get(R.string.price_note, 
                 Dates.full(LocalDate.parse(kitchen.catalog.pricesUpdated()).toEpochDay())));
         return view.getRoot();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Vừa ở trang cài đặt về mà đã cho phép thì tìm vị trí luôn.
+        if (inSettings && allowed()) locate();
+        inSettings = false;
     }
 
     @Override
@@ -164,6 +187,7 @@ public class ShopFragment extends BaseFragment {
         Ui.show(view.stores, storesOpen);
         if (!storesOpen) return;
         view.locationNote.setText(locationNote);
+        Ui.show(view.allowLocation, denied);
         List<BuyItem> items = toBuy();
         List<RowItem> rows = new ArrayList<>();
         for (PriceBook.Quote q : new PriceBook(kitchen.catalog).compare(items, lat(), lng(), nearest)) {
@@ -192,9 +216,28 @@ public class ShopFragment extends BaseFragment {
     }
 
     private void openStores() {
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION)
-                == PackageManager.PERMISSION_GRANTED) locate();
-        else askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION);
+        if (allowed()) {
+            retrying = false;
+            locate();
+            return;
+        }
+        couldExplain = canExplain();
+        askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION);
+    }
+
+    private boolean allowed() {
+        return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private boolean canExplain() {
+        return shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION);
+    }
+
+    private void openAppSettings() {
+        inSettings = true;
+        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", requireContext().getPackageName(), null)));
     }
 
     @SuppressLint("MissingPermission") // Chỉ gọi sau khi đã được cấp quyền.
@@ -232,6 +275,7 @@ public class ShopFragment extends BaseFragment {
 
     private void useDefaultPlace(String why) {
         storesOpen = true;
+        denied = false;
         location = null;
         locationNote = Words.get(R.string.location_default, why, kitchen.catalog.centerName());
         renderStores();

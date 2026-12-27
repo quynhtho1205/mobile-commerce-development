@@ -11,6 +11,7 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.TextView;
 
@@ -371,6 +372,48 @@ public class ScreensTest extends ScreenTestBase {
         assertShows(main, "Bạn chưa cho phép vị trí");
         assertShows(main, "giá mẫu");
         shoot(main, "16-shop");
+    }
+
+    @Test
+    public void deniedLocationCanBeAllowedLater() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_shop);
+        assertEquals(View.GONE, main.findViewById(R.id.allow_location).getVisibility());
+        click(main, R.id.find_stores);
+        denyLocation(main);
+        assertEquals(View.VISIBLE, main.findViewById(R.id.allow_location).getVisibility());
+        assertNull("Lần đầu từ chối thì không tự mở cài đặt", openedSettings(main));
+
+        // Android không hiện hộp hỏi nữa nên phải mở trang cài đặt của app.
+        click(main, R.id.allow_location);
+        denyLocation(main);
+        Intent settings = openedSettings(main);
+        assertNotNull(settings);
+        assertEquals("package:" + app.getPackageName(), settings.getDataString());
+
+        Shadows.shadowOf(app).grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION);
+        LocationManager m = app.getSystemService(LocationManager.class);
+        for (String p : m.getAllProviders()) Shadows.shadowOf(m).setProviderEnabled(p, false);
+        main.getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_shop)).onStart();
+        settle();
+        assertShows(main, "Điện thoại đang tắt vị trí");
+        assertEquals(View.GONE, main.findViewById(R.id.allow_location).getVisibility());
+    }
+
+    /** Robolectric ghi cả hộp hỏi quyền vào danh sách màn hình đã mở, nên phải lọc ra. */
+    private Intent openedSettings(MainActivity main) {
+        Intent i;
+        while ((i = Shadows.shadowOf(main).getNextStartedActivity()) != null) {
+            if (Settings.ACTION_APPLICATION_DETAILS_SETTINGS.equals(i.getAction())) return i;
+        }
+        return null;
+    }
+
+    private void denyLocation(MainActivity main) {
+        ShadowActivity.PermissionsRequest asked = Shadows.shadowOf(main).getLastRequestedPermission();
+        main.onRequestPermissionsResult(asked.requestCode, asked.requestedPermissions,
+                new int[]{PackageManager.PERMISSION_DENIED});
+        settle();
     }
 
     @Test

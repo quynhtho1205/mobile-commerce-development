@@ -290,6 +290,7 @@
     <string name="scan_hint_fridge">Mở cửa tủ và chụp rõ từng ngăn, tối đa %1$d ảnh. App nhận ra tên món, bạn xem lại rồi mới lưu.</string>
     <string name="take_more">Chụp thêm</string>
     <string name="location_denied">Bạn chưa cho phép vị trí</string>
+    <string name="allow_location">Cho phép vị trí</string>
     <string name="cheapest">Rẻ nhất</string>
     <string name="nearest">Gần nhất</string>
     <string name="type_item_first">Gõ tên món cần mua trước</string>

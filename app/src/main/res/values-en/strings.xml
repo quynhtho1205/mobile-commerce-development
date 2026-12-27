@@ -290,6 +290,7 @@
     <string name="scan_hint_fridge">Open the fridge and photograph each shelf clearly, up to %1$d photos. The app recognises names, and you review them before saving.</string>
     <string name="take_more">Take another</string>
     <string name="location_denied">Location is not allowed</string>
+    <string name="allow_location">Allow location</string>
     <string name="cheapest">Cheapest</string>
     <string name="nearest">Nearest</string>
     <string name="type_item_first">Type an item first</string>

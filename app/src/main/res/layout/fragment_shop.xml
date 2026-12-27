@@ -131,6 +131,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/allow_location"
+                    style="@style/BtnText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:text="@string/allow_location"
+                    android:visibility="gone" />
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/store_list"
                     android:layout_width="match_parent"
