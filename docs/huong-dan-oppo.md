@@ -30,6 +30,12 @@ Không có Firebase app vẫn chạy, chỉ thiếu đăng nhập và nhận di�
 3. Vào Authentication, bật Email/Password.
 4. Vào Firestore Database, tạo database ở chế độ production, mở tab Rules, dán nội dung file `firestore.rules` rồi Publish.
 5. Vào AI Services, AI Logic, bấm Get started, chọn Gemini Developer API. Theo tài liệu của Firebase thì lựa chọn này bắt đầu dùng không mất phí.
-6. Chạy lại app bằng nút Run và bấm Nhận diện với một ảnh. Trong Logcat của Android Studio, tìm chữ `debug secret`, chép mã đó. Vào App Check, tab Apps, chọn Manage debug tokens của app rồi dán vào. Không làm bước này thì Firebase từ chối nhận diện.
+6. Chạy lại app bằng nút Run và bấm Nhận diện với một ảnh. Lần này báo lỗi là đúng. Để máy đang cắm hoặc máy ảo đang mở, chỉ một máy thôi, rồi dán dòng dưới vào Terminal trên Mac. Mã của máy được chép thẳng vào bộ nhớ tạm, Terminal không hiện gì.
+
+   ```bash
+   ~/Library/Android/sdk/platform-tools/adb exec-out "run-as vn.edu.uel.fridgemate sh -c 'cat shared_prefs/*appcheck.debug*'" | grep -oE '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}' | head -1 | tr -d '\n' | pbcopy
+   ```
+
+   Vào App Check, tab Apps, bấm dấu ba chấm của app, chọn Manage debug tokens, Add debug token rồi dán mã. Không làm bước này thì Firebase từ chối nhận diện. Mã là bí mật, đừng gửi vào chat hay commit.
 
 Mã ở bước 6 gắn với bản cài trên máy. Gỡ app rồi cài lại thì phải đăng ký mã mới, nên trước hôm thuyết trình đừng gỡ app.

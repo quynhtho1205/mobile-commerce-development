@@ -40,7 +40,7 @@ Layouts were checked at the size of the OPPO Reno8 T 5G (1080 x 2412). See [the 
 3. Under **Authentication**, enable the **Email/Password** provider.
 4. Create a **Cloud Firestore** database in production mode and publish the rules in [`firestore.rules`](firestore.rules).
 5. Under **AI Services > AI Logic**, choose **Get started** and then **Gemini Developer API**. This also turns on App Check for AI Logic.
-6. Run the debug build once, find the App Check debug token in Logcat, and register it under **App Check > Apps > Manage debug tokens**. Without this step fridge recognition is rejected.
+6. Run the debug build once, tap **Recognise** once so the App Check debug token is created, copy it with the Terminal command in [the OPPO guide](docs/huong-dan-oppo.md), and register it under **App Check > Apps > Manage debug tokens**. Without this step fridge recognition is rejected.
 
 Release builds have no App Check provider yet, so fridge recognition works only in debug builds until Play Integrity is added.
 
@@ -50,7 +50,7 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-96 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+97 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
 The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
 

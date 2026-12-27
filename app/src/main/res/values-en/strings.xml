@@ -603,4 +603,7 @@
     <string name="error_password_current">The current password is not correct</string>
     <string name="error_password_same">The new password must be different from the current one</string>
     <string name="error_password_again">The two passwords do not match</string>
+    <string name="error_scan_rejected">Firebase has not approved this install for photo recognition. Register the App Check token of this device, or type the items.</string>
+    <string name="error_scan_busy">The recognition service is busy or out of quota. Wait a few minutes and try again, or type the items.</string>
+    <string name="error_scan_other">I could not recognise this photo. Try again in a few minutes, or type the items.</string>
 </resources>

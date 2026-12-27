@@ -17,11 +17,15 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.google.common.util.concurrent.ListenableFuture;
+import com.google.firebase.ai.type.QuotaExceededException;
+import com.google.firebase.ai.type.RequestTimeoutException;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -193,10 +197,23 @@ public class ScanActivity extends BaseActivity {
             @Override
             public void onError(Throwable error) {
                 if (isDestroyed()) return;
-                fail(Words.get(R.string.error_recognise));
+                fail(explain(error));
                 Ui.show(view.sample, true);
             }
         });
+    }
+
+    /** Nói đúng nguyên nhân, để người dùng không đi kiểm tra mạng khi lỗi nằm ở chỗ khác. */
+    static String explain(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            String detail = String.valueOf(t.getMessage()).toLowerCase(Locale.ROOT);
+            if (detail.contains("app check") || detail.contains("app attestation")) return Words.get(R.string.error_scan_rejected);
+            if (t instanceof QuotaExceededException || detail.contains("overloaded")) return Words.get(R.string.error_scan_busy);
+            if (t instanceof IOException || t instanceof RequestTimeoutException || t instanceof CancellationException) {
+                return Words.get(R.string.error_recognise);
+            }
+        }
+        return Words.get(R.string.error_scan_other);
     }
 
     private void readReceipt(List<Bitmap> images, int index, List<String> lines) {
