@@ -72,12 +72,21 @@ abstract class BaseActivity extends AppCompatActivity implements Kitchen.Listene
     /** Vẽ lại màn hình từ dữ liệu hiện tại. Chỉ được gọi khi dữ liệu đã sẵn sàng. */
     protected abstract void render();
 
+    /** Thanh nằm dưới cùng màn hình. Lời nhắn hiện phía trên để không che nút, null nếu không có. */
+    @Nullable
+    View bottomBar() {
+        return findViewById(R.id.bottom_bar);
+    }
+
+    private Snackbar snackbar(String text) {
+        return Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG).setAnchorView(bottomBar());
+    }
+
     void message(String text) {
-        Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG).show();
+        snackbar(text).show();
     }
 
     void message(String text, String action, Runnable onAction) {
-        Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG)
-                .setAction(action, v -> onAction.run()).show();
+        snackbar(text).setAction(action, v -> onAction.run()).show();
     }
 }
