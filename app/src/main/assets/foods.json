@@ -957,6 +957,12 @@
   }
  ],
  "iconAliases": [
+  {"icon": "qbo", "category": 1, "name": "Quả bơ", "nameEn": "Avocado", "names": ["quả bơ", "trái bơ", "bơ sáp", "bơ booth", "bơ hass", "bơ 034"]},
+  {"icon": "tao", "category": 1, "name": "Lê", "nameEn": "Pear", "names": ["lê"]},
+  {"icon": "dua", "category": 1, "name": "Dứa", "nameEn": "Pineapple", "names": ["dứa thơm", "quả dứa", "trái thơm"]},
+  {"icon": "cr", "category": 1, "name": "Củ dền", "nameEn": "Beetroot", "names": ["củ dền"]},
+  {"icon": "ca", "category": 0, "name": "Cá trứng", "nameEn": "Capelin", "names": ["cá trứng"]},
+  {"icon": "nam", "category": 1, "names": ["nấm ngân nhĩ", "ngân nhĩ"]},
   {
    "icon": "chanh",
    "category": 1,
@@ -1022,20 +1028,13 @@
    "icon": "qbo",
    "category": 1,
    "names": [
-    "bơ",
-    "quả bơ",
-    "bơ sáp",
-    "bơ booth",
-    "bơ hass",
-    "bơ 034",
-    "trái bơ"
+    "bơ"
    ]
   },
   {
    "icon": "tao",
    "category": 1,
    "names": [
-    "lê",
     "đào",
     "mận",
     "lựu"
@@ -1109,7 +1108,6 @@
    "names": [
     "cá",
     "cá thu",
-    "cá trứng",
     "cá basa",
     "cá ngừ",
     "cá lóc",

@@ -33,6 +33,8 @@ public final class Catalog {
         public Food food;
         public String icon;
         public int category;
+        /** Tên món khi app nhận ra nhưng chưa có trong danh mục, null nếu chỉ đoán được hình. */
+        public String name;
     }
 
     private static class Alias {
@@ -191,6 +193,7 @@ public final class Catalog {
             Guess g = new Guess();
             g.icon = j.getString("icon");
             g.category = j.getInt("category");
+            if (j.has("name")) g.name = j.getString(Words.english() ? "nameEn" : "name");
             for (String s : strings(j.getJSONArray("names"))) addAlias(s, g);
         }
     }
