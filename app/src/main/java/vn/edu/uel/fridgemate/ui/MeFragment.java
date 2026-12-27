@@ -54,6 +54,7 @@ public class MeFragment extends BaseFragment {
         view.sample.setOnClickListener(v -> confirmSample());
         view.notifyNote.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
+        view.intro.setOnClickListener(v -> startActivity(new Intent(requireContext(), IntroActivity.class)));
         addLanguages();
         addThemes();
         view.about.setText(Words.get(R.string.about));

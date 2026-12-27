@@ -20,6 +20,7 @@ public final class TestKitchen {
     public static Kitchen fresh() {
         Context c = ApplicationProvider.getApplicationContext();
         c.deleteDatabase("fridgemate.db");
+        AppPrefs.setIntroSeen(c);
         AppPrefs.setLanguage(c, AppPrefs.VIETNAMESE);
         Words.use(c);
         Catalog.get(c).useLanguage();

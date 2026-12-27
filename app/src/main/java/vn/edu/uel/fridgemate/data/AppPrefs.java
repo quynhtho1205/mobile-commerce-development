@@ -5,11 +5,11 @@ import android.content.SharedPreferences;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-/** Lựa chọn dành riêng cho máy này: ngôn ngữ, giao diện sáng tối. */
+/** Lựa chọn dành riêng cho máy này: ngôn ngữ, giao diện sáng tối, đã xem phần giới thiệu chưa. */
 public final class AppPrefs {
     public static final String VIETNAMESE = "vi", ENGLISH = "en";
 
-    private static final String LANGUAGE = "language", NIGHT = "night";
+    private static final String LANGUAGE = "language", NIGHT = "night", INTRO = "intro_seen";
 
     private AppPrefs() { }
 
@@ -29,6 +29,14 @@ public final class AppPrefs {
 
     public static void setNightMode(Context c, int mode) {
         prefs(c).edit().putInt(NIGHT, mode).apply();
+    }
+
+    public static boolean introSeen(Context c) {
+        return prefs(c).getBoolean(INTRO, false);
+    }
+
+    public static void setIntroSeen(Context c) {
+        prefs(c).edit().putBoolean(INTRO, true).apply();
     }
 
     private static SharedPreferences prefs(Context c) {

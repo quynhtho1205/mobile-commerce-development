@@ -530,6 +530,7 @@
     <string name="theme_system">Follow phone</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="me_intro">See the introduction again</string>
     <string name="language_vi">Tiếng Việt</string>
     <string name="language_en">English</string>
     <string name="storage_line">Usually keeps %1$s in the %2$s, according to %3$s.</string>
@@ -538,6 +539,19 @@
     <string name="source_unl">the University of Nebraska–Lincoln</string>
     <string name="source_clemson">Clemson University</string>
     <string name="source_foodkeeper">USDA FoodKeeper</string>
+    <string name="intro_1_title">Know what you have</string>
+    <string name="intro_1_text">Photograph the fridge or a receipt. The app lists the food and tells you what to use soon. You always review before saving.</string>
+    <string name="intro_2_title">Cook with what you have</string>
+    <string name="intro_2_text">Get dishes that use your food and suit your taste and time. After cooking, stock changes only when you confirm.</string>
+    <string name="intro_3_title">Buy only what is missing</string>
+    <string name="intro_3_text">Missing ingredients go to your list. Compare nearby stores and place a trial order. Prices and stores are sample data.</string>
+    <string name="intro_have">In stock</string>
+    <string name="intro_buy">To buy</string>
+    <string name="intro_got">Bought</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_start">Get started</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_page">Page %1$d of %2$d</string>
     <string name="edit_amount">Change the amount of %1$s, now %2$s</string>
     <plurals name="days">
         <item quantity="one">%1$d day</item>

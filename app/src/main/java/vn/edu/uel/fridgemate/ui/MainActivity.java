@@ -11,6 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
+import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.databinding.ActivityMainBinding;
 import vn.edu.uel.fridgemate.logic.Words;
@@ -27,6 +28,11 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(@Nullable Bundle state) {
         super.onCreate(state);
+        if (!AppPrefs.introSeen(this)) {
+            startActivity(new Intent(this, IntroActivity.class));
+            finish();
+            return;
+        }
         if (Account.uid(this) == null && !Account.isGuest(this)) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();

@@ -144,6 +144,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/me_sample" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/intro"
+            style="@style/BtnAlt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/me_intro" />
         <TextView
             style="@style/H2"
             android:layout_width="match_parent"

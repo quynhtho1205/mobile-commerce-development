@@ -508,6 +508,7 @@
     <string name="theme_system">Theo máy</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
+    <string name="me_intro">Xem lại phần giới thiệu</string>
     <string name="language_vi">Tiếng Việt</string>
     <string name="language_en">English</string>
     <string name="storage_line">Thường để được %1$s ở %2$s, theo %3$s.</string>
@@ -516,6 +517,19 @@
     <string name="source_unl">Đại học Nebraska Lincoln</string>
     <string name="source_clemson">Đại học Clemson</string>
     <string name="source_foodkeeper">USDA FoodKeeper</string>
+    <string name="intro_1_title">Biết trong bếp còn gì</string>
+    <string name="intro_1_text">Chụp tủ lạnh hoặc hóa đơn, app ghi món giúp bạn và nhắc món nào nên dùng sớm. Bạn luôn xem lại trước khi lưu.</string>
+    <string name="intro_2_title">Có gì nấu nấy</string>
+    <string name="intro_2_text">App gợi ý món từ đồ có sẵn, hợp khẩu vị và thời gian của bạn. Nấu xong, bạn xác nhận thì kho mới được trừ.</string>
+    <string name="intro_3_title">Thiếu gì mua nấy</string>
+    <string name="intro_3_text">Món thiếu được đưa vào danh sách mua. So giá giữa các cửa hàng gần bạn rồi đặt thử. Giá và cửa hàng là dữ liệu mẫu.</string>
+    <string name="intro_have">Có sẵn</string>
+    <string name="intro_buy">Cần mua</string>
+    <string name="intro_got">Đã mua</string>
+    <string name="intro_next">Tiếp</string>
+    <string name="intro_start">Bắt đầu</string>
+    <string name="intro_skip">Bỏ qua</string>
+    <string name="intro_page">Trang %1$d trên %2$d</string>
     <string name="edit_amount">Sửa số lượng %1$s, đang là %2$s</string>
     <plurals name="days">
         <item quantity="other">%1$d ngày</item>
