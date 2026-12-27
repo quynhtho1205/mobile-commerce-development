@@ -60,7 +60,10 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.hasExtra(EXTRA_TAB)) openTab(intent.getIntExtra(EXTRA_TAB, R.id.tab_today));
+        int tab = intent.getIntExtra(EXTRA_TAB, 0);
+        // Vừa cất món xong thì bỏ bộ lọc cũ, kẻo món mới không hiện ra.
+        if (tab == R.id.tab_pantry) openPantry(PantryFragment.ALL);
+        else if (tab != 0) openTab(tab);
         greet(intent);
     }
 

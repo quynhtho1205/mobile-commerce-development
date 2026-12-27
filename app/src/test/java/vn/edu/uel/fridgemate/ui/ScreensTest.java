@@ -185,6 +185,20 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void storedItemIsVisibleDespiteAnOldSearch() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        TextView search = main.findViewById(R.id.search);
+        search.setText("trung");
+        settle();
+        assertNull(find(main.findViewById(R.id.list), "Kimchi"));
+        main.onNewIntent(new Intent(app, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_pantry));
+        settle();
+        assertEquals("", search.getText().toString());
+        assertNotNull(find(main.findViewById(R.id.list), "Kimchi"));
+    }
+
+    @Test
     public void pantryFiltersAndSearches() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_pantry);
