@@ -3,12 +3,14 @@ package vn.edu.uel.fridgemate.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.navigation.NavigationBarView;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
@@ -41,13 +43,15 @@ public class MainActivity extends BaseActivity {
         }
         view = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(view.getRoot());
-        view.nav.setOnItemSelectedListener(item -> {
-            showTab(item.getItemId());
-            return true;
-        });
+        for (NavigationBarView bar : new NavigationBarView[]{view.nav, view.rail}) {
+            bar.setOnItemSelectedListener(item -> {
+                showTab(item.getItemId());
+                return true;
+            });
+        }
         view.add.setOnClickListener(v -> chooseHowToAdd());
         if (state == null) {
-            view.nav.setSelectedItemId(getIntent().getIntExtra(EXTRA_TAB, R.id.tab_today));
+            bar().setSelectedItemId(getIntent().getIntExtra(EXTRA_TAB, R.id.tab_today));
             greet(getIntent());
         }
     }
@@ -55,7 +59,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onRestoreInstanceState(Bundle state) {
         super.onRestoreInstanceState(state);
-        if (view != null) showTab(view.nav.getSelectedItemId());
+        if (view != null) showTab(bar().getSelectedItemId());
     }
 
     @Override
@@ -80,8 +84,31 @@ public class MainActivity extends BaseActivity {
         startActivity(new Intent(this, TasteActivity.class).putExtra(TasteActivity.EXTRA_FIRST, true));
     }
 
+    /** Màn hình ngang thấp nên năm tab chuyển sang cột bên trái. */
+    private NavigationBarView bar() {
+        return isLandscape() ? view.rail : view.nav;
+    }
+
+    @Override
+    protected void onRotate(boolean landscape) {
+        if (view == null) return;
+        int tab = (landscape ? view.nav : view.rail).getSelectedItemId();
+        Ui.show(view.rail, landscape);
+        Ui.show(view.nav, !landscape && !keyboardOpen);
+        if (bar().getSelectedItemId() != tab) bar().getMenu().findItem(tab).setChecked(true);
+        ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.add.getLayoutParams();
+        p.bottomMargin = Math.round((landscape ? 16 : 96) * getResources().getDisplayMetrics().density);
+        view.add.setLayoutParams(p);
+    }
+
+    /** Cột tab đã chiếm một phần chiều ngang nên không chừa trống thêm. */
+    @Override
+    protected int maxWidth() {
+        return Integer.MAX_VALUE / 4;
+    }
+
     void openTab(int tab) {
-        view.nav.setSelectedItemId(tab);
+        bar().setSelectedItemId(tab);
     }
 
     void openPantry(int filter) {
@@ -109,10 +136,10 @@ public class MainActivity extends BaseActivity {
     protected void onKeyboard(boolean open) {
         if (keyboardOpen == open) return;
         keyboardOpen = open;
-        Ui.show(view.nav, !open);
+        Ui.show(view.nav, !open && !isLandscape());
         Fragment pantry = getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_pantry));
         if (pantry instanceof PantryFragment) ((PantryFragment) pantry).onKeyboard(open);
-        showAdd(view.nav.getSelectedItemId());
+        showAdd(bar().getSelectedItemId());
     }
 
     @Override

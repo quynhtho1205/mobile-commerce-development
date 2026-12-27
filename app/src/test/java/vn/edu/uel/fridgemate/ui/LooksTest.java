@@ -52,27 +52,29 @@ public class LooksTest extends ScreenTestBase {
     private static final Pattern VIETNAMESE =
             Pattern.compile("[ăâêôơưĂÂÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵĐ]");
 
-    @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1} {2}")
+    @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1} {2} {3}")
     public static Collection<Object[]> looks() {
         return Arrays.asList(new Object[][]{
-                {"vi", "notnight", 1f}, {"vi", "night", 1f}, {"en", "notnight", 1f}, {"en", "night", 1f},
-                {"vi", "notnight", 1.3f}, {"en", "notnight", 1.3f}, {"vi", "notnight", 2f}, {"en", "notnight", 2f}});
+                {"vi", "notnight", 1f, "port"}, {"vi", "night", 1f, "port"}, {"en", "notnight", 1f, "port"}, {"en", "night", 1f, "port"},
+                {"vi", "notnight", 1.2f, "port"}, {"vi", "notnight", 1.3f, "port"}, {"en", "notnight", 1.3f, "port"}, {"vi", "notnight", 2f, "port"}, {"en", "notnight", 2f, "port"},
+                {"vi", "notnight", 1f, "land"}, {"en", "night", 1.3f, "land"}});
     }
 
-    private final String language, night, name;
+    private final String language, night, name, turn;
     private final float fontScale;
     private final List<String> problems = new ArrayList<>();
 
-    public LooksTest(String language, String night, float fontScale) {
+    public LooksTest(String language, String night, float fontScale, String turn) {
         this.language = language;
         this.night = night;
         this.fontScale = fontScale;
-        name = "look-" + language + "-" + (night.equals("night") ? "dark" : "light") + "-" + Math.round(fontScale * 100) + "-";
+        this.turn = turn;
+        name = (turn.equals("land") ? "wide-" : "look-") + language + "-" + (night.equals("night") ? "dark" : "light") + "-" + Math.round(fontScale * 100) + "-";
     }
 
     @Before
     public void chooseLook() {
-        RuntimeEnvironment.setQualifiers("+" + night);
+        RuntimeEnvironment.setQualifiers(turn.equals("land") ? "+w804dp-h360dp-land-" + night : "+" + night);
         RuntimeEnvironment.setFontScale(fontScale);
         kitchen.setLanguage(language);
     }

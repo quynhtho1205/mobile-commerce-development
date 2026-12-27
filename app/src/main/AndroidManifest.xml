@@ -24,25 +24,25 @@
             android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:screenOrientation="portrait">
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.IntroActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.LoginActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.TasteActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.ScanActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.ReviewActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.ItemActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.RecipeActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.CookedActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.StoreActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.OrdersActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.PasswordActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.DemoActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.NoticesActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.IntroActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.LoginActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.TasteActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.ScanActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.ReviewActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.ItemActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.RecipeActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.CookedActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.StoreActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.OrdersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.PasswordActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.DemoActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.NoticesActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
 
         <receiver android:name=".notify.CookAnswerReceiver" android:exported="false" />
 

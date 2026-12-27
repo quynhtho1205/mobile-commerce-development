@@ -19,7 +19,7 @@ FridgeMate is an Android app that tells a household what food is in the kitchen,
 - **Adapt** to the user: Vietnamese or English, light, dark or system theme, large system text, and TalkBack labels.
 - **Sign in** with email to keep data in Firestore, or try the app without an account using local SQLite.
 
-> Stores, locations and prices are sample data. Orders are simulated: there is no payment and no delivery.
+> Supermarket names are real; locations, delivery fees and prices are sample data. Orders are simulated: there is no payment and no delivery.
 
 ## Tech stack
 
@@ -31,7 +31,7 @@ Java 17, XML layouts with ViewBinding, Material 3, Firebase Authentication, Clou
 2. Pick a phone or emulator and press **Run**. Without Firebase the app runs in local mode; sign-in and fridge recognition are disabled and say so.
 3. To enable them, follow the Firebase section below.
 
-Layouts were checked at the size of the OPPO Reno8 T 5G (1080 x 2412). See [the OPPO guide](docs/huong-dan-oppo.md) (Vietnamese).
+Layouts were checked at the size of the OPPO Reno8 T 5G (1080 x 2412), in portrait and landscape. See [the setup guide](docs/huong-dan-cai-dat.md) (Vietnamese).
 
 ### Connect Firebase
 
@@ -40,7 +40,7 @@ Layouts were checked at the size of the OPPO Reno8 T 5G (1080 x 2412). See [the 
 3. Under **Authentication**, enable the **Email/Password** provider.
 4. Create a **Cloud Firestore** database in production mode and publish the rules in [`firestore.rules`](firestore.rules).
 5. Under **AI Services > AI Logic**, choose **Get started** and then **Gemini Developer API**. This also turns on App Check for AI Logic.
-6. Run the debug build once, tap **Recognise** once so the App Check debug token is created, copy it with the Terminal command in [the OPPO guide](docs/huong-dan-oppo.md), and register it under **App Check > Apps > Manage debug tokens**. Without this step fridge recognition is rejected.
+6. Run the debug build once, tap **Recognise** once so the App Check debug token is created, copy it with the Terminal command in [the setup guide](docs/huong-dan-cai-dat.md), and register it under **App Check > Apps > Manage debug tokens**. Without this step fridge recognition is rejected.
 
 Release builds have no App Check provider yet, so fridge recognition works only in debug builds until Play Integrity is added.
 
@@ -50,7 +50,7 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-101 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+105 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, plus landscape, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
 The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
 
@@ -75,7 +75,7 @@ app/src/main/
   res/values-en      English text
   res/values-night   dark colours
 firestore-tests/     security rule tests for the Firebase emulator
-docs/                project documentation, demo script, OPPO guide, test photos (Vietnamese)
+docs/                project documentation, demo script, setup guide, test photos (Vietnamese)
 fridgemate-prototype-v2.html   early click-through prototype, for reference only
 ```
 

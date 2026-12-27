@@ -1,6 +1,7 @@
 package vn.edu.uel.fridgemate.ui;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -59,6 +60,13 @@ public class IntroActivity extends BaseActivity {
     @Override
     protected void render() { }
 
+    @Override
+    protected void onRotate(boolean landscape) {
+        Ui.sideBySide(view.buttons, landscape);
+        RecyclerView.Adapter<?> pages = view.pages.getAdapter();
+        if (pages != null) pages.notifyItemRangeChanged(0, PAGES);
+    }
+
     private void showPosition(int page) {
         for (int i = 0; i < PAGES; i++) {
             view.dots.getChildAt(i).setBackgroundResource(i == page ? R.drawable.dot_on : R.drawable.dot_off);
@@ -112,6 +120,7 @@ public class IntroActivity extends BaseActivity {
         @Override
         public void onBindViewHolder(@NonNull Page holder, int page) {
             PageIntroBinding v = holder.view;
+            Ui.sideBySide(v.columns, v.getRoot().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
             v.title.setText(Words.get(TITLES[page]));
             v.text.setText(Words.get(TEXTS[page]));
             v.icon1.setImageResource(ICONS[page][0]);

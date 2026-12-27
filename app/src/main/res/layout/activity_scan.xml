@@ -39,6 +39,7 @@
         android:layout_weight="1"
         android:fillViewport="true">
         <LinearLayout
+            android:id="@+id/columns"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="20dp"
@@ -85,64 +86,69 @@
                     android:scaleType="centerInside"
                     android:contentDescription="@string/scan_preview_desc" />
             </FrameLayout>
-            <TextView
-                android:id="@+id/photo_count"
-                style="@style/Small"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp" />
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progress"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:indeterminate="true"
-                android:visibility="gone" />
-            <TextView
-                android:id="@+id/status"
-                style="@style/Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:visibility="gone"
-                android:accessibilityLiveRegion="polite" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/recognize"
-                style="@style/Btn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/scan_recognize" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/camera"
-                style="@style/BtnAlt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/scan_camera" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/gallery"
-                style="@style/BtnAlt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/scan_gallery" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sample"
-                style="@style/BtnAlt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/scan_sample"
-                android:visibility="gone" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/manual"
-                style="@style/BtnText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/scan_manual" />
-            <TextView
-                android:id="@+id/privacy"
-                style="@style/Small"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/photo_count"
+                    style="@style/Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/status"
+                    style="@style/Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"
+                    android:accessibilityLiveRegion="polite" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/recognize"
+                    style="@style/Btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_recognize" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/camera"
+                    style="@style/BtnAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_camera" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/gallery"
+                    style="@style/BtnAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_gallery" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/sample"
+                    style="@style/BtnAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_sample"
+                    android:visibility="gone" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/manual"
+                    style="@style/BtnText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_manual" />
+                <TextView
+                    android:id="@+id/privacy"
+                    style="@style/Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

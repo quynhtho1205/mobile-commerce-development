@@ -102,6 +102,11 @@ public class ScanActivity extends BaseActivity {
     }
 
     @Override
+    protected void onRotate(boolean landscape) {
+        Ui.sideBySide(view.columns, landscape);
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putParcelable("waiting", waitingPhoto);

@@ -1,5 +1,6 @@
 package vn.edu.uel.fridgemate.ui;
 
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -22,11 +23,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
+import org.robolectric.RuntimeEnvironment;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -743,5 +746,30 @@ public class ScreensTest extends ScreenTestBase {
         int visible = 0;
         for (Fragment f : c.get().getSupportFragmentManager().getFragments()) if (!f.isHidden()) visible++;
         assertEquals(1, visible);
+    }
+
+    @Test
+    public void rotatingKeepsWhatIsBeingDone() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_shop);
+        ((TextView) main.findViewById(R.id.new_item)).setText("Nước mắm");
+        rotate("+w804dp-h360dp-land");
+        assertSame("Xoay máy không được mở lại màn hình", main, opened.get(opened.size() - 1).get());
+        assertEquals(View.VISIBLE, main.findViewById(R.id.rail).getVisibility());
+        assertEquals(View.GONE, main.findViewById(R.id.nav).getVisibility());
+        assertEquals(R.id.tab_shop, ((NavigationBarView) main.findViewById(R.id.rail)).getSelectedItemId());
+        assertEquals("Nước mắm", ((TextView) main.findViewById(R.id.new_item)).getText().toString());
+        ((NavigationBarView) main.findViewById(R.id.rail)).setSelectedItemId(R.id.tab_me);
+        settle();
+        rotate("+w360dp-h804dp-port");
+        assertEquals(View.VISIBLE, main.findViewById(R.id.nav).getVisibility());
+        assertEquals(R.id.tab_me, ((NavigationBarView) main.findViewById(R.id.nav)).getSelectedItemId());
+        assertShows(main, "Khẩu vị của nhà");
+    }
+
+    private void rotate(String qualifiers) {
+        RuntimeEnvironment.setQualifiers(qualifiers);
+        opened.get(opened.size() - 1).configurationChange(app.getResources().getConfiguration());
+        settle();
     }
 }

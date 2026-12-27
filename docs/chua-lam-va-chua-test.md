@@ -38,7 +38,7 @@ Hai hóa đơn: Big C ra đủ 7 món tươi, Co.opmart ra đúng 1 món. Bộ �
 
 ## Chưa test được
 
-Cả 101 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 105 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng xuất rồi đăng nhập lại, mở cùng tài khoản trên máy thứ hai và đổi mật khẩu với project Firebase thật.
@@ -58,4 +58,3 @@ Cả 101 test tự động đều qua, nhưng chúng chạy trên máy tính, kh
 4. App Check cho bản release: không làm vì nhóm không phát hành trên Google Play. AI chạy với bản debug, mỗi máy cần đăng ký mã App Check riêng.
 5. Chia sẻ trong gia đình, kế hoạch tuần, thống kê lãng phí: file tổng quan để sau MVP.
 6. Xóa tài khoản ngay trong app: đã quyết định bỏ.
-7. Màn hình ngang.

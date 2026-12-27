@@ -6,7 +6,9 @@ import android.content.res.ColorStateList;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
@@ -106,6 +108,25 @@ final class Ui {
             else set.remove(value);
             after.run();
         });
+    }
+
+    /** Hai phần xếp chồng khi dọc, đứng cạnh nhau khi ngang. Phần có weight thì giãn theo chiều xếp. */
+    static void sideBySide(LinearLayout box, boolean on) {
+        if ((box.getOrientation() == LinearLayout.HORIZONTAL) == on) return;
+        box.setOrientation(on ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        for (int i = 0; i < box.getChildCount(); i++) {
+            View child = box.getChildAt(i);
+            LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) child.getLayoutParams();
+            if (on) child.setTag(R.id.portrait_params, new LinearLayout.LayoutParams(p));
+            else p = (LinearLayout.LayoutParams) child.getTag(R.id.portrait_params);
+            if (on) {
+                p.height = p.weight > 0 ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT;
+                p.width = 0;
+                p.weight = 1;
+                if (i > 0) p.setMarginStart(Math.round(20 * box.getResources().getDisplayMetrics().density));
+            }
+            child.setLayoutParams(p);
+        }
     }
 
     /** Ô chọn một trong nhiều mục. */

@@ -42,20 +42,27 @@
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp" />
     </LinearLayout>
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/next"
-        style="@style/Btn"
+    <LinearLayout
+        android:id="@+id/buttons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/skip"
-        style="@style/BtnText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="12dp"
-        android:text="@string/intro_skip" />
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/next"
+            style="@style/Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/skip"
+            style="@style/BtnText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/intro_skip" />
+    </LinearLayout>
 </LinearLayout>
