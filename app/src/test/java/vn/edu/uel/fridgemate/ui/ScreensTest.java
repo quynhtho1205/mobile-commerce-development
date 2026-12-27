@@ -13,14 +13,19 @@ import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.provider.Settings;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -32,6 +37,8 @@ import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowDialog;
 
 import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.HashSet;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
@@ -162,7 +169,7 @@ public class ScreensTest extends ScreenTestBase {
         click(sheet.findViewById(R.id.save));
         assertShows(review, "Trứng gà");
         click(review, R.id.save);
-        assertFalse("Vừa cất xong không được báo là trong tủ đã có", text(review).contains("Trong tủ đã có"));
+        assertFalse("Vừa cất xong không được báo là trong tủ đã có", text(review).contains("Bạn còn"));
         assertEquals(10.0, kitchen.lots().get(0).qty, 0);
         assertEquals("trung", kitchen.lots().get(0).foodId);
         assertEquals(Dates.today() + 28, (long) kitchen.lots().get(0).expires);
@@ -179,11 +186,53 @@ public class ScreensTest extends ScreenTestBase {
         assertShows(main, "Bạn đã nấu Canh kimchi đậu hũ chưa?");
         assertShows(main, "món cần kiểm tra");
         assertShows(main, "Hành tây");
-        shoot(main, "08-today");
+        assertEquals("Đang hỏi món vừa nấu thì chưa gợi ý thêm", View.GONE, main.findViewById(R.id.suggestion).getVisibility());
+        shoot(main, "08-today-asking");
         int before = kitchen.lots().size();
         click(main, R.id.not_cooked);
         assertNull(kitchen.pending());
         assertEquals("Chưa nấu thì kho giữ nguyên", before, kitchen.lots().size());
+        assertEquals(View.VISIBLE, main.findViewById(R.id.suggestion).getVisibility());
+        assertShows(main, "Nấu món này để dùng kịp");
+        shoot(main, "08-today");
+        while (next() != null) { }
+        click(main, R.id.open_dish);
+        assertNext(RecipeActivity.class);
+        click(main, R.id.more_dishes);
+        assertEquals(R.id.tab_cook, ((BottomNavigationView) main.findViewById(R.id.nav)).getSelectedItemId());
+    }
+
+    @Test
+    public void bellShowsADotOnlyForUnseenNews() {
+        kitchen.setTaste(new Taste());
+        MainActivity main = tab(R.id.tab_today);
+        View dot = main.findViewById(R.id.bell_dot);
+        assertEquals(View.GONE, dot.getVisibility());
+        assertShows(open(NoticesActivity.class), "Chưa có tin nào");
+
+        kitchen.loadSample();
+        kitchen.setPending(new PendingCook("canh-kimchi", 2, "C"));
+        settle();
+        assertEquals(View.VISIBLE, dot.getVisibility());
+        click(main, R.id.bell);
+        assertNext(NoticesActivity.class);
+        NoticesActivity notices = open(NoticesActivity.class);
+        assertShows(notices, "Bạn đã nấu Canh kimchi đậu hũ chưa?");
+        assertShows(notices, "Thịt gà");
+        assertShows(notices, "ước tính");
+        shoot(notices, "20-notices");
+        kitchen.setPending(null);
+        settle();
+        assertEquals("Xem rồi thì hết chấm đỏ", View.GONE, dot.getVisibility());
+
+        Order o = new Order();
+        o.storeName = "Chợ Sớm Mai";
+        o.slot = (Dates.today() + 1) + "|8";
+        o.status = Order.PLACED;
+        kitchen.saveOrder(o);
+        settle();
+        assertEquals("Đơn mới lại có chấm đỏ", View.VISIBLE, dot.getVisibility());
+        assertShows(notices, "Đơn thử ở Chợ Sớm Mai");
     }
 
     @Test
@@ -245,10 +294,84 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void pantryDrawingFiltersByPlace() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        ViewGroup fridge = main.findViewById(R.id.fridge);
+        assertEquals(View.GONE, main.findViewById(R.id.showing).getVisibility());
+        click(fridge.getChildAt(1));
+        String list = text(main.findViewById(R.id.list));
+        assertTrue(list, list.contains("Thịt heo") && !list.contains("Trứng"));
+        assertShows(main, "Đang xem: Ngăn đông");
+        shoot(main, "09-pantry-freezer");
+        click(main, R.id.filter);
+        ListView items = dialog().getListView();
+        items.performItemClick(items.getChildAt(2), 2, 2);
+        settle();
+        assertShows(main, "Đang xem: Ngăn đông, Rau củ quả");
+        click(main, R.id.showing);
+        assertTrue(text(main.findViewById(R.id.list)).contains("Trứng"));
+        click(fridge.getChildAt(0));
+        click(fridge.getChildAt(0));
+        assertEquals("Bấm lại ngăn đang chọn thì bỏ lọc", View.GONE, main.findViewById(R.id.showing).getVisibility());
+    }
+
+    @Test
+    public void addButtonShrinksWhileScrolling() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        ExtendedFloatingActionButton add = main.findViewById(R.id.add);
+        assertTrue(add.isExtended());
+        main.findViewById(R.id.scroll).scrollTo(0, 300);
+        settle();
+        assertFalse(add.isExtended());
+        assertEquals("Thêm món", add.getContentDescription().toString());
+        main.openTab(R.id.tab_today);
+        settle();
+        assertTrue("Tab khác đang ở đầu trang", add.isExtended());
+    }
+
+    @Test
+    public void dislikesAreSearchedByName() {
+        readyKitchen();
+        TasteActivity taste = open(TasteActivity.class);
+        ChipGroup chips = taste.findViewById(R.id.dislikes);
+        assertEquals(6, chips.getChildCount());
+        TextView search = taste.findViewById(R.id.dislike);
+        search.setText("cai ngot");
+        search.onEditorAction(EditorInfo.IME_ACTION_DONE);
+        settle();
+        assertEquals(7, chips.getChildCount());
+        search.setText("Hành tây");
+        search.onEditorAction(EditorInfo.IME_ACTION_DONE);
+        settle();
+        assertEquals("Món đã có nút thì chỉ chọn nút đó", 7, chips.getChildCount());
+        shoot(taste, "02-taste-dislikes");
+        click(taste, R.id.save);
+        assertEquals(new HashSet<>(Arrays.asList("caingot", "hanhtay")), kitchen.taste().dislikes);
+        assertEquals("Mở lại vẫn thấy món đã chọn", 7,
+                ((ChipGroup) open(TasteActivity.class).findViewById(R.id.dislikes)).getChildCount());
+    }
+
+    @Test
+    public void itemSuggestsTwoDishes() {
+        readyKitchen();
+        ItemActivity item = open(ItemActivity.class, new Intent(app, ItemActivity.class).putExtra("key", "trung"));
+        assertShows(item, "Nấu gì với trứng");
+        assertEquals(2, ((RecyclerView) item.findViewById(R.id.dishes)).getAdapter().getItemCount());
+        ItemActivity check = open(ItemActivity.class, new Intent(app, ItemActivity.class).putExtra("key", "cachua"));
+        assertEquals("Món cần kiểm tra thì không rủ nấu", View.GONE, check.findViewById(R.id.dishes_box).getVisibility());
+        while (next() != null) { }
+        click(item, R.id.cook);
+        assertNext(MainActivity.class);
+        assertTrue(kitchen.request.mustUse.contains("trung"));
+    }
+
+    @Test
     public void itemLevelsAndUndo() {
         readyKitchen();
         ItemActivity item = open(ItemActivity.class, new Intent(app, ItemActivity.class).putExtra("key", "trung"));
-        assertShows(item, "2 lần mua");
+        assertShows(item, "Bạn đã mua 2 lần");
         shoot(item, "10-item");
         click(item, R.id.little);
         assertTrue(kitchen.group("trung").isLow());
@@ -274,7 +397,7 @@ public class ScreensTest extends ScreenTestBase {
         shoot(main, "11-cook");
         ((TextView) main.findViewById(R.id.search)).setText("không có món này");
         settle();
-        assertShows(main, "Không có món nào hợp");
+        assertShows(main, "Mình chưa tìm được món hợp");
         click(main, R.id.more);
         Dialog sheet = ShadowDialog.getLatestDialog();
         shoot(sheet.getWindow().getDecorView(), "12-filters");
@@ -511,7 +634,12 @@ public class ScreensTest extends ScreenTestBase {
         assertShows(main, "Không hợp: Gà kho gừng cay");
         assertShows(main, "chưa cho phép FridgeMate gửi thông báo");
         shoot(main, "19-me");
-        click(main, R.id.test_cook);
+        while (next() != null) { }
+        click(main, R.id.demo);
+        assertNext(DemoActivity.class);
+        DemoActivity demo = open(DemoActivity.class);
+        shoot(demo, "21-demo");
+        click(demo, R.id.test_cook);
         assertNull("Chưa nấu gì thì không có câu hỏi", kitchen.pending());
     }
 

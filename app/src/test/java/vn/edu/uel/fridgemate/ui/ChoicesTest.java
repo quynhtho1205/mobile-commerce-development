@@ -9,11 +9,10 @@ import static org.junit.Assert.assertTrue;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.viewpager2.widget.ViewPager2;
-
-import com.google.android.material.chip.Chip;
 
 import org.junit.After;
 import org.junit.Test;
@@ -76,8 +75,7 @@ public class ChoicesTest extends ScreenTestBase {
         kitchen.addBuy("Thịt bò", 400.0, "g");
         int groups = kitchen.groups().size();
         MainActivity main = tab(R.id.tab_me);
-        ((Chip) find(main.findViewById(R.id.language), "English")).setChecked(true);
-        settle();
+        choose(main, R.id.language, 1);
         assertNext(MainActivity.class);
         assertEquals(AppPrefs.ENGLISH, AppPrefs.language(app));
         assertShows(tab(R.id.tab_pantry), "Water spinach");
@@ -92,6 +90,14 @@ public class ChoicesTest extends ScreenTestBase {
 
         kitchen.setLanguage(AppPrefs.VIETNAMESE);
         assertEquals("Thịt gà", kitchen.group("ga").name);
+    }
+
+    /** Mở dòng cài đặt rồi chọn mục thứ i trong hộp hiện ra. */
+    private static void choose(MainActivity main, int row, int i) {
+        click(main, row);
+        ListView items = dialog().getListView();
+        items.performItemClick(items.getChildAt(i), i, i);
+        settle();
     }
 
     @Test
@@ -154,8 +160,7 @@ public class ChoicesTest extends ScreenTestBase {
     public void themeChoiceIsApplied() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_me);
-        ((Chip) find(main.findViewById(R.id.theme), "Tối")).setChecked(true);
-        settle();
+        choose(main, R.id.theme, 2);
         assertEquals(AppCompatDelegate.MODE_NIGHT_YES, AppPrefs.nightMode(app));
         assertEquals(AppCompatDelegate.MODE_NIGHT_YES, AppCompatDelegate.getDefaultNightMode());
         MainActivity dark = tab(R.id.tab_me);

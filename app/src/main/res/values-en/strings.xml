@@ -123,7 +123,6 @@
     <string name="sheet_filters_text_4">Cuisine</string>
     <string name="sheet_filters_text_5">Difficulty</string>
     <string name="sheet_filters_text_6">Missing ingredients allowed</string>
-    <string name="reason_soon">Uses up %1$s</string>
     <string name="reason_fits">This fits the meal and time you chose.</string>
     <string name="reason_stock">You already have the food for this dish.</string>
     <string name="reason_partly">You need a little more %1$s.</string>
@@ -550,7 +549,6 @@
     <string name="reason_soon_today">Cook this today to use up %1$s in time.</string>
     <string name="reason_some">You already have some of the food for this dish.</string>
     <string name="row_soon">%1$s, uses up %2$s</string>
-    <plurals name="reason_soon">
         <item quantity="one">Cook this to use up %2$s, with only %1$d day left.</item>
         <item quantity="other">Cook this to use up %2$s, with only %1$d days left.</item>
     </plurals>
@@ -579,17 +577,4 @@
     <string name="me_intro_text">Three pages that show how the app works</string>
     <string name="me_about_text">Where dates, recipes, prices and photos come from</string>
     <string name="item_dishes">What to cook with %1$s</string>
-    <string name="field_category">Food group</string>
-    <string name="today_suggest_title">Ideas for the next meal</string>
-    <string name="me_edit_taste">Edit tastes</string>
-    <string name="me_text">Notifications</string>
-    <string name="taste_none">Not set. Tap so the app can hide dishes that do not suit you.</string>
-    <string name="estimated_date">Estimated date</string>
-    <string-array name="pantry_filters">
-        <item>All</item>
-        <item>Fridge</item>
-        <item>Freezer</item>
-        <item>Cupboard</item>
-        <item>Needs checking</item>
-    </string-array>
 </resources>

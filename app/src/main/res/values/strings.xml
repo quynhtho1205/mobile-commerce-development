@@ -123,7 +123,6 @@
     <string name="sheet_filters_text_4">Ẩm thực</string>
     <string name="sheet_filters_text_5">Độ khó</string>
     <string name="sheet_filters_text_6">Nguyên liệu được phép thiếu</string>
-    <string name="reason_soon">Dùng được %1$s đang cần nấu sớm</string>
     <string name="reason_fits">Món này hợp bữa và thời gian bạn chọn.</string>
     <string name="reason_stock">Bếp của bạn có sẵn đồ để nấu món này rồi.</string>
     <string name="reason_partly">Bạn cần thêm %1$s mới đủ nấu nhé.</string>
@@ -527,7 +526,6 @@
     <string name="reason_soon_today">Bạn nên nấu món này hôm nay để dùng kịp %1$s nhé.</string>
     <string name="reason_some">Bếp của bạn đã có một phần nguyên liệu cho món này.</string>
     <string name="row_soon">%1$s, dùng kịp %2$s</string>
-    <plurals name="reason_soon">
         <item quantity="other">Nấu món này để dùng kịp %2$s, chỉ còn %1$d ngày thôi.</item>
     </plurals>
     <string name="lots_hint">Bạn nhớ dùng phần cũ trước nhé.</string>
@@ -555,17 +553,4 @@
     <string name="me_intro_text">Ba trang giúp bạn hiểu nhanh cách dùng app</string>
     <string name="me_about_text">Hạn dùng, công thức, giá và ảnh đến từ đâu</string>
     <string name="item_dishes">Nấu gì với %1$s</string>
-    <string name="field_category">Nhóm thực phẩm</string>
-    <string name="today_suggest_title">Gợi ý cho bữa tới</string>
-    <string name="me_edit_taste">Sửa khẩu vị</string>
-    <string name="me_text">Thông báo</string>
-    <string name="taste_none">Chưa khai. Bấm để app tự loại món không hợp.</string>
-    <string name="estimated_date">Hạn ước tính</string>
-    <string-array name="pantry_filters">
-        <item>Tất cả</item>
-        <item>Ngăn mát</item>
-        <item>Ngăn đông</item>
-        <item>Tủ khô</item>
-        <item>Cần kiểm tra</item>
-    </string-array>
 </resources>

@@ -105,6 +105,13 @@ public class LooksTest extends ScreenTestBase {
         int[] tabs = {R.id.tab_today, R.id.tab_pantry, R.id.tab_cook, R.id.tab_shop, R.id.tab_me};
         String[] names = {"06-today", "07-pantry", "08-cook", "09-shop", "10-me"};
         for (int i = 0; i < tabs.length; i++) check(tab(tabs[i]), names[i]);
+        check(open(NoticesActivity.class), "20-notices");
+        check(open(DemoActivity.class), "21-demo");
+        kitchen.setPending(null);
+        settle();
+        check(tab(R.id.tab_today), "06-today-suggestion");
+        kitchen.setPending(new PendingCook("canh-kimchi", 2, "C"));
+        settle();
         MainActivity cook = tab(R.id.tab_cook);
         click(cook, R.id.more);
         check(ShadowDialog.getLatestDialog(), "11-filters");
