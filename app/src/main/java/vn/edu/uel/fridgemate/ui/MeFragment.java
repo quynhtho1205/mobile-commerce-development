@@ -65,6 +65,8 @@ public class MeFragment extends BaseFragment {
         setting(view.theme, R.string.me_theme, this::chooseTheme);
         setting(view.intro, R.string.me_intro, () -> startActivity(new Intent(requireContext(), IntroActivity.class)));
         setting(view.demo, R.string.me_text_2, () -> startActivity(new Intent(requireContext(), DemoActivity.class)));
+        setting(view.policy, R.string.policy_title, () -> PolicyActivity.open(requireContext(), false));
+        view.policy.value.setText(Words.get(R.string.policy_row));
         setting(view.about, R.string.me_text_4, () -> new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(Words.get(R.string.me_text_4)).setMessage(Words.get(R.string.about))
                 .setPositiveButton(Words.get(R.string.finish), null).show());
@@ -168,6 +170,7 @@ public class MeFragment extends BaseFragment {
                 .setPositiveButton(Words.get(R.string.sign_out), (d, i) -> {
                     Reminders.cancelCook(requireContext());
                     kitchen.signedOut();
+                    StoreActivity.forgetAddress(requireContext());
                     Account.signOut(requireContext());
                     startActivity(new Intent(requireContext(), LoginActivity.class)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));

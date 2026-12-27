@@ -42,6 +42,7 @@
         <activity android:name=".ui.OrdersActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
         <activity android:name=".ui.PasswordActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
         <activity android:name=".ui.DemoActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name=".ui.PolicyActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
         <activity android:name=".ui.NoticesActivity" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
 
         <receiver android:name=".notify.CookAnswerReceiver" android:exported="false" />

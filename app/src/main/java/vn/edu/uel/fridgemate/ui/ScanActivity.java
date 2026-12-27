@@ -89,6 +89,8 @@ public class ScanActivity extends BaseActivity {
         view.recognize.setOnClickListener(v -> recognize());
         view.sample.setOnClickListener(v -> useSample());
         view.manual.setOnClickListener(v -> review(new Draft(Draft.Source.MANUAL)));
+        // App bị tắt ngang lần trước thì ảnh chụp còn sót lại, xóa trước khi bắt đầu lượt mới.
+        if (state == null) Photos.clear(this);
         if (state != null) {
             waitingPhoto = state.getParcelable("waiting");
             ArrayList<Uri> saved = state.getParcelableArrayList("photos");

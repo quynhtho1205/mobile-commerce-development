@@ -14,7 +14,7 @@ Vòng lặp chính: thêm món, theo dõi kho, chọn món, nấu và trừ kho,
 | Tủ bếp | Hình ba ngăn tủ, lọc theo nơi cất và nhóm, tìm không dấu, chi tiết từng lần mua |
 | Nấu gì | Lọc theo bữa, thời gian, số người, món phải dùng, kiểu món, ẩm thực, độ khó, số món được thiếu |
 | Đi chợ | Danh sách mua có đối chiếu kho, so giá, đặt mua thử, đơn đã đặt |
-| Của tôi | Tài khoản, đổi mật khẩu, khẩu vị, đánh giá món, ngôn ngữ, giao diện sáng tối, thông báo, trang Trình diễn |
+| Của tôi | Chính sách và quyền riêng tư, Tài khoản, đổi mật khẩu, khẩu vị, đánh giá món, ngôn ngữ, giao diện sáng tối, thông báo, trang Trình diễn |
 
 Lần đầu mở app có ba trang giới thiệu ngắn, xem lại được trong tab Của tôi. App dùng được bằng tiếng Việt và tiếng Anh, mặc định tiếng Việt.
 
@@ -84,4 +84,4 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 
 ## 8. Kiểm thử
 
-105 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, màn hình dọc và ngang, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
+106 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, màn hình dọc và ngang, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).

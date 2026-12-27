@@ -2,8 +2,14 @@ package vn.edu.uel.fridgemate.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.util.Patterns;
+import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.gms.tasks.Task;
@@ -35,6 +41,8 @@ public class LoginActivity extends BaseActivity {
         view.register.setEnabled(ready);
         view.forgot.setEnabled(ready);
         if (!ready) say(Words.get(R.string.login_no_firebase));
+        view.agree.setText(agreement());
+        view.agree.setMovementMethod(LinkMovementMethod.getInstance());
         view.signIn.setOnClickListener(v -> submit(false));
         view.register.setOnClickListener(v -> submit(true));
         view.forgot.setOnClickListener(v -> resetPassword());
@@ -48,6 +56,25 @@ public class LoginActivity extends BaseActivity {
 
     @Override
     protected void render() { }
+
+    /** Câu đồng ý với hai tên trang bấm vào đọc được. */
+    private CharSequence agreement() {
+        String terms = Words.get(R.string.terms), privacy = Words.get(R.string.privacy);
+        SpannableString text = new SpannableString(Words.get(R.string.policy_agree, terms, privacy));
+        link(text, terms, true);
+        link(text, privacy, false);
+        return text;
+    }
+
+    private void link(SpannableString text, String name, boolean terms) {
+        int at = text.toString().indexOf(name);
+        text.setSpan(new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View v) {
+                PolicyActivity.open(LoginActivity.this, terms);
+            }
+        }, at, at + name.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
 
     private String email() {
         String email = String.valueOf(view.email.getText()).trim();

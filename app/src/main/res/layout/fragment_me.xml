@@ -99,6 +99,9 @@
             android:id="@+id/demo"
             layout="@layout/row_setting" />
         <include
+            android:id="@+id/policy"
+            layout="@layout/row_setting" />
+        <include
             android:id="@+id/about"
             layout="@layout/row_setting" />
     </LinearLayout>

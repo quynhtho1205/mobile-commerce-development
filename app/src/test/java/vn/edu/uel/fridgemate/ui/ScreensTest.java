@@ -767,6 +767,27 @@ public class ScreensTest extends ScreenTestBase {
         assertShows(main, "Khẩu vị của nhà");
     }
 
+    @Test
+    public void policiesOpenFromLoginAndFromMe() {
+        TextView agree = open(LoginActivity.class).findViewById(R.id.agree);
+        android.text.style.ClickableSpan[] links = ((android.text.Spanned) agree.getText())
+                .getSpans(0, agree.length(), android.text.style.ClickableSpan.class);
+        assertEquals(2, links.length);
+        for (android.text.style.ClickableSpan link : links) {
+            link.onClick(agree);
+            assertNext(PolicyActivity.class);
+        }
+        readyKitchen();
+        MainActivity me = tab(R.id.tab_me);
+        while (next() != null) { }
+        click(me, R.id.policy);
+        assertNext(PolicyActivity.class);
+        PolicyActivity policy = open(PolicyActivity.class);
+        assertShows(policy, "8. Thay đổi và liên hệ");
+        click(find(policy.getWindow().getDecorView(), "Điều khoản"));
+        assertShows(policy, "6. Về dự án");
+    }
+
     private void rotate(String qualifiers) {
         RuntimeEnvironment.setQualifiers(qualifiers);
         opened.get(opened.size() - 1).configurationChange(app.getResources().getConfiguration());

@@ -38,6 +38,7 @@ import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.logic.Dates;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.FoodLot;
 import vn.edu.uel.fridgemate.model.Order;
 import vn.edu.uel.fridgemate.model.PendingCook;
@@ -111,6 +112,10 @@ public class LooksTest extends ScreenTestBase {
         for (int i = 0; i < tabs.length; i++) check(tab(tabs[i]), names[i]);
         check(open(NoticesActivity.class), "20-notices");
         check(open(DemoActivity.class), "21-demo");
+        PolicyActivity policy = open(PolicyActivity.class);
+        check(policy, "23-privacy");
+        click(find(policy.getWindow().getDecorView(), Words.get(R.string.terms_short)));
+        check(policy, "24-terms");
         check(open(PasswordActivity.class), "22-password");
         kitchen.setPending(null);
         settle();

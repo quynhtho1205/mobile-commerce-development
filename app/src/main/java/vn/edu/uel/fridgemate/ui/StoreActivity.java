@@ -85,7 +85,16 @@ public class StoreActivity extends BaseActivity {
     }
 
     private SharedPreferences prefs() {
-        return getSharedPreferences("checkout", MODE_PRIVATE);
+        return prefs(this);
+    }
+
+    private static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("checkout", MODE_PRIVATE);
+    }
+
+    /** Đăng xuất thì người dùng sau trên máy này không được thấy địa chỉ cũ. */
+    static void forgetAddress(Context c) {
+        prefs(c).edit().clear().apply();
     }
 
     @Override

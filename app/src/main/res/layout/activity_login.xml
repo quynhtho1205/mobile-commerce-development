@@ -121,6 +121,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/login_register" />
+        <TextView
+            android:id="@+id/agree"
+            style="@style/Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/forgot"
             style="@style/BtnText"

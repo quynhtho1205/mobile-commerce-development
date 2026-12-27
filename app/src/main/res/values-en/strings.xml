@@ -610,4 +610,50 @@
     <string name="error_scan_slow">The recognition service took too long. Tap Recognise to try again, or type the items.</string>
     <string name="any_cuisine">All</string>
     <string name="usual_stores">Where do you usually shop? Pick some and I will only show those.</string>
+    <string name="policy_title">Policies and privacy</string>
+    <string name="policy_row">What I store, what it is for and your rights</string>
+    <string name="privacy">Privacy policy</string>
+    <string name="terms">Terms of use</string>
+    <string name="privacy_short">Privacy</string>
+    <string name="terms_short">Terms</string>
+    <string name="policy_updated">Updated: %1$s</string>
+    <string name="policy_contact">If you need help, write to %1$s.</string>
+    <string name="policy_no_contact">Our team is adding a contact email.</string>
+    <string name="policy_agree">By creating an account, you agree to the %1$s and the %2$s.</string>
+    <string-array name="privacy_titles">
+        <item>What I store</item>
+        <item>What I use the data for</item>
+        <item>Your photos</item>
+        <item>Location, camera and notifications</item>
+        <item>Where the data is kept</item>
+        <item>Your rights</item>
+        <item>Age</item>
+        <item>Changes and contact</item>
+    </string-array>
+    <string-array name="privacy_texts">
+        <item>When you have an account, I store your email, the food in your kitchen, your shopping list, trial orders with the delivery address you enter, your tastes, usual stores, foods you avoid and dish ratings. Passwords are handled by Google Firebase and our team cannot see them. If you try the app without an account, this data stays only on your phone.</item>
+        <item>I use it to remind you what to use soon, suggest dishes, find missing ingredients and keep your kitchen when you change phones. I do not sell data and I do not show ads.</item>
+        <item>Fridge photos are sent to Google Gemini only when you tap Recognise. Google may use the photos to improve its services and people may review them, so please do not photograph people, documents or private information. Receipts are read on your phone and the photo is not sent anywhere. Photos taken in the app are deleted when you leave the scan screen.</item>
+        <item>Your approximate location is used only to measure the distance to stores and is not saved to your account. You can say no and the app still works. I open the camera only when you choose to take a photo, and you can turn reminders off under Me at any time.</item>
+        <item>Account data is kept on Google Firebase. Each account can read and change only its own data. Our admins may access data when they need to fix a problem or handle your request.</item>
+        <item>You can view, change and delete each item in the app. To delete your whole account, email our team from the address you signed up with. Uninstalling the app deletes trial data on the phone, while data in your account is kept.</item>
+        <item>Recognition with AI is for people aged 18 and over.</item>
+        <item>When this policy changes, I update the date at the top of the page.</item>
+    </string-array>
+    <string-array name="terms_titles">
+        <item>Use-by dates are only estimates</item>
+        <item>AI can be wrong</item>
+        <item>Allergies</item>
+        <item>Prices and orders are samples</item>
+        <item>Accounts</item>
+        <item>About the project</item>
+    </string-array>
+    <string-array name="terms_texts">
+        <item>Always check the package, smell and colour before you eat. The app does not confirm that food is safe.</item>
+        <item>Please check the list before you save it.</item>
+        <item>The app filters dishes by what you tell it, but you still need to read the ingredients carefully yourself.</item>
+        <item>Orders placed in the app are not sent to any store and nothing is charged.</item>
+        <item>Keep your password private and do not use another person’s account without permission.</item>
+        <item>FridgeMate is a UEL student project. It does not belong to or represent any store named in the app.</item>
+    </string-array>
 </resources>

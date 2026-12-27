@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Email của nhóm, hiện ở cuối Chính sách quyền riêng tư. Chỉ cần điền ở đây. -->
+    <string name="contact_email" translatable="false"></string>
+</resources>

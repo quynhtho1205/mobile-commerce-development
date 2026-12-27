@@ -586,4 +586,50 @@
     <string name="error_scan_slow">Dịch vụ nhận diện trả lời quá lâu. Bạn bấm Nhận diện để thử lại, hoặc nhập tay nhé.</string>
     <string name="any_cuisine">Mọi loại</string>
     <string name="usual_stores">Bạn hay mua ở đâu? Chọn rồi thì mình chỉ hiện giá ở đó.</string>
+    <string name="policy_title">Chính sách và quyền riêng tư</string>
+    <string name="policy_row">Mình lưu gì, dùng để làm gì và quyền của bạn</string>
+    <string name="privacy">Chính sách quyền riêng tư</string>
+    <string name="terms">Điều khoản sử dụng</string>
+    <string name="privacy_short">Quyền riêng tư</string>
+    <string name="terms_short">Điều khoản</string>
+    <string name="policy_updated">Cập nhật: %1$s</string>
+    <string name="policy_contact">Bạn cần hỗ trợ thì viết tới %1$s.</string>
+    <string name="policy_no_contact">Nhóm đang bổ sung email liên hệ.</string>
+    <string name="policy_agree">Khi tạo tài khoản, bạn đồng ý với %1$s và %2$s.</string>
+    <string-array name="privacy_titles">
+        <item>Mình lưu những gì</item>
+        <item>Mình dùng dữ liệu để làm gì</item>
+        <item>Ảnh của bạn</item>
+        <item>Vị trí, máy ảnh và thông báo</item>
+        <item>Dữ liệu nằm ở đâu</item>
+        <item>Quyền của bạn</item>
+        <item>Độ tuổi</item>
+        <item>Thay đổi và liên hệ</item>
+    </string-array>
+    <string-array name="privacy_texts">
+        <item>Khi bạn có tài khoản, mình lưu email, đồ trong tủ bếp, danh sách mua, đơn đặt thử kèm địa chỉ nhận bạn nhập, khẩu vị, nơi hay mua, món kiêng và đánh giá món ăn. Mật khẩu do Firebase của Google quản lý, nhóm không xem được. Nếu bạn dùng thử không cần tài khoản, những dữ liệu này chỉ nằm trên máy của bạn.</item>
+        <item>Mình dùng để nhắc món cần dùng sớm, gợi ý món nấu, tìm món còn thiếu và giữ tủ bếp khi bạn đổi máy. Mình không bán dữ liệu và không hiện quảng cáo.</item>
+        <item>Ảnh tủ lạnh chỉ được gửi tới Gemini của Google khi bạn bấm Nhận diện. Google có thể dùng ảnh để cải thiện dịch vụ và có thể có người xem, nên bạn đừng chụp người, giấy tờ hay thông tin riêng tư nhé. Hóa đơn được đọc ngay trên máy, không gửi ảnh đi. Ảnh chụp tạm trong app được xóa khi bạn rời trang quét.</item>
+        <item>Vị trí gần đúng chỉ dùng để tính khoảng cách tới cửa hàng và không được lưu lên tài khoản. Bạn có thể từ chối, app vẫn dùng được. Mình chỉ mở máy ảnh khi bạn chọn chụp, và bạn tắt nhắc món trong Của tôi lúc nào cũng được.</item>
+        <item>Dữ liệu tài khoản nằm trên Firebase của Google. Mỗi tài khoản chỉ đọc và sửa được dữ liệu của chính mình. Nhóm quản trị có thể truy cập khi cần sửa lỗi hoặc xử lý yêu cầu của bạn.</item>
+        <item>Bạn xem, sửa và xóa từng món ngay trong app. Muốn xóa cả tài khoản, bạn gửi email cho nhóm từ đúng email đã đăng ký. Gỡ app sẽ xóa dữ liệu dùng thử trên máy, còn dữ liệu trong tài khoản vẫn được giữ.</item>
+        <item>Tính năng nhận diện bằng AI dành cho người từ 18 tuổi trở lên.</item>
+        <item>Khi chính sách thay đổi, mình cập nhật ngày ở đầu trang.</item>
+    </string-array>
+    <string-array name="terms_titles">
+        <item>Hạn dùng chỉ là ước tính</item>
+        <item>AI có thể nhầm</item>
+        <item>Dị ứng</item>
+        <item>Giá và đơn hàng là mẫu</item>
+        <item>Tài khoản</item>
+        <item>Về dự án</item>
+    </string-array>
+    <string-array name="terms_texts">
+        <item>Bạn luôn xem bao bì, mùi và màu của món trước khi ăn. App không xác nhận món còn an toàn.</item>
+        <item>Bạn kiểm tra lại danh sách trước khi lưu nhé.</item>
+        <item>App lọc món theo những gì bạn khai, nhưng bạn vẫn cần tự đọc kỹ nguyên liệu.</item>
+        <item>Đơn đặt trong app không được gửi tới cửa hàng và không phát sinh thanh toán.</item>
+        <item>Bạn giữ kín mật khẩu và không dùng tài khoản của người khác khi chưa được phép.</item>
+        <item>FridgeMate là đồ án sinh viên UEL, không thuộc hay đại diện cho cửa hàng nào có tên trong app.</item>
+    </string-array>
 </resources>
