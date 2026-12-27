@@ -7,6 +7,7 @@
     <color name="line">#D3DEDA</color>
     <color name="leaf">#14594A</color>
     <color name="leaf_soft">#D3E8E0</color>
+    <color name="leaf_inverse">#84CDB6</color>
     <color name="soon">#B93220</color>
     <color name="soon_soft">#FBE1DB</color>
     <color name="check">#7A4F00</color>

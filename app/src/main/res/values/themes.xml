@@ -4,6 +4,7 @@
         <item name="colorOnPrimary">@color/on_leaf</item>
         <item name="colorPrimaryContainer">@color/leaf_soft</item>
         <item name="colorOnPrimaryContainer">@color/leaf</item>
+        <item name="colorPrimaryInverse">@color/leaf_inverse</item>
         <item name="colorSecondary">@color/leaf</item>
         <item name="colorOnSecondary">@color/on_leaf</item>
         <item name="colorSecondaryContainer">@color/leaf_soft</item>
