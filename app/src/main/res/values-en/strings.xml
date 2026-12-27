@@ -606,4 +606,5 @@
     <string name="error_scan_rejected">Firebase has not approved this install for photo recognition. Register the App Check token of this device, or type the items.</string>
     <string name="error_scan_busy">The recognition service is busy or out of quota. Wait a few minutes and try again, or type the items.</string>
     <string name="error_scan_other">I could not recognise this photo. Try again in a few minutes, or type the items.</string>
+    <string name="error_scan_slow">The recognition service took too long. Tap Recognise to try again, or type the items.</string>
 </resources>

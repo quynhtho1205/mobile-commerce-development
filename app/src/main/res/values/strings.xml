@@ -582,4 +582,5 @@
     <string name="error_scan_rejected">Firebase chưa cho phép bản cài này nhận diện ảnh. Bạn cần đăng ký mã App Check của máy, hoặc nhập tay nhé.</string>
     <string name="error_scan_busy">Dịch vụ nhận diện đang quá tải hoặc hết lượt. Bạn đợi vài phút rồi thử lại, hoặc nhập tay nhé.</string>
     <string name="error_scan_other">Mình chưa nhận diện được ảnh này. Bạn thử lại sau ít phút hoặc nhập tay nhé.</string>
+    <string name="error_scan_slow">Dịch vụ nhận diện trả lời quá lâu. Bạn bấm Nhận diện để thử lại, hoặc nhập tay nhé.</string>
 </resources>

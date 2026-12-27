@@ -36,7 +36,7 @@ public class LoginErrorTest {
     @Test
     public void scanErrorsNameTheRealCause() {
         assertTrue(ScanActivity.explain(new RuntimeException("x", new UnknownHostException("h"))).contains("kiểm tra mạng"));
-        assertTrue(ScanActivity.explain(new CancellationException()).contains("kiểm tra mạng"));
+        assertTrue(ScanActivity.explain(new CancellationException()).contains("quá lâu"));
         assertTrue(ScanActivity.explain(new RuntimeException("Firebase App Check token is invalid.")).contains("mã App Check"));
         assertFalse(ScanActivity.explain(new RuntimeException("model not found")).contains("mạng"));
     }

@@ -28,6 +28,7 @@ import java.util.Locale;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeoutException;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
@@ -209,9 +210,10 @@ public class ScanActivity extends BaseActivity {
             String detail = String.valueOf(t.getMessage()).toLowerCase(Locale.ROOT);
             if (detail.contains("app check") || detail.contains("app attestation")) return Words.get(R.string.error_scan_rejected);
             if (t instanceof QuotaExceededException || detail.contains("overloaded")) return Words.get(R.string.error_scan_busy);
-            if (t instanceof IOException || t instanceof RequestTimeoutException || t instanceof CancellationException) {
-                return Words.get(R.string.error_recognise);
+            if (t instanceof RequestTimeoutException || t instanceof CancellationException || t instanceof TimeoutException) {
+                return Words.get(R.string.error_scan_slow);
             }
+            if (t instanceof IOException) return Words.get(R.string.error_recognise);
         }
         return Words.get(R.string.error_scan_other);
     }
