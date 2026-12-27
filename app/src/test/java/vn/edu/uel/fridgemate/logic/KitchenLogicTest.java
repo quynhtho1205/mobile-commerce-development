@@ -2,6 +2,7 @@ package vn.edu.uel.fridgemate.logic;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -131,6 +132,22 @@ public class KitchenLogicTest {
             assertTrue(s.recipe.minutes <= 30);
             assertTrue(s.recipe.meals.contains(Recipe.DINNER));
         }
+    }
+
+    @Test
+    public void partlyStockedFoodIsNotCalledMissing() {
+        // Trứng gần hết hạn nhưng chỉ còn 1 quả, cà chua thì không có.
+        FoodLot egg = lot("trung", 1.0, TODAY);
+        egg.expires = TODAY + 1;
+        String reason = null;
+        for (RecipeEngine.Suggestion s : engine.suggest(new RecipeEngine.Request(), new Taste(),
+                Collections.emptyMap(), Collections.singletonList(egg), TODAY)) {
+            if (s.recipe.id.equals("trung-cachua")) reason = s.reason;
+        }
+        assertNotNull(reason);
+        assertTrue(reason, reason.startsWith("Dùng được trứng đang cần nấu sớm nhưng chưa đủ lượng trứng"));
+        String missing = reason.substring(reason.indexOf("còn thiếu"));
+        assertTrue(reason, missing.contains("cà chua") && !missing.contains("trứng"));
     }
 
     @Test

@@ -189,17 +189,20 @@ public final class RecipeEngine {
     }
 
     private static String reason(Suggestion s) {
-        List<String> soon = new ArrayList<>(), missing = new ArrayList<>();
+        // Món có một phần thì nói là chưa đủ lượng, không gọi là thiếu, kẻo trái với ý "dùng được" ở trước.
+        List<String> soon = new ArrayList<>(), partly = new ArrayList<>(), missing = new ArrayList<>();
         boolean check = false;
         for (Need n : s.needs) {
             String name = Text.lower(n.food.name);
             if (n.soon) soon.add(name);
-            if (n.lacking > 0) missing.add(name);
+            if (n.have == Have.PARTLY) partly.add(name);
+            if (n.have == Have.NONE) missing.add(name);
             if (n.have == Have.CHECK) check = true;
         }
         String start = !soon.isEmpty() ? Words.get(R.string.reason_soon, String.join(", ", soon))
                 : missing.size() == s.needs.size() ? Words.get(R.string.reason_fits)
                 : Words.get(R.string.reason_stock);
+        if (!partly.isEmpty()) start = Words.get(R.string.reason_partly, start, String.join(", ", partly));
         if (!missing.isEmpty()) return Words.get(R.string.reason_missing, start, String.join(", ", missing));
         return check ? Words.get(R.string.reason_check, start) : start + ".";
     }

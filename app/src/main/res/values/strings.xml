@@ -130,6 +130,7 @@
     <string name="reason_soon">Dùng được %1$s đang cần nấu sớm</string>
     <string name="reason_fits">Hợp bữa và thời gian bạn chọn</string>
     <string name="reason_stock">Dùng đồ có sẵn trong bếp</string>
+    <string name="reason_partly">%1$s nhưng chưa đủ lượng %2$s</string>
     <string name="reason_missing">%1$s, còn thiếu %2$s.</string>
     <string name="reason_check">%1$s, có món cần kiểm tra trước.</string>
     <string name="status_soon">Dùng sớm</string>

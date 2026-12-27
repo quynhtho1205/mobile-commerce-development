@@ -130,6 +130,7 @@
     <string name="reason_soon">Uses up %1$s</string>
     <string name="reason_fits">Fits the meal and time you chose</string>
     <string name="reason_stock">Uses what you have</string>
+    <string name="reason_partly">%1$s, but there is not enough %2$s</string>
     <string name="reason_missing">%1$s, still needs %2$s.</string>
     <string name="reason_check">%1$s, check some items first.</string>
     <string name="status_soon">Use soon</string>
