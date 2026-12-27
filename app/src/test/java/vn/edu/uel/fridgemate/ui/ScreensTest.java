@@ -276,6 +276,15 @@ public class ScreensTest extends ScreenTestBase {
         assertEquals(View.VISIBLE, main.findViewById(R.id.nav).getVisibility());
     }
 
+    /** Nút phải nằm trọn trong các khung chứa nó, không bị cắt mép. */
+    private static void assertInsideParents(View v) {
+        int bottom = v.getBottom();
+        for (View p = (View) v.getParent(); p.getParent() instanceof View; p = (View) p.getParent()) {
+            assertTrue(p + " cao " + p.getHeight() + ", nút tới " + bottom, bottom + p.getPaddingBottom() <= p.getHeight());
+            bottom += p.getTop();
+        }
+    }
+
     @Test
     public void rareFiltersStayFoldedUntilNeeded() {
         readyKitchen();
@@ -283,6 +292,7 @@ public class ScreensTest extends ScreenTestBase {
         click(main, R.id.more);
         Dialog sheet = ShadowDialog.getLatestDialog();
         assertEquals(View.GONE, sheet.findViewById(R.id.more_box).getVisibility());
+        assertInsideParents(sheet.findViewById(R.id.done));
         click(sheet.findViewById(R.id.more));
         assertEquals(View.VISIBLE, sheet.findViewById(R.id.more_box).getVisibility());
         shoot(sheet.getWindow().getDecorView(), "12-filters-all");
