@@ -145,8 +145,8 @@ public class KitchenLogicTest {
             if (s.recipe.id.equals("trung-cachua")) reason = s.reason;
         }
         assertNotNull(reason);
-        assertTrue(reason, reason.startsWith("Dùng được trứng đang cần nấu sớm nhưng chưa đủ lượng trứng"));
-        String missing = reason.substring(reason.indexOf("còn thiếu"));
+        assertTrue(reason, reason.startsWith("Nấu món này để dùng kịp trứng, chỉ còn 1 ngày thôi. Bạn cần thêm trứng"));
+        String missing = reason.substring(reason.indexOf("Bạn mua thêm"));
         assertTrue(reason, missing.contains("cà chua") && !missing.contains("trứng"));
     }
 

@@ -16,10 +16,10 @@ import org.robolectric.RobolectricTestRunner;
 public class LoginErrorTest {
     @Test
     public void everyErrorHasAPlainExplanation() {
-        assertTrue(LoginActivity.explain(new FirebaseNetworkException("x")).startsWith("Không có mạng"));
-        assertTrue(LoginActivity.explain(new FirebaseTooManyRequestsException("x")).contains("Đợi vài phút"));
+        assertTrue(LoginActivity.explain(new FirebaseNetworkException("x")).startsWith("Máy đang không có mạng"));
+        assertTrue(LoginActivity.explain(new FirebaseTooManyRequestsException("x")).contains("đợi vài phút"));
         assertTrue(LoginActivity.explain(new FirebaseAuthInvalidCredentialsException("X", "x")).contains("chưa đúng"));
         assertTrue(LoginActivity.explain(new FirebaseAuthUserCollisionException("X", "x")).contains("đã có tài khoản"));
-        assertTrue(LoginActivity.explain(null).startsWith("Chưa thực hiện được"));
+        assertTrue(LoginActivity.explain(null).startsWith("Mình chưa làm được"));
     }
 }

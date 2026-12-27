@@ -193,7 +193,7 @@ public class ShopFragment extends BaseFragment {
         for (PriceBook.Quote q : new PriceBook(kitchen.catalog).compare(items, lat(), lng(), nearest)) {
             rows.add(RowItem.of(q.store.name)
                     .subtitle(Words.get(R.string.store_summary, Text.number(Math.round(q.km * 10) / 10.0), q.available, items.size())
-                            + "\n" + (q.store.delivers ? Words.get(R.string.delivers, Text.money(q.store.fee)) : Words.get(R.string.pickup_only)))
+                            + ", " + Text.lower(q.store.delivers ? Words.get(R.string.delivers, Text.money(q.store.fee)) : Words.get(R.string.pickup_only)))
                     .tag(Text.money(q.sum), Shelf.Status.FRESH)
                     .click(() -> StoreActivity.open(requireContext(), q.store.id, lat(), lng())));
         }

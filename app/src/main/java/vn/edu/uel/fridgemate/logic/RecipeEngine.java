@@ -2,6 +2,7 @@ package vn.edu.uel.fridgemate.logic;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -69,6 +70,12 @@ public final class RecipeEngine {
         public boolean disliked;
         public String reason;
     }
+
+    private static final Comparator<Suggestion> BEST_FIRST = Comparator.comparing((Suggestion s) -> s.disliked)
+            .thenComparing(s -> -s.soonCount)
+            .thenComparing(s -> s.missingCount)
+            .thenComparing(s -> s.mostUrgent)
+            .thenComparing(s -> -s.liking);
 
     private final Catalog catalog;
     private final Shelf shelf;
@@ -166,11 +173,24 @@ public final class RecipeEngine {
             s.reason = reason(s);
             out.add(s);
         }
-        out.sort(Comparator.comparing((Suggestion s) -> s.disliked)
-                .thenComparing(s -> -s.soonCount)
-                .thenComparing(s -> s.missingCount)
-                .thenComparing(s -> s.mostUrgent)
-                .thenComparing(s -> -s.liking));
+        out.sort(BEST_FIRST);
+        return out;
+    }
+
+    /** Món nấu được với một nguyên liệu, tính cho mọi bữa và không giới hạn thời gian. */
+    public List<Suggestion> using(String foodId, int people, Taste taste, Map<String, Integer> ratings,
+                                  List<FoodLot> lots, long today) {
+        Map<String, Suggestion> found = new LinkedHashMap<>();
+        for (String meal : new String[]{Recipe.BREAKFAST, Recipe.LUNCH, Recipe.DINNER}) {
+            Request q = new Request();
+            q.meal = meal;
+            q.minutes = Integer.MAX_VALUE;
+            q.people = people;
+            q.mustUse.add(foodId);
+            for (Suggestion s : suggest(q, taste, ratings, lots, today)) found.putIfAbsent(s.recipe.id, s);
+        }
+        List<Suggestion> out = new ArrayList<>(found.values());
+        out.sort(BEST_FIRST);
         return out;
     }
 
@@ -188,22 +208,28 @@ public final class RecipeEngine {
         return false;
     }
 
+    /** Giải thích bằng câu đủ ý: vì sao nên nấu, rồi cần thêm hay xem lại món nào. */
     private static String reason(Suggestion s) {
-        // Món có một phần thì nói là chưa đủ lượng, không gọi là thiếu, kẻo trái với ý "dùng được" ở trước.
-        List<String> soon = new ArrayList<>(), partly = new ArrayList<>(), missing = new ArrayList<>();
-        boolean check = false;
+        // Món có một phần thì nói là cần thêm, không gọi là phải mua mới, kẻo trái với ý "dùng kịp" ở trước.
+        List<String> soon = new ArrayList<>(), partly = new ArrayList<>(), missing = new ArrayList<>(), check = new ArrayList<>();
         for (Need n : s.needs) {
             String name = Text.lower(n.food.name);
             if (n.soon) soon.add(name);
             if (n.have == Have.PARTLY) partly.add(name);
             if (n.have == Have.NONE) missing.add(name);
-            if (n.have == Have.CHECK) check = true;
+            if (n.have == Have.CHECK) check.add(name);
         }
-        String start = !soon.isEmpty() ? Words.get(R.string.reason_soon, String.join(", ", soon))
-                : missing.size() == s.needs.size() ? Words.get(R.string.reason_fits)
-                : Words.get(R.string.reason_stock);
-        if (!partly.isEmpty()) start = Words.get(R.string.reason_partly, start, String.join(", ", partly));
-        if (!missing.isEmpty()) return Words.get(R.string.reason_missing, start, String.join(", ", missing));
-        return check ? Words.get(R.string.reason_check, start) : start + ".";
+        List<String> out = new ArrayList<>();
+        String names = String.join(", ", soon);
+        if (soon.size() > 1) out.add(Words.get(R.string.reason_soon_many, names));
+        else if (soon.size() == 1) {
+            out.add(s.mostUrgent <= 0 ? Words.get(R.string.reason_soon_today, names)
+                    : Words.count(R.plurals.reason_soon, (int) s.mostUrgent, names));
+        } else if (missing.size() == s.needs.size()) out.add(Words.get(R.string.reason_fits));
+        else out.add(Words.get(missing.isEmpty() && partly.isEmpty() ? R.string.reason_stock : R.string.reason_some));
+        if (!partly.isEmpty()) out.add(Words.get(R.string.reason_partly, String.join(", ", partly)));
+        if (!missing.isEmpty()) out.add(Words.get(R.string.reason_missing, String.join(", ", missing)));
+        if (!check.isEmpty()) out.add(Words.get(R.string.reason_check, String.join(", ", check)));
+        return String.join(" ", out);
     }
 }
