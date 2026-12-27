@@ -210,6 +210,22 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void tabStaysBlankUntilTheKitchenIsLoaded() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        kitchen.signedOut();
+        assertFalse(kitchen.isReady());
+        main.openTab(R.id.tab_today);
+        main.getSupportFragmentManager().executePendingTransactions();
+        View today = main.getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_today)).requireView();
+        assertEquals(View.INVISIBLE, today.getVisibility());
+        settle();
+        assertTrue(kitchen.isReady());
+        assertEquals(View.VISIBLE, today.getVisibility());
+        assertEquals(View.GONE, today.findViewById(R.id.pending).getVisibility());
+    }
+
+    @Test
     public void pantryFiltersAndSearches() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_pantry);
