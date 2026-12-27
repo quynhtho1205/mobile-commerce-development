@@ -199,6 +199,16 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void keyboardHidesTheAddButton() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        main.onKeyboard(true);
+        assertEquals(View.GONE, main.findViewById(R.id.add).getVisibility());
+        main.onKeyboard(false);
+        assertEquals(View.VISIBLE, main.findViewById(R.id.add).getVisibility());
+    }
+
+    @Test
     public void pantryFiltersAndSearches() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_pantry);

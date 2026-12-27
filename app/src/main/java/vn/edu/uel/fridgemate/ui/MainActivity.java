@@ -23,7 +23,7 @@ public class MainActivity extends BaseActivity {
     private static final int[] TABS = {R.id.tab_today, R.id.tab_pantry, R.id.tab_cook, R.id.tab_shop, R.id.tab_me};
 
     private ActivityMainBinding view;
-    private boolean askedTaste;
+    private boolean askedTaste, keyboardOpen;
 
     @Override
     protected void onCreate(@Nullable Bundle state) {
@@ -100,7 +100,18 @@ public class MainActivity extends BaseActivity {
             } else if (f != null) t.hide(f);
         }
         t.commit();
-        Ui.show(view.add, tab == R.id.tab_today || tab == R.id.tab_pantry);
+        showAdd(tab);
+    }
+
+    /** Khi gõ tìm món, nút Thêm món che mất kết quả nên ẩn đi tới lúc đóng bàn phím. */
+    @Override
+    protected void onKeyboard(boolean open) {
+        keyboardOpen = open;
+        showAdd(view.nav.getSelectedItemId());
+    }
+
+    private void showAdd(int tab) {
+        Ui.show(view.add, !keyboardOpen && (tab == R.id.tab_today || tab == R.id.tab_pantry));
     }
 
     private static Fragment create(int tab) {

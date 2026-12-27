@@ -40,6 +40,7 @@ abstract class BaseActivity extends AppCompatActivity implements Kitchen.Listene
             Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             v.setPadding(b.left, b.top, b.right, b.bottom);
+            onKeyboard(insets.isVisible(WindowInsetsCompat.Type.ime()));
             return WindowInsetsCompat.CONSUMED;
         });
         View back = root.findViewById(R.id.back);
@@ -64,6 +65,9 @@ abstract class BaseActivity extends AppCompatActivity implements Kitchen.Listene
     public void onKitchenChanged() {
         if (kitchen.isReady()) render();
     }
+
+    /** Bàn phím vừa mở hoặc đóng. */
+    protected void onKeyboard(boolean open) { }
 
     /** Vẽ lại màn hình từ dữ liệu hiện tại. Chỉ được gọi khi dữ liệu đã sẵn sàng. */
     protected abstract void render();
