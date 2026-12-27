@@ -55,7 +55,7 @@ Cả 99 test tự động đều qua, nhưng chúng chạy trên máy tính, kh�
 1. Quét mã vạch: nhóm đã chọn không làm.
 2. Giá thật từ Bách Hóa Xanh: đang dùng giá mẫu. Khi có số thật thì thay file `app/src/main/assets/stores.json`, không phải sửa code.
 3. Ảnh món ăn: đã quyết định bỏ, gợi ý dùng hình nguyên liệu chính.
-4. App Check cho bản release: cần Play Integrity. Hiện AI chỉ dùng được với bản debug chạy từ Android Studio.
+4. App Check cho bản release: không làm vì nhóm không phát hành trên Google Play. AI chạy với bản debug, mỗi máy cần đăng ký mã App Check riêng.
 5. Chia sẻ trong gia đình, kế hoạch tuần, thống kê lãng phí: file tổng quan để sau MVP.
-6. Xóa tài khoản ngay trong app: đã quyết định bỏ. Google Play yêu cầu phần này nếu sau này phát hành.
+6. Xóa tài khoản ngay trong app: đã quyết định bỏ.
 7. Màn hình ngang. Tên cửa hàng mẫu giữ tiếng Việt ở cả hai ngôn ngữ.
