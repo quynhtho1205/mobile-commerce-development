@@ -504,6 +504,10 @@
         <item>Cần kiểm tra</item>
     </string-array>
     <string name="me_language">Ngôn ngữ</string>
+    <string name="me_theme">Giao diện</string>
+    <string name="theme_system">Theo máy</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
     <string name="language_vi">Tiếng Việt</string>
     <string name="language_en">English</string>
     <string name="storage_line">Thường để được %1$s ở %2$s, theo %3$s.</string>

@@ -526,6 +526,10 @@
         <item>Needs checking</item>
     </string-array>
     <string name="me_language">Language</string>
+    <string name="me_theme">Appearance</string>
+    <string name="theme_system">Follow phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="language_vi">Tiếng Việt</string>
     <string name="language_en">English</string>
     <string name="storage_line">Usually keeps %1$s in the %2$s, according to %3$s.</string>

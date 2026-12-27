@@ -13,6 +13,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -54,6 +55,7 @@ public class MeFragment extends BaseFragment {
         view.notifyNote.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
         addLanguages();
+        addThemes();
         view.about.setText(Words.get(R.string.about));
         return view.getRoot();
     }
@@ -99,6 +101,20 @@ public class MeFragment extends BaseFragment {
             startActivity(new Intent(requireContext(), MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_me)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         });
+    }
+
+    private void addThemes() {
+        int now = AppPrefs.nightMode(requireContext());
+        int[] names = {R.string.theme_system, R.string.theme_light, R.string.theme_dark};
+        int[] modes = {AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM, AppCompatDelegate.MODE_NIGHT_NO, AppCompatDelegate.MODE_NIGHT_YES};
+        for (int i = 0; i < modes.length; i++) {
+            int mode = modes[i];
+            Ui.chip(view.theme, Words.get(names[i]), mode == now, on -> {
+                if (!on || AppPrefs.nightMode(requireContext()) == mode) return;
+                AppPrefs.setNightMode(requireContext(), mode);
+                AppCompatDelegate.setDefaultNightMode(mode);
+            });
+        }
     }
 
     private void renderNotify() {

@@ -3,11 +3,13 @@ package vn.edu.uel.fridgemate.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Lựa chọn dành riêng cho máy này: ngôn ngữ. */
+import androidx.appcompat.app.AppCompatDelegate;
+
+/** Lựa chọn dành riêng cho máy này: ngôn ngữ, giao diện sáng tối. */
 public final class AppPrefs {
     public static final String VIETNAMESE = "vi", ENGLISH = "en";
 
-    private static final String LANGUAGE = "language";
+    private static final String LANGUAGE = "language", NIGHT = "night";
 
     private AppPrefs() { }
 
@@ -18,6 +20,15 @@ public final class AppPrefs {
 
     public static void setLanguage(Context c, String language) {
         prefs(c).edit().putString(LANGUAGE, language).apply();
+    }
+
+    /** Một trong các hằng MODE_NIGHT của AppCompatDelegate, mặc định theo máy. */
+    public static int nightMode(Context c) {
+        return prefs(c).getInt(NIGHT, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+    }
+
+    public static void setNightMode(Context c, int mode) {
+        prefs(c).edit().putInt(NIGHT, mode).apply();
     }
 
     private static SharedPreferences prefs(Context c) {
