@@ -35,11 +35,17 @@ abstract class BaseFragment extends Fragment implements Kitchen.Listener {
         render();
     }
 
+    /** Nút Thêm món theo chỗ đang cuộn của tab đang mở. */
+    private void fitAdd() {
+        if (getView() != null) host().shrinkAdd(getView().getScrollY() > 0);
+    }
+
     @Override
     public void onStart() {
         super.onStart();
         kitchen.addListener(this);
         draw();
+        if (!isHidden()) fitAdd();
     }
 
     @Override
@@ -52,7 +58,7 @@ abstract class BaseFragment extends Fragment implements Kitchen.Listener {
     public void onHiddenChanged(boolean hidden) {
         if (hidden) return;
         draw();
-        if (getView() != null) host().shrinkAdd(getView().getScrollY() > 0);
+        fitAdd();
     }
 
     @Override

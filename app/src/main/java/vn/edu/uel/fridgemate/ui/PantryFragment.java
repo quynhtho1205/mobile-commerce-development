@@ -1,5 +1,6 @@
 package vn.edu.uel.fridgemate.ui;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -15,9 +16,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.google.android.material.chip.Chip;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import vn.edu.uel.fridgemate.R;
@@ -29,11 +31,11 @@ import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 
-/** Tab Tủ bếp: hình ba ngăn tủ và danh sách lọc được. */
+/** Tab Tủ bếp: hình ba ngăn tủ bấm vào để lọc, và danh sách món. */
 public class PantryFragment extends BaseFragment {
-    /** Vị trí của chip lọc: 0 là tất cả, 1 đến 3 là nơi cất, 4 là cần kiểm tra. */
+    /** Phần đang xem: 0 là tất cả, 1 đến 3 là nơi cất, 4 là cần kiểm tra. */
     static final int ALL = 0, CHECK = 4;
-    private static final int COLUMNS = 6;
+    private static final int COLUMNS = 6, ROW_HEIGHT = 48;
 
     private FragmentPantryBinding view;
     private final RowAdapter list = new RowAdapter();
@@ -44,23 +46,8 @@ public class PantryFragment extends BaseFragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         view = FragmentPantryBinding.inflate(inflater, parent, false);
         view.list.setAdapter(list);
-        String[] filters = Words.list(R.array.pantry_filters);
-        for (int i = 0; i < filters.length; i++) {
-            int f = i;
-            Ui.chip(view.places, filters[i], i == filter, on -> {
-                if (!on) return;
-                filter = f;
-                renderList();
-            });
-        }
-        String[] names = Words.list(R.array.categories);
-        String[] categories = new String[names.length + 1];
-        categories[0] = Words.get(R.string.all_categories);
-        System.arraycopy(names, 0, categories, 1, names.length);
-        Ui.menu(view.category, categories, category + 1, i -> {
-            category = i - 1;
-            renderList();
-        });
+        view.filter.setOnClickListener(v -> chooseFilter());
+        view.showing.setOnClickListener(v -> show(ALL, -1));
         Ui.onText(view.search, s -> renderList());
         return view.getRoot();
     }
@@ -73,16 +60,36 @@ public class PantryFragment extends BaseFragment {
 
     void filterBy(int position) {
         view.search.setText("");
-        category = -1;
-        view.category.setText(Words.get(R.string.all_categories), false);
-        ((Chip) view.places.getChildAt(position)).setChecked(true);
+        show(position, -1);
+    }
+
+    private void show(int filter, int category) {
+        this.filter = filter;
+        this.category = category;
+        render();
+    }
+
+    /** Nhóm thực phẩm và món cần kiểm tra. Ngăn nào thì bấm thẳng vào hình ngăn đó. */
+    private void chooseFilter() {
+        List<String> names = new ArrayList<>();
+        names.add(Words.get(R.string.all_categories));
+        names.addAll(Arrays.asList(Words.list(R.array.categories)));
+        names.add(Words.get(R.string.status_check));
+        int check = names.size() - 1;
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.pantry_filter))
+                .setSingleChoiceItems(names.toArray(new String[0]), filter == CHECK ? check : category + 1, (d, i) -> {
+                    if (i == check) show(CHECK, -1);
+                    else show(filter == CHECK ? ALL : filter, i - 1);
+                    d.dismiss();
+                }).show();
     }
 
     @Override
     protected void render() {
-        if (isHidden()) return;
+        if (isHidden() || view == null) return;
         List<Shelf.Group> groups = kitchen.groups();
         Ui.show(view.empty, groups.isEmpty());
+        Ui.show(view.tools, !groups.isEmpty());
         view.fridge.removeAllViews();
         addSection(groups, Food.FRIDGE, R.color.fridge, R.color.shelf);
         addSection(groups, Food.FREEZER, R.color.freezer, R.color.shelf);
@@ -98,7 +105,14 @@ public class PantryFragment extends BaseFragment {
         box.setPadding(dp(8), dp(8), dp(8), dp(8));
         box.setClipChildren(false);
         TextView name = new TextView(requireContext(), null, 0, R.style.Small);
-        name.setText(Words.list(R.array.places)[place]);
+        String label = Words.list(R.array.places)[place];
+        int position = place + 1;
+        name.setText(label);
+        if (filter == position) name.setTypeface(name.getTypeface(), Typeface.BOLD);
+        box.setAlpha(filter == ALL || filter == CHECK || filter == position ? 1f : 0.45f);
+        box.setContentDescription(filter == position ? Words.get(R.string.pantry_clear)
+                : Words.get(R.string.pantry_only, Text.lower(label)));
+        box.setOnClickListener(v -> show(filter == position ? ALL : position, category));
         name.setPadding(dp(4), 0, 0, dp(2));
         box.addView(name);
 
@@ -110,7 +124,7 @@ public class PantryFragment extends BaseFragment {
                 if (grid != null) box.addView(line(shelfColor));
                 grid = new GridLayout(requireContext());
                 grid.setColumnCount(COLUMNS);
-                box.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
+                box.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(ROW_HEIGHT)));
             }
             grid.addView(food(g), cell());
         }
@@ -138,7 +152,7 @@ public class PantryFragment extends BaseFragment {
         GridLayout.LayoutParams p = new GridLayout.LayoutParams(GridLayout.spec(0),
                 GridLayout.spec(GridLayout.UNDEFINED, 1f));
         p.width = 0;
-        p.height = dp(52);
+        p.height = dp(ROW_HEIGHT);
         p.setGravity(Gravity.FILL_HORIZONTAL);
         return p;
     }
@@ -161,6 +175,11 @@ public class PantryFragment extends BaseFragment {
 
     private void renderList() {
         if (view == null) return;
+        List<String> showing = new ArrayList<>();
+        if (filter == CHECK) showing.add(Words.get(R.string.status_check));
+        else if (filter != ALL) showing.add(Words.list(R.array.places)[filter - 1]);
+        if (category >= 0) showing.add(Words.list(R.array.categories)[category]);
+        Ui.text(view.showing, showing.isEmpty() ? null : Words.get(R.string.pantry_showing, String.join(", ", showing)));
         String query = Text.plain(String.valueOf(view.search.getText()));
         List<RowItem> rows = new ArrayList<>();
         List<Shelf.Group> groups = kitchen.groups();
@@ -170,9 +189,10 @@ public class PantryFragment extends BaseFragment {
             if (g.status != last) rows.add(RowItem.header(g.status.label()));
             last = g.status;
             String lots = g.lots.size() > 1 ? ", " + Words.count(R.plurals.lots, g.lots.size()) : "";
+            String amount = Text.capital(Shelf.totalAmount(g.lots)) + lots;
             boolean estimated = g.worst.expires != null && FoodLot.ESTIMATED.equals(g.worst.expirySource);
             rows.add(RowItem.of(g.name).icon(g.icon, g.isLow())
-                    .subtitle(Text.capital(Shelf.totalAmount(g.lots)) + lots + (estimated ? "\n" + Words.get(R.string.estimated_date) : ""))
+                    .subtitle(estimated ? Words.get(R.string.pantry_estimated, amount) : amount)
                     .tag(kitchen.shelf.timeLeft(g.worst, Dates.today()), g.status)
                     .click(() -> ItemActivity.open(requireContext(), g.key)));
         }
