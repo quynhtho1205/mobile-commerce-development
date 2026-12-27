@@ -32,6 +32,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.data.Draft;
@@ -115,6 +117,9 @@ public class LooksTest extends ScreenTestBase {
         MainActivity cook = tab(R.id.tab_cook);
         click(cook, R.id.more);
         check(ShadowDialog.getLatestDialog(), "11-filters");
+        click(ShadowDialog.getLatestDialog().findViewById(R.id.more));
+        settle();
+        check(ShadowDialog.getLatestDialog(), "11-filters-all");
         MainActivity shop = tab(R.id.tab_shop);
         click(shop, R.id.find_stores);
         ShadowActivity.PermissionsRequest asked = Shadows.shadowOf(shop).getLastRequestedPermission();
@@ -171,7 +176,9 @@ public class LooksTest extends ScreenTestBase {
 
     private void inspect(View v, String screen) {
         if (v.getVisibility() != View.VISIBLE) return;
-        if (v instanceof TextView) inspectText((TextView) v, screen);
+        // Nút Thêm món đã thu tròn thì chữ được giấu đi, chỉ còn dấu cộng và nhãn đọc.
+        boolean iconOnly = v instanceof ExtendedFloatingActionButton && !((ExtendedFloatingActionButton) v).isExtended();
+        if (v instanceof TextView && !iconOnly) inspectText((TextView) v, screen);
         if (v.isClickable() && v.getWidth() > 0 && !(v instanceof EditText)) {
             float density = v.getResources().getDisplayMetrics().density;
             if (v.getHeight() < 47 * density) problems.add(screen + ": thấp hơn 48dp: " + describe(v));

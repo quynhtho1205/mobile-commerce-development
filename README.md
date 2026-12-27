@@ -50,7 +50,7 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-91 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+94 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
 The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
 

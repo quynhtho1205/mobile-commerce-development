@@ -260,6 +260,49 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void searchingThePantryKeepsResultsInView() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_pantry);
+        TextView search = main.findViewById(R.id.search);
+        search.requestFocus();
+        search.setText("trung");
+        main.onKeyboard(true);
+        settle();
+        assertEquals("Hình tủ cất đi để thấy kết quả", View.GONE, main.findViewById(R.id.fridge).getVisibility());
+        assertEquals(View.GONE, main.findViewById(R.id.nav).getVisibility());
+        shoot(main, "09-pantry-typing");
+        main.onKeyboard(false);
+        assertEquals(View.VISIBLE, main.findViewById(R.id.fridge).getVisibility());
+        assertEquals(View.VISIBLE, main.findViewById(R.id.nav).getVisibility());
+    }
+
+    @Test
+    public void rareFiltersStayFoldedUntilNeeded() {
+        readyKitchen();
+        MainActivity main = tab(R.id.tab_cook);
+        click(main, R.id.more);
+        Dialog sheet = ShadowDialog.getLatestDialog();
+        assertEquals(View.GONE, sheet.findViewById(R.id.more_box).getVisibility());
+        click(sheet.findViewById(R.id.more));
+        assertEquals(View.VISIBLE, sheet.findViewById(R.id.more_box).getVisibility());
+        shoot(sheet.getWindow().getDecorView(), "12-filters-all");
+        sheet.dismiss();
+        kitchen.request.level = 1;
+        click(main, R.id.more);
+        assertEquals("Đang lọc thì phải thấy điều kiện đó", View.VISIBLE,
+                ShadowDialog.getLatestDialog().findViewById(R.id.more_box).getVisibility());
+    }
+
+    @Test
+    public void unknownAmountsReadNaturally() {
+        readyKitchen();
+        FoodLot known = kitchen.newLot("Trứng", null), unknown = kitchen.newLot("Trứng", null);
+        known.qty = 2.0;
+        assertTrue(Shelf.knowsAmount(Arrays.asList(known)));
+        assertFalse(Shelf.knowsAmount(Arrays.asList(known, unknown)));
+    }
+
+    @Test
     public void tabStaysBlankUntilTheKitchenIsLoaded() {
         readyKitchen();
         MainActivity main = tab(R.id.tab_pantry);
@@ -416,7 +459,7 @@ public class ScreensTest extends ScreenTestBase {
         click(recipe, R.id.cook);
         assertNotNull(kitchen.pending());
         assertEquals("Bấm nấu thì chưa trừ", 10, eggs, 0);
-        assertShows(recipe, "Nấu xong, cập nhật kho");
+        assertShows(recipe, "Nấu xong, cập nhật tủ bếp");
         while (next() != null) { }
         click(recipe, R.id.cook);
         assertNext(CookedActivity.class);
