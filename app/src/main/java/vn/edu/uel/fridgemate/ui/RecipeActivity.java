@@ -31,6 +31,8 @@ import vn.edu.uel.fridgemate.notify.Reminders;
 public class RecipeActivity extends BaseActivity {
     private static final String EXTRA_ID = "id", PEOPLE = "people";
     private static final int MAX_PEOPLE = 10;
+    /** Công thức có từng này bước và nguyên liệu trở xuống thì hình và chữ to hơn. */
+    private static final int SHORT = 3;
 
     private ActivityRecipeBinding view;
     private final RowAdapter needs = new RowAdapter();
@@ -62,9 +64,17 @@ public class RecipeActivity extends BaseActivity {
         view.meta.setText(Words.get(R.string.recipe_meta, recipe.minutes, Text.lower(recipe.kindName()), recipe.cuisineName())
                 + (recipe.spicy ? ", " + Words.get(R.string.spicy) : "")
                 + (recipe.tool.isEmpty() ? "" : ", " + Words.get(R.string.needs_tool, Text.lower(recipe.toolName()))));
+        view.icon.setImageResource(Ui.icon(this, kitchen.catalog.food(recipe.parts.get(0).foodId).icon));
+        boolean isShort = recipe.steps.size() <= SHORT && recipe.parts.size() <= SHORT;
+        if (isShort) {
+            int size = getResources().getDimensionPixelSize(R.dimen.big_dish);
+            view.icon.getLayoutParams().width = size;
+            view.icon.getLayoutParams().height = size;
+        }
         for (int i = 0; i < recipe.steps.size(); i++) {
             TextView t = new TextView(this, null, 0, R.style.Body);
             t.setText((i + 1) + ". " + recipe.steps.get(i));
+            if (isShort) t.setTextSize(18);
             t.setPadding(0, 0, 0, getResources().getDimensionPixelSize(R.dimen.step_gap));
             view.steps.addView(t);
         }

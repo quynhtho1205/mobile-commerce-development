@@ -27,7 +27,9 @@ public class ItemActivity extends BaseActivity {
     private static final String EXTRA_KEY = "key";
 
     private ActivityItemBinding view;
-    private final RowAdapter lots = new RowAdapter();
+    /** Đủ để chọn nhanh, muốn xem hết thì bấm nút bên dưới. */
+    private static final int DISHES = 2;
+    private final RowAdapter lots = new RowAdapter(), dishes = new RowAdapter();
     private Shelf.Group group;
     /** Đang hỏi có mua lại không sau khi báo hết. */
     private boolean asking;
@@ -42,6 +44,7 @@ public class ItemActivity extends BaseActivity {
         view = ActivityItemBinding.inflate(getLayoutInflater());
         setContentView(view.getRoot());
         view.lots.setAdapter(lots);
+        view.dishes.setAdapter(dishes);
         view.cook.setOnClickListener(v -> findRecipes());
         view.levels.much.setOnClickListener(v -> stillPlenty());
         view.levels.little.setOnClickListener(v -> runningLow());
@@ -64,8 +67,9 @@ public class ItemActivity extends BaseActivity {
         Ui.tag(view.tag, group.status.label(), Ui.color(group.status), Ui.background(group.status));
         view.advice.setText(advice(today));
         Ui.text(view.storage, storage());
-        Ui.show(view.cook, group.foodId != null && group.status != Shelf.Status.CHECK);
+        renderDishes(today);
         view.lotsTitle.setText(Words.count(R.plurals.lots_title, group.lots.size()));
+        Ui.show(view.lotsHint, group.lots.size() > 1);
         List<RowItem> rows = new ArrayList<>();
         for (FoodLot l : group.lots) {
             String dates = (l.bought == null ? Words.get(R.string.no_purchase_date) : Words.get(R.string.bought_on, Dates.day(l.bought)))
@@ -76,6 +80,20 @@ public class ItemActivity extends BaseActivity {
                     .click(() -> edit(l)));
         }
         lots.submit(rows);
+    }
+
+    private void renderDishes(long today) {
+        List<RowItem> rows = new ArrayList<>();
+        if (group.foodId != null && group.status != Shelf.Status.CHECK) {
+            List<RecipeEngine.Suggestion> found = kitchen.recipes.using(group.foodId, kitchen.request.people,
+                    kitchen.taste(), kitchen.ratings(), kitchen.lots(), today);
+            for (RecipeEngine.Suggestion s : found.subList(0, Math.min(DISHES, found.size()))) rows.add(CookFragment.row(this, s));
+        }
+        Ui.show(view.dishesBox, !rows.isEmpty());
+        String name = Text.lower(group.name);
+        view.dishesTitle.setText(Words.get(R.string.item_dishes, name));
+        view.cook.setText(Words.get(R.string.item_cook, name));
+        dishes.submit(rows);
     }
 
     private String advice(long today) {
