@@ -79,11 +79,12 @@ public final class Catalog {
         }
     }
 
-    /** Tên đã lưu có đúng là tên chuẩn của món đó không, xét cả hai ngôn ngữ. */
+    /** Tên đã lưu có đúng là tên chuẩn của món đó không, xét cả hai ngôn ngữ và tên vùng miền. */
     public boolean isStandardName(String foodId, String name) {
         Food f = food(foodId);
         if (f == null) return false;
         String typed = Text.plain(name);
+        for (String s : f.same) if (typed.equals(Text.plain(s))) return true;
         return typed.equals(Text.plain(f.nameVi)) || typed.equals(Text.plain(f.nameEn));
     }
 
@@ -174,6 +175,7 @@ public final class Catalog {
             f.pack = j.getDouble("pack");
             f.tags = strings(j.getJSONArray("tags"));
             f.aliases = strings(j.getJSONArray("aliases"));
+            f.same = j.has("same") ? strings(j.getJSONArray("same")) : new ArrayList<>();
             foods.put(f.id, f);
             Guess g = new Guess();
             g.food = f;

@@ -25,4 +25,6 @@ public class Food {
     public String[] sources;
     public List<String> tags;
     public List<String> aliases;
+    /** Tên vùng miền của đúng món này, ví dụ đậu phụ là đậu hũ. Khác với aliases vì ức gà không hẳn là cả con gà. */
+    public List<String> same;
 }

@@ -65,7 +65,7 @@
     "sườn heo",
     "nạc dăm",
     "pork"
-   ]
+   ], "same": ["thịt lợn"]
   },
   {
    "id": "heoxay",
@@ -98,7 +98,7 @@
     "ground pork",
     "minced meat",
     "ground meat"
-   ]
+   ], "same": ["thịt lợn xay"]
   },
   {
    "id": "bo",
@@ -216,7 +216,7 @@
     "lạp xưởng",
     "sausage",
     "sausages"
-   ]
+   ], "same": ["sausage"]
   },
   {
    "id": "trung",
@@ -247,7 +247,7 @@
     "hột vịt",
     "egg",
     "eggs"
-   ]
+   ], "same": ["egg"]
   },
   {
    "id": "sua",
@@ -275,7 +275,7 @@
     "sữa",
     "milk",
     "fresh milk"
-   ]
+   ], "same": ["sữa", "milk"]
   },
   {
    "id": "suachua",
@@ -436,7 +436,7 @@
     "súp lơ",
     "súp lơ xanh",
     "broccoli"
-   ]
+   ], "same": ["súp lơ xanh", "bông cải"]
   },
   {
    "id": "bapcai",
@@ -462,7 +462,7 @@
     "cải bắp",
     "cải thảo",
     "cabbage"
-   ]
+   ], "same": ["cải bắp"]
   },
   {
    "id": "carot",
@@ -487,7 +487,7 @@
    "aliases": [
     "carrot",
     "carrots"
-   ]
+   ], "same": ["carrot"]
   },
   {
    "id": "cachua",
@@ -512,7 +512,7 @@
    "aliases": [
     "tomato",
     "tomatoes"
-   ]
+   ], "same": ["tomato"]
   },
   {
    "id": "khoaitay",
@@ -564,7 +564,7 @@
     "dưa chuột",
     "cucumber",
     "cucumbers"
-   ]
+   ], "same": ["dưa chuột"]
   },
   {
    "id": "bixanh",
@@ -589,7 +589,7 @@
    "aliases": [
     "bí đao",
     "bí"
-   ]
+   ], "same": ["bí đao"]
   },
   {
    "id": "nam",
@@ -644,7 +644,7 @@
     "ớt đà lạt",
     "bell pepper",
     "bell peppers"
-   ]
+   ], "same": ["bell pepper"]
   },
   {
    "id": "hanhtay",
@@ -669,7 +669,7 @@
    "aliases": [
     "onion",
     "onions"
-   ]
+   ], "same": ["onion"]
   },
   {
    "id": "toi",
@@ -718,7 +718,7 @@
    "aliases": [
     "banana",
     "bananas"
-   ]
+   ], "same": ["banana"]
   },
   {
    "id": "tao",
@@ -743,7 +743,7 @@
    "aliases": [
     "apple",
     "apples"
-   ]
+   ], "same": ["apple"]
   },
   {
    "id": "cam",
@@ -768,7 +768,7 @@
    "aliases": [
     "orange",
     "oranges"
-   ]
+   ], "same": ["orange"]
   },
   {
    "id": "dauhu",
@@ -796,7 +796,7 @@
     "đậu phụ",
     "tàu hũ",
     "tofu"
-   ]
+   ], "same": ["đậu phụ", "tàu hũ"]
   },
   {
    "id": "kimchi",

@@ -331,4 +331,11 @@ public class KitchenLogicTest {
         for (FoodLot l : lots) out.add(l.foodId);
         return out;
     }
+
+    @Test
+    public void regionalNamesAreTheSameFood() {
+        assertTrue(catalog.isStandardName("dauhu", "Đậu phụ"));
+        assertEquals(catalog.food("dauhu").name, catalog.label("dauhu", "Đậu phụ"));
+        assertEquals("Ức gà giữ tên riêng", "Ức gà", catalog.label("ga", "Ức gà"));
+    }
 }
