@@ -18,22 +18,28 @@ import androidx.appcompat.app.AppCompatDelegate;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntConsumer;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.databinding.FragmentMeBinding;
-import vn.edu.uel.fridgemate.logic.Dates;
-import vn.edu.uel.fridgemate.logic.Shelf;
+import vn.edu.uel.fridgemate.databinding.RowSettingBinding;
 import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.notify.Notifier;
 import vn.edu.uel.fridgemate.notify.Reminders;
-import vn.edu.uel.fridgemate.notify.UseSoonWorker;
 
-/** Tab Của tôi: tài khoản, khẩu vị, thông báo và các nút phục vụ trình diễn. */
+/** Tab Của tôi: tài khoản và các dòng cài đặt, mỗi dòng ghi sẵn lựa chọn hiện tại. */
 public class MeFragment extends BaseFragment {
+    private static final String[] LANGUAGES = {AppPrefs.VIETNAMESE, AppPrefs.ENGLISH};
+    private static final int[] LANGUAGE_NAMES = {R.string.language_vi, R.string.language_en};
+    private static final int[] THEMES = {AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+            AppCompatDelegate.MODE_NIGHT_NO, AppCompatDelegate.MODE_NIGHT_YES};
+    private static final int[] THEME_NAMES = {R.string.theme_system, R.string.theme_light, R.string.theme_dark};
+
     private FragmentMeBinding view;
 
     private final ActivityResultLauncher<String> askNotify = registerForActivityResult(
@@ -44,20 +50,27 @@ public class MeFragment extends BaseFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         view = FragmentMeBinding.inflate(inflater, parent, false);
-        view.editTaste.setOnClickListener(v -> startActivity(new Intent(requireContext(), TasteActivity.class)));
         view.accountAction.setOnClickListener(v -> {
             if (Account.uid(requireContext()) != null) confirmSignOut();
             else startActivity(new Intent(requireContext(), LoginActivity.class));
         });
-        view.testSoon.setOnClickListener(v -> testSoon());
-        view.testCook.setOnClickListener(v -> testCook());
-        view.sample.setOnClickListener(v -> confirmSample());
         view.notifyNote.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
-        view.intro.setOnClickListener(v -> startActivity(new Intent(requireContext(), IntroActivity.class)));
-        addLanguages();
-        addThemes();
-        view.about.setText(Words.get(R.string.about));
+        setting(view.taste, R.string.taste_title, () -> startActivity(new Intent(requireContext(), TasteActivity.class)));
+        view.rated.title.setText(Words.get(R.string.me_rated_title));
+        Ui.show(view.rated.arrow, false);
+        setting(view.language, R.string.me_language, this::chooseLanguage);
+        setting(view.theme, R.string.me_theme, this::chooseTheme);
+        setting(view.intro, R.string.me_intro, () -> startActivity(new Intent(requireContext(), IntroActivity.class)));
+        setting(view.demo, R.string.me_text_2, () -> startActivity(new Intent(requireContext(), DemoActivity.class)));
+        setting(view.about, R.string.me_text_4, () -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(Words.get(R.string.me_text_4)).setMessage(Words.get(R.string.about))
+                .setPositiveButton(Words.get(R.string.finish), null).show());
+        view.language.value.setText(Words.get(LANGUAGE_NAMES[languageIndex()]));
+        view.theme.value.setText(Words.get(THEME_NAMES[themeIndex()]));
+        view.intro.value.setText(Words.get(R.string.me_intro_text));
+        view.demo.value.setText(Words.get(R.string.me_demo_text));
+        view.about.value.setText(Words.get(R.string.me_about_text));
         return view.getRoot();
     }
 
@@ -74,7 +87,7 @@ public class MeFragment extends BaseFragment {
         view.accountNote.setText(email == null ? Words.get(R.string.guest_note)
                 : Words.get(R.string.account_note));
         view.accountAction.setText(email == null ? Words.get(R.string.sign_in_or_up) : Words.get(R.string.sign_out));
-        view.taste.setText(CookFragment.describe(kitchen, Words.get(R.string.taste_nothing)));
+        view.taste.value.setText(CookFragment.describe(kitchen, Words.get(R.string.taste_nothing)));
         List<String> liked = new ArrayList<>(), disliked = new ArrayList<>();
         for (Map.Entry<String, Integer> e : kitchen.ratings().entrySet()) {
             if (kitchen.catalog.recipe(e.getKey()) == null) continue;
@@ -83,39 +96,52 @@ public class MeFragment extends BaseFragment {
         String rated = (liked.isEmpty() ? "" : Words.get(R.string.rated_liked, String.join(", ", liked)))
                 + (liked.isEmpty() || disliked.isEmpty() ? "" : "\n")
                 + (disliked.isEmpty() ? "" : Words.get(R.string.rated_disliked, String.join(", ", disliked)));
-        Ui.show(view.ratedTitle, !rated.isEmpty());
-        Ui.text(view.rated, rated);
+        Ui.show(view.rated.getRoot(), !rated.isEmpty());
+        view.rated.value.setText(rated);
         renderNotify();
     }
 
-    private void addLanguages() {
-        String now = AppPrefs.language(requireContext());
-        language(Words.get(R.string.language_vi), AppPrefs.VIETNAMESE, now);
-        language(Words.get(R.string.language_en), AppPrefs.ENGLISH, now);
+    private static void setting(RowSettingBinding row, int title, Runnable onClick) {
+        row.title.setText(Words.get(title));
+        row.getRoot().setOnClickListener(v -> onClick.run());
     }
 
-    private void language(String label, String code, String now) {
-        Ui.chip(view.language, label, code.equals(now), on -> {
-            if (!on) return;
-            kitchen.setLanguage(code);
+    private int languageIndex() {
+        return Arrays.asList(LANGUAGES).indexOf(AppPrefs.language(requireContext()));
+    }
+
+    private void chooseLanguage() {
+        choose(R.string.me_language, LANGUAGE_NAMES, languageIndex(), i -> {
+            kitchen.setLanguage(LANGUAGES[i]);
             // Mở lại từ đầu để không còn chữ của ngôn ngữ cũ trong các ô đã được Android nhớ.
             startActivity(new Intent(requireContext(), MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_me)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         });
     }
 
-    private void addThemes() {
+    private int themeIndex() {
         int now = AppPrefs.nightMode(requireContext());
-        int[] names = {R.string.theme_system, R.string.theme_light, R.string.theme_dark};
-        int[] modes = {AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM, AppCompatDelegate.MODE_NIGHT_NO, AppCompatDelegate.MODE_NIGHT_YES};
-        for (int i = 0; i < modes.length; i++) {
-            int mode = modes[i];
-            Ui.chip(view.theme, Words.get(names[i]), mode == now, on -> {
-                if (!on || AppPrefs.nightMode(requireContext()) == mode) return;
-                AppPrefs.setNightMode(requireContext(), mode);
-                AppCompatDelegate.setDefaultNightMode(mode);
-            });
-        }
+        for (int i = 0; i < THEMES.length; i++) if (THEMES[i] == now) return i;
+        return 0;
+    }
+
+    private void chooseTheme() {
+        choose(R.string.me_theme, THEME_NAMES, themeIndex(), i -> {
+            AppPrefs.setNightMode(requireContext(), THEMES[i]);
+            view.theme.value.setText(Words.get(THEME_NAMES[i]));
+            AppCompatDelegate.setDefaultNightMode(THEMES[i]);
+        });
+    }
+
+    /** Hỏi chọn một mục, chỉ gọi lại khi người dùng đổi sang mục khác. */
+    private void choose(int title, int[] names, int now, IntConsumer onPick) {
+        String[] items = new String[names.length];
+        for (int i = 0; i < names.length; i++) items[i] = Words.get(names[i]);
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(title))
+                .setSingleChoiceItems(items, now, (d, i) -> {
+                    d.dismiss();
+                    if (i != now) onPick.accept(i);
+                }).show();
     }
 
     private void renderNotify() {
@@ -123,44 +149,14 @@ public class MeFragment extends BaseFragment {
         view.notify.setChecked(Reminders.isEnabled(requireContext()));
         view.notify.setOnCheckedChangeListener((v, on) -> {
             Reminders.setEnabled(requireContext(), on);
-            if (on) requestNotify();
+            if (on && !Notifier.allowed(requireContext()) && Build.VERSION.SDK_INT >= 33) {
+                askNotify.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
             renderNotify();
         });
         boolean blocked = Reminders.isEnabled(requireContext()) && !Notifier.allowed(requireContext());
         Ui.text(view.notifyNote, blocked
                 ? Words.get(R.string.notify_blocked) : null);
-    }
-
-    /** @return true khi đã được phép gửi ngay */
-    private boolean requestNotify() {
-        if (Notifier.allowed(requireContext())) return true;
-        if (Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS);
-        return false;
-    }
-
-    private void testSoon() {
-        List<Shelf.Group> soon = UseSoonWorker.onlySoon(kitchen.groups());
-        if (soon.isEmpty()) host().message(Words.get(R.string.nothing_soon));
-        else if (requestNotify()) Notifier.showSoon(requireContext(), soon, Dates.today());
-        else host().message(Words.get(R.string.allow_then_retry));
-    }
-
-    private void testCook() {
-        if (kitchen.pending() == null) host().message(Words.get(R.string.cook_first));
-        else if (requestNotify()) {
-            Notifier.showCook(requireContext(), kitchen.catalog.recipe(kitchen.pending().recipeId).name);
-        } else host().message(Words.get(R.string.allow_then_retry));
-    }
-
-    private void confirmSample() {
-        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.sample_title))
-                .setMessage(Words.get(R.string.sample_text))
-                .setPositiveButton(Words.get(R.string.replace), (d, i) -> {
-                    Reminders.cancelCook(requireContext());
-                    kitchen.loadSample();
-                    host().openPantry(PantryFragment.ALL);
-                })
-                .setNegativeButton(Words.get(R.string.cancel), null).show();
     }
 
     private void confirmSignOut() {
