@@ -14,7 +14,7 @@
         android:paddingEnd="7dp"
         android:paddingTop="2dp"
         android:paddingBottom="2dp"
-        android:textSize="12sp"
+        android:textSize="13sp"
         android:textStyle="bold"
         android:textColor="@color/soon"
         android:background="@drawable/bg_tag" />

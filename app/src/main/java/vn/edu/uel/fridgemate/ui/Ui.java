@@ -87,7 +87,7 @@ final class Ui {
         Chip chip = new Chip(group.getContext(), null, com.google.android.material.R.attr.chipStyle);
         chip.setId(View.generateViewId());
         chip.setText(label);
-        chip.setTextSize(14);
+        chip.setTextSize(15);
         chip.setTypeface(ResourcesCompat.getFont(group.getContext(), R.font.be_vietnam_pro));
         chip.setCheckable(true);
         chip.setCheckedIconVisible(false);

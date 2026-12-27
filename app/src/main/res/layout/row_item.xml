@@ -57,7 +57,7 @@
             android:paddingEnd="8dp"
             android:paddingTop="3dp"
             android:paddingBottom="3dp"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:background="@drawable/bg_tag" />
     </vn.edu.uel.fridgemate.ui.AdaptiveRow>

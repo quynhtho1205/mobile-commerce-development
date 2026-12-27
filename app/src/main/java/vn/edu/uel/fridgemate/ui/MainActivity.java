@@ -120,6 +120,12 @@ public class MainActivity extends BaseActivity {
         Ui.show(view.add, !keyboardOpen && (tab == R.id.tab_today || tab == R.id.tab_pantry));
     }
 
+    /** Đang cuộn thì nút Thêm món thu lại còn dấu cộng để đỡ che nội dung. */
+    void shrinkAdd(boolean small) {
+        if (small) view.add.shrink();
+        else view.add.extend();
+    }
+
     private static Fragment create(int tab) {
         if (tab == R.id.tab_pantry) return new PantryFragment();
         if (tab == R.id.tab_cook) return new CookFragment();

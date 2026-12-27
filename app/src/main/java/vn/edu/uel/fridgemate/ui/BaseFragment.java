@@ -5,6 +5,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import vn.edu.uel.fridgemate.data.Kitchen;
@@ -24,6 +25,8 @@ abstract class BaseFragment extends Fragment implements Kitchen.Listener {
     public void onViewCreated(@NonNull View root, @Nullable Bundle state) {
         super.onViewCreated(root, state);
         if (!kitchen.isReady()) root.setVisibility(View.INVISIBLE);
+        ((NestedScrollView) root).setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener)
+                (v, x, y, oldX, oldY) -> host().shrinkAdd(y > 0));
     }
 
     private void draw() {
@@ -47,7 +50,9 @@ abstract class BaseFragment extends Fragment implements Kitchen.Listener {
 
     @Override
     public void onHiddenChanged(boolean hidden) {
-        if (!hidden) draw();
+        if (hidden) return;
+        draw();
+        if (getView() != null) host().shrinkAdd(getView().getScrollY() > 0);
     }
 
     @Override
