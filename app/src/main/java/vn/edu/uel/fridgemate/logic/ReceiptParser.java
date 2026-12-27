@@ -70,6 +70,12 @@ public final class ReceiptParser {
                 return;
             }
         }
+        // "10 quả x1" là một vỉ 10 quả, không phải 1 quả.
+        Matcher pieces = Pattern.compile("(?<![\\d.,])(\\d{1,3})\\s*" + Pattern.quote(Text.plain(lot.unit)) + "(?![a-z])").matcher(Text.plain(line));
+        if (pieces.find()) {
+            lot.qty = (double) Integer.parseInt(pieces.group(1)) * times;
+            return;
+        }
         if (counted && !lot.unit.equals("g") && !lot.unit.equals("ml")) lot.qty = (double) times;
     }
 }

@@ -280,4 +280,14 @@ public class KitchenLogicTest {
         assertEquals(1000.0, found.get(2).qty, 0);
         assertNull(found.get(3).qty);
     }
+
+    @Test
+    public void receiptCountsPiecesInAPack() {
+        List<FoodLot> found = new ReceiptParser(catalog).parse(Arrays.asList(
+                "Trứng gà 10 quả x1 35.000", "Ca rot 3 cu 12.000", "Dau hu x2 14.000"));
+        assertEquals(10.0, found.get(0).qty, 0);
+        assertEquals(3.0, found.get(1).qty, 0);
+        assertEquals(2.0, found.get(2).qty, 0);
+        assertEquals(20.0, new ReceiptParser(catalog).parse(Arrays.asList("Trung ga 10 qua x2")).get(0).qty, 0);
+    }
 }
