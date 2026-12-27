@@ -1,10 +1,10 @@
 # FridgeMate
 
-FridgeMate is an Android app that tells a household what food is in the kitchen, what to use first, what to cook with it, and what to buy. It is the final project for the Mobile Commerce Development course at UEL. The app's interface is in Vietnamese.
+FridgeMate is an Android app that tells a household what food is in the kitchen, what to use first, what to cook with it, and what to buy. It is the final project for the Mobile Commerce Development course at UEL. The interface is available in Vietnamese (default) and English.
 
 | Today | Pantry | Recipe | Shopping |
 |---|---|---|---|
-| ![Today](docs/screens/today.png) | ![Pantry](docs/screens/pantry.png) | ![Recipe](docs/screens/recipe.png) | ![Shopping](docs/screens/shop.png) |
+| ![Today](docs/screens/today-en.png) | ![Pantry](docs/screens/pantry-en-dark.png) | ![Recipe](docs/screens/recipe-en.png) | ![Shopping](docs/screens/shop-en-dark.png) |
 
 ## What it does
 
@@ -14,6 +14,8 @@ FridgeMate is an Android app that tells a household what food is in the kitchen,
 - **Update stock after cooking.** The app asks whether the dish was cooked and never deducts anything on its own.
 - **Shop.** Missing ingredients go to a shopping list, prices are compared across four stores, and an order can be placed as a simulation.
 - **Remind** once a day about food to use soon, and ask after a meal whether the dish was cooked.
+- **Introduce itself** with three short pages on first launch.
+- **Adapt** to the user: Vietnamese or English, light, dark or system theme, large system text, and TalkBack labels.
 - **Sign in** with email to keep data in Firestore, or try the app without an account using local SQLite.
 
 > Stores, locations and prices are sample data. Orders are simulated: there is no payment and no delivery.
@@ -47,9 +49,15 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-63 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+79 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
-They do not replace testing on a phone. The camera, live Firebase and Gemini, receipt recognition on real receipts, and notification timing are untested; see [the status list](docs/chua-lam-va-chua-test.md) (Vietnamese).
+The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
+
+```bash
+cd firestore-tests && npm install && npm test
+```
+
+These do not replace testing on a phone. The camera, live Firebase and Gemini, receipt recognition on real receipts, and notification timing are untested; see [the status list](docs/chua-lam-va-chua-test.md) (Vietnamese).
 
 ## Project layout
 
@@ -57,15 +65,21 @@ They do not replace testing on a phone. The camera, live Firebase and Gemini, re
 app/src/main/
   assets/            foods, recipes, sample stores and prices (JSON)
   java/.../model     plain data classes
-  java/.../logic     expiry, recipe, stock and price rules
+  java/.../logic     expiry, recipe, stock and price rules, language
   java/.../data      Kitchen (app state), SQLite and Firestore storage
   java/.../scan      photos, Gemini and ML Kit
   java/.../notify    WorkManager jobs and notifications
   java/.../ui        activities, fragments and adapters
+  res/values         Vietnamese text and light colours
+  res/values-en      English text
+  res/values-night   dark colours
+firestore-tests/     security rule tests for the Firebase emulator
 docs/                project documentation, demo script, OPPO guide (Vietnamese)
 fridgemate-prototype-v2.html   early click-through prototype, for reference only
 ```
 
 ## Credits
+
+Storage times are based on FoodSafety.gov, the University of Nebraska–Lincoln, Clemson University and USDA FoodKeeper; items without a source are marked as estimates. See [the source table](docs/nguon-du-lieu.md) (Vietnamese).
 
 Typeface: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), SIL Open Font License 1.1 ([licence text](app/src/main/assets/be_vietnam_pro_OFL.txt)).

@@ -14,7 +14,9 @@ Vòng lặp chính: thêm món, theo dõi kho, chọn món, nấu và trừ kho,
 | Tủ bếp | Hình ba ngăn tủ, lọc theo nơi cất và nhóm, tìm không dấu, chi tiết từng lần mua |
 | Nấu gì | Lọc theo bữa, thời gian, số người, món phải dùng, kiểu món, ẩm thực, độ khó, số món được thiếu |
 | Đi chợ | Danh sách mua có đối chiếu kho, so giá, đặt mua thử, đơn đã đặt |
-| Của tôi | Tài khoản, khẩu vị, đánh giá món, thông báo, nút trình diễn |
+| Của tôi | Tài khoản, khẩu vị, đánh giá món, ngôn ngữ, giao diện sáng tối, thông báo, nút trình diễn |
+
+Lần đầu mở app có ba trang giới thiệu ngắn, xem lại được trong tab Của tôi. App dùng được bằng tiếng Việt và tiếng Anh, mặc định tiếng Việt.
 
 ## 3. Kiến trúc
 
@@ -29,7 +31,7 @@ Khi người dùng thử đăng nhập vào một tài khoản còn trống, d�
 | RecyclerView, menu | `RowAdapter`, danh sách mua, danh sách đơn, menu năm tab |
 | Activity, Intent | Chuyển màn hình, mở máy ảnh, mở bản đồ |
 | Fragment | Năm tab trong `MainActivity` |
-| Assets, SharedPreferences | Công thức và giá mẫu, thiết lập nhắc, địa chỉ nhận gần nhất |
+| Assets, SharedPreferences | Công thức và giá mẫu, thiết lập nhắc, địa chỉ nhận gần nhất, ngôn ngữ, sáng tối |
 | SQLite | `LocalStore` |
 | ContentProvider | `FileProvider` để máy ảnh ghi ảnh |
 | BroadcastReceiver | Nút Chưa nấu trên thông báo |
@@ -46,7 +48,7 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 | orders | Đơn đặt thử: nơi bán, địa chỉ, giờ nhận, phí, trạng thái, các món |
 | settings | Khẩu vị, đánh giá món, món đang nấu |
 
-`firestore.rules` chỉ cho mỗi người đọc và ghi dữ liệu của chính mình.
+`firestore.rules` chỉ cho mỗi người đọc và ghi dữ liệu của chính mình. Đã chạy thử trên bộ giả lập Firebase, 4 trên 4 test qua, nằm ở thư mục `firestore-tests`.
 
 ## 5. Quy tắc chính
 
@@ -67,16 +69,18 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 5. **Quét hai lần thì ghi hai lần mua, có báo món đang còn.** App không tự gộp vì không biết đó là đồ cũ hay đồ mới.
 6. **Từ chối vị trí vẫn so được giá.** App tạm tính khoảng cách từ trường và nói rõ điều đó.
 7. **Nhắc lúc 17 giờ.** Kịp cho bữa tối. Giờ này đang cố định.
-8. **Khóa màn hình dọc và chỉ có giao diện sáng.** Mục tiêu là điện thoại.
-9. **Nút trình diễn nằm trong tab Của tôi.** Không phải chờ tới giờ nhắc khi thuyết trình.
+8. **Khóa màn hình dọc.** Mục tiêu là điện thoại.
+9. **Dữ liệu lưu bằng tên tiếng Việt, chỉ dịch lúc hiển thị.** Đổi ngôn ngữ không phải sửa dữ liệu, và món mua khi dùng tiếng Anh vẫn gộp đúng với món cũ. Tên người dùng tự đặt thì giữ nguyên.
+10. **Đổi ngôn ngữ trong app thay vì theo máy.** Mặc định tiếng Việt kể cả khi điện thoại để tiếng Anh, và đổi được ngay lúc thuyết trình.
+11. **Nút trình diễn nằm trong tab Của tôi.** Không phải chờ tới giờ nhắc khi thuyết trình.
 
 ## 7. Nguồn dữ liệu
 
-1. Hạn của thịt, cá và trứng dựa theo các mốc FoodSafety.gov ghi trong file tổng quan của nhóm. Các món còn lại là số ước chừng, nhóm cần kiểm lại trước khi nộp.
+1. Số ngày bảo quản lấy từ FoodSafety.gov, đại học Nebraska Lincoln, đại học Clemson và USDA FoodKeeper. Vài món không có nguồn được ghi rõ là ước chừng. Bảng đầy đủ ở [nguồn số ngày bảo quản](nguon-du-lieu.md).
 2. 33 công thức được soạn cho đồ án, lượng tính theo một người, chưa nấu thử.
 3. Cửa hàng, vị trí và giá là số mẫu trong `stores.json`.
 4. Hình món lấy từ prototype của nhóm. Phông chữ Be Vietnam Pro theo giấy phép SIL OFL 1.1.
 
 ## 8. Kiểm thử
 
-63 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
+79 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
