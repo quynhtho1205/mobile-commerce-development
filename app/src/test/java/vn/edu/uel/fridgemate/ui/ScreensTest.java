@@ -161,6 +161,7 @@ public class ScreensTest extends ScreenTestBase {
         click(sheet.findViewById(R.id.save));
         assertShows(review, "Trứng gà");
         click(review, R.id.save);
+        assertFalse("Vừa cất xong không được báo là trong tủ đã có", text(review).contains("Trong tủ đã có"));
         assertEquals(10.0, kitchen.lots().get(0).qty, 0);
         assertEquals("trung", kitchen.lots().get(0).foodId);
         assertEquals(Dates.today() + 28, (long) kitchen.lots().get(0).expires);

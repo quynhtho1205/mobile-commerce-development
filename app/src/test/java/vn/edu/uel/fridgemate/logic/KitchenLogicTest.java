@@ -206,7 +206,7 @@ public class KitchenLogicTest {
                 Collections.singletonList(new Stock.Used(catalog.food("trung"), 5, "quả")));
         assertEquals(Collections.singletonList(old), r.finished);
         assertEquals(5.0, fresh.qty, 0);
-        assertEquals("Trứng: dùng 5 quả, còn 5 quả", r.messages.get(0));
+        assertEquals("Trứng: dùng 5 quả, còn lại: 5 quả", r.messages.get(0));
         assertTrue(r.ask.isEmpty());
     }
 

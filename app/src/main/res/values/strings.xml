@@ -144,7 +144,7 @@
     <string name="amount_low">còn ít</string>
     <string name="amount_unknown">chưa rõ lượng</string>
     <string name="used_all">%1$s: dùng %2$s, đã hết</string>
-    <string name="used_some">%1$s: dùng %2$s, còn %3$s</string>
+    <string name="used_some">%1$s: dùng %2$s, còn lại: %3$s</string>
     <string name="litre">lít</string>
     <string name="error_sync">Không đồng bộ được với tài khoản. Kiểm tra mạng rồi thử lại.</string>
     <string name="error_storage">Không lưu được dữ liệu trên máy. Kiểm tra bộ nhớ còn trống.</string>
@@ -267,7 +267,7 @@
     <string name="add_another">Thêm món nữa</string>
     <string name="three_days_ago">Khoảng 3 ngày trước</string>
     <string name="cannot_remember">Không nhớ</string>
-    <string name="already_have">Trong tủ đang có %1$s. Món này được ghi thành lần mua riêng.</string>
+    <string name="already_have">Trong tủ đã có: %1$s. Món này được ghi thành lần mua riêng.</string>
     <string name="nothing_to_save">Chưa có món nào để cất.</string>
     <string name="tap_to_add_qty">Bấm vào từng món để thêm số lượng nếu bạn biết. Để trống vẫn lưu được.</string>
     <string name="tap_to_edit">Bấm vào món để sửa.</string>
@@ -303,7 +303,7 @@
     <string name="save">Lưu</string>
     <string name="price_note">Cửa hàng, vị trí và giá đều là giá mẫu, đặt ngày %1$s, không phải giá thật của nơi bán nào.</string>
     <string name="still_have">Trong tủ vẫn còn %1$s</string>
-    <string name="still_have_text">Đang có %1$s. Bạn vẫn muốn mua thêm?</string>
+    <string name="still_have_text">Đang có: %1$s. Bạn vẫn muốn mua thêm?</string>
     <string name="already_listed">%1$s đã có trong danh sách</string>
     <string name="store_summary">%1$s km, có %2$d/%3$d món</string>
     <string name="delivers">Giao tận nơi, phí %1$s</string>

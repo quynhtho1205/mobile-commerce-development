@@ -144,7 +144,7 @@
     <string name="amount_low">running low</string>
     <string name="amount_unknown">amount unknown</string>
     <string name="used_all">%1$s: used %2$s, all gone</string>
-    <string name="used_some">%1$s: used %2$s, %3$s left</string>
+    <string name="used_some">%1$s: used %2$s, left: %3$s</string>
     <string name="litre">L</string>
     <string name="error_sync">Could not sync with your account. Check the connection and try again.</string>
     <string name="error_storage">Could not save on this phone. Check the free storage.</string>
@@ -267,7 +267,7 @@
     <string name="add_another">Add another item</string>
     <string name="three_days_ago">About 3 days ago</string>
     <string name="cannot_remember">Not sure</string>
-    <string name="already_have">You already have %1$s. This will be saved as a separate purchase.</string>
+    <string name="already_have">Already in stock: %1$s. This will be saved as a separate purchase.</string>
     <string name="nothing_to_save">Nothing to save yet.</string>
     <string name="tap_to_add_qty">Tap an item to add its amount if you know it. You can also leave it blank.</string>
     <string name="tap_to_edit">Tap an item to edit it.</string>

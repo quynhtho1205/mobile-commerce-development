@@ -30,6 +30,8 @@ public class ReviewActivity extends BaseActivity {
     /** Các món người dùng đã tự sửa ngày, câu trả lời chung không đè lên nữa. */
     private final Set<String> datesEdited = new HashSet<>();
     private Draft draft;
+    /** Đã cất xong, màn hình sắp đóng nên không vẽ lại theo kho mới. */
+    private boolean saved;
 
     @Override
     protected void onCreate(@Nullable Bundle state) {
@@ -103,7 +105,7 @@ public class ReviewActivity extends BaseActivity {
 
     @Override
     protected void render() {
-        if (draft == null) return;
+        if (draft == null || saved) return;
         List<RowItem> rows = new ArrayList<>();
         boolean unanswered = isUnanswered(), missingQty = false;
         for (FoodLot l : draft.lots) {
@@ -134,11 +136,13 @@ public class ReviewActivity extends BaseActivity {
     }
 
     private void save() {
+        if (saved) return;
         if (isUnanswered()) {
             message(Words.get(R.string.choose_when));
             view.whenBox.getParent().requestChildFocus(view.whenBox, view.whenBox);
             return;
         }
+        saved = true;
         kitchen.saveLots(draft.lots);
         for (FoodLot l : draft.lots) kitchen.justStored.add(kitchen.shelf.key(l));
         if (draft.source == Draft.Source.SHOPPING) {
