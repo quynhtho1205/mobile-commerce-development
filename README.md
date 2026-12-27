@@ -10,7 +10,7 @@ FridgeMate is an Android app that tells a household what food is in the kitchen,
 
 - **Add food** by photographing the fridge (Gemini through Firebase AI Logic), scanning a receipt (on-device text recognition), or typing. Nothing is stored until the user reviews it.
 - **Track the pantry.** Each purchase is kept separately and the oldest is used first. Expiry dates are estimated from food type, storage place and purchase date, and always labelled as estimates.
-- **Suggest dishes** from 33 built-in recipes using rules: dietary limits first, then food to use soon, then fewest missing ingredients, then preference.
+- **Suggest dishes** from 66 built-in recipes (Vietnamese, Korean, Japanese, Thai, Western) using rules: dietary limits first, then food to use soon, then fewest missing ingredients, then preference.
 - **Update stock after cooking.** The app asks whether the dish was cooked and never deducts anything on its own.
 - **Shop.** Missing ingredients go to a shopping list, prices are compared across four stores, and an order can be placed as a simulation.
 - **Remind** once a day about food to use soon, and ask after a meal whether the dish was cooked.
@@ -50,7 +50,7 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-99 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+101 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
 The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
 

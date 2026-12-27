@@ -12,7 +12,9 @@ public class Store {
     }
 
     public String id;
+    /** Tên theo ngôn ngữ đang chọn. */
     public String name;
+    public String nameVi, nameEn;
     public double lat;
     public double lng;
     public boolean delivers;

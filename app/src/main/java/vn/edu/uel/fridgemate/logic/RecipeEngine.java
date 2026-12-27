@@ -34,9 +34,9 @@ public final class RecipeEngine {
         public int level;
         public int maxMissing = 99;
 
+        /** Số điều kiện trong bảng Lọc thêm. Loại món có hàng nút riêng nên không tính. */
         public int extraCount() {
-            return mustUse.size() + kinds.size() + (cuisine == null ? 0 : 1)
-                    + (level == 0 ? 0 : 1) + (maxMissing < 99 ? 1 : 0);
+            return mustUse.size() + kinds.size() + (level == 0 ? 0 : 1) + (maxMissing < 99 ? 1 : 0);
         }
 
         public void clearExtras() {
@@ -88,6 +88,7 @@ public final class RecipeEngine {
     /** Món có hợp khẩu vị và dụng cụ của nhà không. */
     public boolean fits(Recipe r, Taste taste) {
         if (taste.allergies.contains("fish") && r.fishSauce) return false;
+        if (taste.allergies.contains("soy") && r.soySauce) return false;
         if (!taste.spicyOk && r.spicy) return false;
         if (!r.tool.isEmpty() && !taste.tools.contains(r.tool)) return false;
         boolean meatless = !r.fishSauce, noEggMilk = true, noPork = true;

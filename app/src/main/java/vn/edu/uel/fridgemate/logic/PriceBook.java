@@ -3,6 +3,7 @@ package vn.edu.uel.fridgemate.logic;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 import vn.edu.uel.fridgemate.data.Catalog;
 import vn.edu.uel.fridgemate.model.BuyItem;
@@ -55,10 +56,11 @@ public final class PriceBook {
         return q;
     }
 
-    /** Xếp theo gần nhất, hoặc theo nơi đủ món nhất rồi tới rẻ nhất. Bỏ nơi không bán món nào. */
-    public List<Quote> compare(List<BuyItem> items, double lat, double lng, boolean nearest) {
+    /** Xếp theo gần nhất, hoặc theo nơi đủ món nhất rồi tới rẻ nhất. Bỏ nơi không bán món nào. only rỗng là xét mọi nơi. */
+    public List<Quote> compare(List<BuyItem> items, double lat, double lng, boolean nearest, Set<String> only) {
         List<Quote> out = new ArrayList<>();
         for (Store s : catalog.stores()) {
+            if (!only.isEmpty() && !only.contains(s.id)) continue;
             Quote q = quote(s, items, lat, lng);
             if (q.available > 0) out.add(q);
         }

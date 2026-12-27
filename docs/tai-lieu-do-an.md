@@ -78,10 +78,10 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 ## 7. Nguồn dữ liệu
 
 1. Số ngày bảo quản lấy từ FoodSafety.gov, đại học Nebraska Lincoln, đại học Clemson và USDA FoodKeeper. Vài món không có nguồn được ghi rõ là ước chừng. Bảng đầy đủ ở [nguồn số ngày bảo quản](nguon-du-lieu.md).
-2. 33 công thức được soạn cho đồ án, lượng tính theo một người, chưa nấu thử.
-3. Cửa hàng, vị trí và giá là số mẫu trong `stores.json`.
+2. 66 công thức, chia năm loại Việt, Hàn, Nhật, Thái, Âu, được soạn cho đồ án, lượng tính theo một người, chưa nấu thử.
+3. Tên siêu thị là tên thật. Vị trí, phí giao và giá là số mẫu trong `stores.json`, không phải giá của siêu thị.
 4. Hình món lấy từ prototype của nhóm. Phông chữ Be Vietnam Pro theo giấy phép SIL OFL 1.1.
 
 ## 8. Kiểm thử
 
-99 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
+101 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).

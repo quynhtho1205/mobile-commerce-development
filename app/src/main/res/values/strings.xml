@@ -120,7 +120,6 @@
     <string name="sheet_filters_text">Hôm nay muốn ăn thế nào?</string>
     <string name="sheet_filters_text_2">Phải dùng món này</string>
     <string name="sheet_filters_text_3">Kiểu món</string>
-    <string name="sheet_filters_text_4">Ẩm thực</string>
     <string name="sheet_filters_text_5">Độ khó</string>
     <string name="sheet_filters_text_6">Nguyên liệu được phép thiếu</string>
     <string name="reason_fits">Món này hợp bữa và thời gian bạn chọn.</string>
@@ -296,7 +295,7 @@
     <string name="location_far">Bạn đang ở xa các cửa hàng mẫu</string>
     <string name="location_used">Mình tính khoảng cách từ vị trí gần đúng của bạn.</string>
     <string name="save">Lưu</string>
-    <string name="price_note">Cửa hàng, vị trí và giá đều là giá mẫu nhóm đặt ngày %1$s, không phải giá thật của nơi bán nào.</string>
+    <string name="price_note">Đây là giá mẫu nhóm đặt ngày %1$s, không phải giá thật của các nơi này. Phí giao và khoảng cách cũng là số mẫu.</string>
     <string name="still_have">Trong tủ vẫn còn %1$s</string>
     <string name="still_have_text">Bạn đang có %1$s. Bạn vẫn muốn mua thêm chứ?</string>
     <string name="already_listed">%1$s đã có trong danh sách</string>
@@ -308,7 +307,7 @@
     <string name="bought_item">Đã mua %1$s</string>
     <string name="remove_item">Bỏ %1$s</string>
     <string name="removed_item">Đã bỏ %1$s</string>
-    <string name="store_price_note">Đây là giá mẫu. Cửa hàng bán theo gói nên bạn có thể mua dư một chút.</string>
+    <string name="store_price_note">Đây là giá mẫu, không phải giá thật của nơi này. Cửa hàng bán theo gói nên bạn có thể mua dư một chút.</string>
     <string name="no_price_here">Nơi này chưa có giá mẫu cho món này</string>
     <string name="unavailable">Không có</string>
     <string name="packs">%1$d phần, mỗi phần %2$s</string>
@@ -443,6 +442,8 @@
     <string-array name="cuisines">
         <item>Việt</item>
         <item>Hàn</item>
+        <item>Nhật</item>
+        <item>Thái</item>
         <item>Âu</item>
     </string-array>
     <string-array name="allergies">
@@ -583,4 +584,6 @@
     <string name="error_scan_busy">Dịch vụ nhận diện đang quá tải hoặc hết lượt. Bạn đợi vài phút rồi thử lại, hoặc nhập tay nhé.</string>
     <string name="error_scan_other">Mình chưa nhận diện được ảnh này. Bạn thử lại sau ít phút hoặc nhập tay nhé.</string>
     <string name="error_scan_slow">Dịch vụ nhận diện trả lời quá lâu. Bạn bấm Nhận diện để thử lại, hoặc nhập tay nhé.</string>
+    <string name="any_cuisine">Mọi loại</string>
+    <string name="usual_stores">Bạn hay mua ở đâu? Chọn rồi thì mình chỉ hiện giá ở đó.</string>
 </resources>

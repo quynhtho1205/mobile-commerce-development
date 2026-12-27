@@ -900,9 +900,7 @@
    "pack": 500,
    "tags": [],
    "aliases": [
-    "bún",
-    "phở",
-    "bánh phở"
+    "bún"
    ]
   },
   {
@@ -954,7 +952,9 @@
     "bánh mì sandwich",
     "bread"
    ]
-  }
+  },
+  {"id": "pho", "name": "Bánh phở", "nameEn": "Pho noodles", "source": ["estimate", "", "estimate"], "category": 4, "unit": "g", "place": 0, "days": [2, 0, 1], "icon": "mi", "pack": 500, "tags": [], "aliases": ["phở", "bánh phở tươi"]},
+  {"id": "miy", "name": "Mì Ý", "nameEn": "Spaghetti", "source": ["estimate", "estimate", "estimate"], "category": 3, "unit": "g", "place": 2, "days": [365, 365, 365], "icon": "mi", "pack": 500, "tags": [], "aliases": ["spaghetti", "pasta", "nui"]}
  ],
  "iconAliases": [
   {"icon": "qbo", "category": 1, "name": "Quả bơ", "nameEn": "Avocado", "names": ["quả bơ", "trái bơ", "bơ sáp", "bơ booth", "bơ hass", "bơ 034"]},

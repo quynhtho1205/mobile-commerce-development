@@ -21,12 +21,15 @@ public class Taste {
     public final Set<String> dislikes = new LinkedHashSet<>();
     public final Set<String> cuisines = new LinkedHashSet<>();
     public final Set<String> tools = new LinkedHashSet<>();
+    /** Mã các nơi hay mua, rỗng là xem giá ở mọi nơi. */
+    public final Set<String> stores = new LinkedHashSet<>();
 
     public String toJson() {
         try {
             return new JSONObject().put("allergies", new JSONArray(allergies)).put("diet", diet)
                     .put("spicy", spicyOk).put("dislikes", new JSONArray(dislikes))
-                    .put("cuisines", new JSONArray(cuisines)).put("tools", new JSONArray(tools)).toString();
+                    .put("cuisines", new JSONArray(cuisines)).put("tools", new JSONArray(tools))
+                    .put("stores", new JSONArray(stores)).toString();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
@@ -41,6 +44,7 @@ public class Taste {
         fill(t.dislikes, j.optJSONArray("dislikes"));
         fill(t.cuisines, j.optJSONArray("cuisines"));
         fill(t.tools, j.optJSONArray("tools"));
+        fill(t.stores, j.optJSONArray("stores"));
         return t;
     }
 
@@ -56,6 +60,7 @@ public class Taste {
         t.dislikes.addAll(dislikes);
         t.cuisines.addAll(cuisines);
         t.tools.addAll(tools);
+        t.stores.addAll(stores);
         return t;
     }
 }

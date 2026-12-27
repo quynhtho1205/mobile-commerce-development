@@ -116,9 +116,10 @@ public class StoreActivity extends BaseActivity {
         return kitchen.catalog.food(item.foodId).unit;
     }
 
+    /** Vị trí trong app là số mẫu nên nhờ bản đồ tìm cửa hàng thật cùng tên ở gần người dùng. */
     private void directions() {
-        Uri place = Uri.parse("geo:" + store.lat + "," + store.lng + "?q=" + store.lat + "," + store.lng
-                + "(" + Uri.encode(store.name) + ")");
+        Uri place = Uri.parse("geo:" + getIntent().getDoubleExtra(EXTRA_LAT, store.lat) + ","
+                + getIntent().getDoubleExtra(EXTRA_LNG, store.lng) + "?q=" + Uri.encode(store.name));
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, place));
         } catch (ActivityNotFoundException e) {

@@ -71,10 +71,11 @@ public final class Catalog {
         useLanguage();
     }
 
-    /** Đổi tên món, tên công thức và cách làm sang ngôn ngữ đang chọn. */
+    /** Đổi tên món, tên nơi bán, tên công thức và cách làm sang ngôn ngữ đang chọn. */
     public void useLanguage() {
         boolean en = Words.english();
         for (Food f : foods.values()) f.name = en ? f.nameEn : f.nameVi;
+        for (Store s : stores) s.name = en ? s.nameEn : s.nameVi;
         for (Recipe r : recipes.values()) {
             r.name = en ? r.nameEn : r.nameVi;
             r.steps = en ? r.stepsEn : r.stepsVi;
@@ -219,6 +220,7 @@ public final class Catalog {
             r.level = j.getInt("level");
             r.spicy = j.getBoolean("spicy");
             r.fishSauce = j.getBoolean("fishSauce");
+            r.soySauce = j.getBoolean("soySauce");
             r.tool = j.getString("tool");
             r.stepsVi = strings(j.getJSONArray("steps"));
             r.stepsEn = strings(j.getJSONArray("stepsEn"));
@@ -248,7 +250,8 @@ public final class Catalog {
             JSONObject j = a.getJSONObject(i);
             Store s = new Store();
             s.id = j.getString("id");
-            s.name = j.getString("name");
+            s.nameVi = j.getString("name");
+            s.nameEn = j.getString("nameEn");
             s.lat = j.getDouble("lat");
             s.lng = j.getDouble("lng");
             s.delivers = j.getBoolean("delivers");

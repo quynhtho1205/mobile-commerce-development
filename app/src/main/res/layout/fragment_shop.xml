@@ -118,6 +118,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
+                <TextView
+                    style="@style/Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/usual_stores" />
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/usual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:chipSpacingVertical="0dp" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/sort"
                     android:layout_width="match_parent"

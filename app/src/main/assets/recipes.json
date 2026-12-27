@@ -37,7 +37,8 @@
    "Cut the chicken into bite-size pieces and marinate in fish sauce and pepper for 10 minutes.",
    "Stir-fry until cooked through, adding the carrot first.",
    "Add the broccoli, stir for 3 more minutes and season."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "chao-ga",
@@ -72,7 +73,8 @@
    "Boil the chicken until cooked through, then shred it.",
    "Simmer the rice in the chicken stock until soft.",
    "Return the chicken and season to taste."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "canh-kimchi",
@@ -112,7 +114,8 @@
    "Fry the pork with the kimchi for 3 minutes.",
    "Add water and boil for 10 minutes.",
    "Add the tofu and cook for 3 more minutes."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "trung-cachua",
@@ -147,7 +150,8 @@
    "Fry the tomatoes until soft.",
    "Beat the eggs and pour them into the pan.",
    "Stir gently until the eggs are set."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "raumuong-toi",
@@ -182,7 +186,8 @@
    "Pick over and wash the greens.",
    "Fry the garlic until fragrant.",
    "Stir-fry on high heat for 2 to 3 minutes and season."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "tom-rim",
@@ -217,7 +222,8 @@
    "Fry the onion until fragrant.",
    "Add the shrimp and stir until cooked.",
    "Add fish sauce and sugar and simmer until sticky."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "comchien-trung",
@@ -257,7 +263,8 @@
    "Use leftover rice, or cook the rice first.",
    "Fry the diced carrot.",
    "Add the rice and eggs and toss until loose."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "dauhu-sotca",
@@ -292,7 +299,8 @@
    "Fry the tofu until golden.",
    "Cook the tomatoes down into a sauce.",
    "Add the tofu and simmer for 5 minutes."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "thitkho-trung",
@@ -327,7 +335,8 @@
    "Marinate the pork in fish sauce and sugar.",
    "Sear the pork, then add water.",
    "Add boiled eggs and simmer gently until the pork is tender."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "yenmach-chuoi",
@@ -365,7 +374,8 @@
   "stepsEn": [
    "Cook the oats in milk for 3 minutes.",
    "Slice the banana on top."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "ga-khongdau",
@@ -395,7 +405,8 @@
    "Marinate the chicken in salt, pepper and garlic for 10 minutes.",
    "Air-fry, turning halfway.",
    "Cut the thickest part to check that it is cooked through."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "ga-khogung",
@@ -430,7 +441,8 @@
    "Marinate the chicken in fish sauce, ginger and chilli.",
    "Sear the chicken.",
    "Add water and simmer gently until tender."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "canh-raumuong-tom",
@@ -465,7 +477,8 @@
    "Lightly crush the shrimp and fry until fragrant.",
    "Add water and bring to the boil.",
    "Add the greens and turn off the heat once it boils again."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "cahoi-bongcai",
@@ -500,7 +513,8 @@
    "Pat the salmon dry and season with salt and pepper.",
    "Sear skin side down, then turn until cooked.",
    "Boil the broccoli to serve alongside."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "cahoi-nuong",
@@ -535,7 +549,8 @@
    "Slice the carrots and lay them under the salmon.",
    "Bake until the salmon is cooked evenly.",
    "Season and serve."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "canh-trung",
@@ -570,7 +585,8 @@
    "Fry the tomatoes until they colour the oil.",
    "Add water and bring to the boil.",
    "Pour in the beaten eggs, stirring gently."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "heo-carot",
@@ -610,7 +626,8 @@
    "Slice the pork thinly and marinate in fish sauce.",
    "Stir-fry the pork until cooked and set aside.",
    "Fry the carrot and onion, then mix in the pork."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "comchien-kimchi",
@@ -650,7 +667,8 @@
    "Use leftover rice, or cook the rice first.",
    "Fry the kimchi until fragrant.",
    "Add the rice, toss well and top with a fried egg."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "dauhu-kimchi",
@@ -685,7 +703,8 @@
    "Pan-fry the tofu.",
    "Fry the kimchi for 3 minutes.",
    "Mix together and sprinkle with sesame if you have it."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "chao-yenmach",
@@ -718,7 +737,8 @@
   "stepsEn": [
    "Cook the oats in water for 5 minutes.",
    "Stir in the beaten egg until cooked."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "tom-bongcai",
@@ -753,7 +773,8 @@
    "Stir-fry the shrimp until cooked and set aside.",
    "Fry the broccoli with garlic.",
    "Mix in the shrimp and season."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "sinhto-chuoi",
@@ -786,7 +807,8 @@
   "stepsEn": [
    "Slice the banana.",
    "Blend with the milk until smooth."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "bo-hanhtay",
@@ -821,7 +843,8 @@
    "Slice the beef thinly and marinate in pepper and garlic.",
    "Stir-fry on high heat until just cooked and set aside.",
    "Fry the onion, then mix in the beef."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "bo-khoaitay",
@@ -861,7 +884,8 @@
    "Cut the potatoes into sticks and fry until golden.",
    "Stir-fry the beef on high heat and set aside.",
    "Fry the bell pepper, then toss in the potatoes and beef."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "canh-khoaitay",
@@ -901,7 +925,8 @@
    "Simmer the pork in water for 15 minutes.",
    "Add the potatoes and carrot.",
    "Cook until soft and season to taste."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "canhcai-thitbam",
@@ -936,7 +961,8 @@
    "Briefly fry the minced pork.",
    "Add water and boil for 5 minutes.",
    "Add the greens and turn off the heat once it boils again."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "nam-dauhu",
@@ -971,7 +997,8 @@
    "Fry the tofu until golden.",
    "Add the mushrooms and toss with soy sauce.",
    "Simmer gently for 10 minutes."
-  ]
+  ],
+  "soySauce": true
  },
  {
   "id": "bapcai-xao",
@@ -1006,7 +1033,8 @@
    "Shred the cabbage.",
    "Fry the tomatoes until juicy.",
    "Add the cabbage and stir until just tender."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "mi-trung",
@@ -1046,7 +1074,8 @@
    "Boil the water and blanch the greens.",
    "Add the noodles and cook for 3 minutes.",
    "Crack in the egg and cover until cooked."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "salad",
@@ -1086,7 +1115,8 @@
    "Hard-boil the eggs and cut into wedges.",
    "Wash and cut the vegetables.",
    "Toss with oil, lime and a little salt."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "banhmi-trung",
@@ -1126,7 +1156,8 @@
    "Fry the egg.",
    "Toast the bread until crisp.",
    "Fill the bread with the egg and cheese."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "suachua-traicay",
@@ -1164,7 +1195,8 @@
   "stepsEn": [
    "Cut the fruit into small pieces.",
    "Mix with the yogurt and serve cold."
-  ]
+  ],
+  "soySauce": false
  },
  {
   "id": "bun-bo",
@@ -1204,6 +1236,1442 @@
    "Blanch the noodles and drain.",
    "Stir-fry the beef on high heat with garlic.",
    "Arrange the noodles, cucumber and beef and pour over the dipping sauce."
+  ],
+  "soySauce": false
+ },
+ {
+  "id": "pho-bo",
+  "name": "Phở bò",
+  "meals": "STC",
+  "minutes": 40,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "pho",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "bo",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Nướng sơ hành tây và một lát gừng cho thơm, cho vào nồi với 600 ml nước, thêm quế và hoa hồi nếu có, đun nhỏ lửa 25 phút.",
+   "Nêm nước mắm và muối, thái bò thật mỏng ngang thớ.",
+   "Chần bánh phở trong nước sôi khoảng 20 giây rồi cho ra tô.",
+   "Xếp bò lên trên, chan nước dùng đang sôi mạnh cho bò chín, thêm tiêu và hành."
+  ],
+  "nameEn": "Beef pho",
+  "stepsEn": [
+   "Char the onion and a slice of ginger, add to a pot with 600 ml of water plus cinnamon and star anise if you have them, and simmer for 25 minutes.",
+   "Season with fish sauce and salt, and slice the beef very thinly across the grain.",
+   "Blanch the noodles in boiling water for about 20 seconds and put them in a bowl.",
+   "Lay the beef on top and pour over the broth at a full boil so the beef cooks, then add pepper and spring onion."
+  ]
+ },
+ {
+  "id": "canh-bixanh",
+  "name": "Canh bí xanh thịt bằm",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bixanh",
+    "qty": 0.25,
+    "unit": "quả"
+   },
+   {
+    "food": "heoxay",
+    "qty": 60.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Gọt vỏ bí, bỏ ruột, cắt miếng vừa ăn.",
+   "Ướp thịt với chút nước mắm và tiêu, xào săn trong nồi.",
+   "Thêm 400 ml nước, đun sôi rồi hớt bọt.",
+   "Cho bí vào nấu 7 phút tới khi bí trong, nêm lại."
+  ],
+  "nameEn": "Winter melon soup with minced pork",
+  "stepsEn": [
+   "Peel the melon, remove the seeds and cut into bite-size pieces.",
+   "Season the pork with a little fish sauce and pepper and stir-fry it in the pot until firm.",
+   "Add 400 ml of water, bring to the boil and skim.",
+   "Add the melon and cook for 7 minutes until translucent, then season."
+  ]
+ },
+ {
+  "id": "trung-duc-thit",
+  "name": "Trứng đúc thịt",
+  "meals": "STC",
+  "minutes": 15,
+  "kind": "Chiên, nướng",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "heoxay",
+    "qty": 60.0,
+    "unit": "g"
+   }
+  ],
+  "steps": [
+   "Đánh trứng với thịt xay, nửa thìa nước mắm và tiêu.",
+   "Làm nóng chảo với chút dầu, đổ hỗn hợp vào dàn đều.",
+   "Đậy nắp, chiên lửa nhỏ 5 phút.",
+   "Lật mặt, chiên thêm 3 phút tới khi thịt bên trong chín hẳn."
+  ],
+  "nameEn": "Vietnamese pork omelette",
+  "stepsEn": [
+   "Beat the eggs with the minced pork, half a spoon of fish sauce and pepper.",
+   "Heat a little oil in a pan and spread the mixture evenly.",
+   "Cover and fry over low heat for 5 minutes.",
+   "Flip and fry for 3 more minutes until the pork inside is fully cooked."
+  ]
+ },
+ {
+  "id": "bo-raumuong",
+  "name": "Bò xào rau muống",
+  "meals": "TC",
+  "minutes": 15,
+  "kind": "Món xào",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "raumuong",
+    "qty": 200.0,
+    "unit": "bó"
+   },
+   {
+    "food": "toi",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thái bò mỏng, ướp nước mắm, tiêu và chút dầu 5 phút.",
+   "Nhặt rau muống, chần nước sôi 30 giây rồi để ráo.",
+   "Phi thơm tỏi, xào bò lửa lớn tới khi vừa chín, múc ra.",
+   "Xào rau 2 phút, cho bò lại vào đảo đều."
+  ],
+  "nameEn": "Beef with water spinach",
+  "stepsEn": [
+   "Slice the beef thinly and marinate with fish sauce, pepper and a little oil for 5 minutes.",
+   "Trim the water spinach, blanch for 30 seconds and drain.",
+   "Fry the garlic until fragrant, stir-fry the beef over high heat until just done and set aside.",
+   "Stir-fry the greens for 2 minutes, then toss the beef back in."
+  ]
+ },
+ {
+  "id": "comga-nuocmam",
+  "name": "Cơm gà chiên nước mắm",
+  "meals": "TC",
+  "minutes": 40,
+  "kind": "Chiên, nướng",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 180.0,
+    "unit": "g"
+   },
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "toi",
+    "qty": 0.5,
+    "unit": "củ"
+   },
+   {
+    "food": "duachuot",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Vo gạo và nấu cơm.",
+   "Thấm khô gà, chiên lửa vừa mỗi mặt 6 đến 8 phút tới khi chín hẳn và vàng da.",
+   "Phi tỏi, thêm nước mắm, đường và chút nước theo tỉ lệ 1:1:1, đun hơi sánh.",
+   "Cho gà vào lăn đều sốt, ăn với cơm và dưa leo."
+  ],
+  "nameEn": "Fish sauce chicken with rice",
+  "stepsEn": [
+   "Rinse the rice and cook it.",
+   "Pat the chicken dry and fry over medium heat for 6 to 8 minutes on each side until cooked through and golden.",
+   "Fry the garlic, add equal parts fish sauce, sugar and water and simmer until slightly thick.",
+   "Coat the chicken in the sauce and serve with rice and cucumber."
+  ]
+ },
+ {
+  "id": "dauhu-nhoithit",
+  "name": "Đậu hũ nhồi thịt sốt cà",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "dauhu",
+    "qty": 1.0,
+    "unit": "miếng"
+   },
+   {
+    "food": "heoxay",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Cắt đậu làm đôi, khoét bớt ruột.",
+   "Trộn thịt với phần ruột đậu, nước mắm và tiêu rồi nhồi vào.",
+   "Chiên mặt có thịt trước tới khi vàng.",
+   "Xào cà chua cho nhuyễn, thêm 100 ml nước, cho đậu vào rim lửa nhỏ 12 phút tới khi thịt chín hẳn."
+  ],
+  "nameEn": "Stuffed tofu in tomato sauce",
+  "stepsEn": [
+   "Halve the tofu and scoop out some of the middle.",
+   "Mix the pork with the scooped tofu, fish sauce and pepper and stuff the tofu.",
+   "Fry the meat side first until golden.",
+   "Cook the tomato until soft, add 100 ml of water and simmer the tofu over low heat for 12 minutes until the pork is fully cooked."
+  ]
+ },
+ {
+  "id": "bapcai-cuonthit",
+  "name": "Bắp cải cuộn thịt",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bapcai",
+    "qty": 0.25,
+    "unit": "cây"
+   },
+   {
+    "food": "heoxay",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 0.25,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Tách lá bắp cải, chần nước sôi 2 phút cho mềm.",
+   "Trộn thịt với cà rốt băm, nước mắm và tiêu.",
+   "Đặt nhân lên lá, cuộn chặt.",
+   "Xếp vào nồi, đổ nước xâm xấp, nấu nhỏ lửa 20 phút."
+  ],
+  "nameEn": "Cabbage rolls in broth",
+  "stepsEn": [
+   "Separate the cabbage leaves and blanch for 2 minutes until soft.",
+   "Mix the pork with chopped carrot, fish sauce and pepper.",
+   "Place the filling on the leaves and roll tightly.",
+   "Arrange in a pot, just cover with water and simmer for 20 minutes."
+  ]
+ },
+ {
+  "id": "bun-thitnuong",
+  "name": "Bún thịt nướng",
+  "meals": "TC",
+  "minutes": 40,
+  "kind": "Chiên, nướng",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bun",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "heo",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "xalach",
+    "qty": 0.25,
+    "unit": "cây"
+   },
+   {
+    "food": "duachuot",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Thái thịt mỏng, ướp nước mắm, đường, tỏi và tiêu 20 phút.",
+   "Áp chảo hoặc nướng mỗi mặt 3 đến 4 phút tới khi thịt chín hẳn.",
+   "Thái xà lách và dưa leo, cho vào tô cùng bún.",
+   "Xếp thịt lên, chan nước mắm chua ngọt."
+  ],
+  "nameEn": "Grilled pork with rice noodles",
+  "stepsEn": [
+   "Slice the pork thinly and marinate with fish sauce, sugar, garlic and pepper for 20 minutes.",
+   "Pan-fry or grill for 3 to 4 minutes on each side until cooked through.",
+   "Slice the lettuce and cucumber and put them in a bowl with the noodles.",
+   "Top with the pork and pour over sweet and sour fish sauce."
+  ]
+ },
+ {
+  "id": "bokho-banhmi",
+  "name": "Bò kho bánh mì",
+  "meals": "STC",
+  "minutes": 90,
+  "kind": "Món kho",
+  "cuisine": "Việt",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 1.0,
+    "unit": "củ"
+   },
+   {
+    "food": "banhmi",
+    "qty": 0.25,
+    "unit": "gói"
+   }
+  ],
+  "steps": [
+   "Cắt bò miếng vuông, ướp nước mắm, tỏi và bột ngũ vị hương 15 phút.",
+   "Xào bò cho săn, thêm nước ngập thịt.",
+   "Hầm nhỏ lửa 50 phút.",
+   "Cho cà rốt vào nấu thêm 15 phút tới khi bò mềm, ăn với bánh mì."
+  ],
+  "nameEn": "Beef stew with bread",
+  "stepsEn": [
+   "Cube the beef and marinate with fish sauce, garlic and five-spice powder for 15 minutes.",
+   "Brown the beef and add water to cover.",
+   "Simmer over low heat for 50 minutes.",
+   "Add the carrot, cook 15 more minutes until the beef is tender and serve with bread."
+  ]
+ },
+ {
+  "id": "canh-cahoi",
+  "name": "Canh cá hồi cà chua",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ca",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Cắt cá miếng lớn, ướp chút nước mắm và tiêu.",
+   "Xào cà chua cho mềm, thêm 400 ml nước và đun sôi.",
+   "Cho cá vào nấu lửa vừa 7 phút, tránh khuấy mạnh.",
+   "Nêm nước mắm, thêm chút chanh cho chua nhẹ."
+  ],
+  "nameEn": "Salmon and tomato soup",
+  "stepsEn": [
+   "Cut the fish into large pieces and season with a little fish sauce and pepper.",
+   "Cook the tomato until soft, add 400 ml of water and bring to the boil.",
+   "Add the fish and cook over medium heat for 7 minutes without stirring hard.",
+   "Season with fish sauce and add a little lime for a light sourness."
+  ]
+ },
+ {
+  "id": "chao-thitbam",
+  "name": "Cháo thịt bằm",
+  "meals": "STC",
+  "minutes": 40,
+  "kind": "Món nước",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 50.0,
+    "unit": "g"
+   },
+   {
+    "food": "heoxay",
+    "qty": 60.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 0.25,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Vo gạo, nấu với 600 ml nước lửa nhỏ 25 phút, thỉnh thoảng khuấy.",
+   "Ướp thịt với nước mắm và tiêu, xào chín.",
+   "Cho thịt và cà rốt băm vào cháo, nấu thêm 8 phút.",
+   "Nêm lại, thêm tiêu."
+  ],
+  "nameEn": "Minced pork porridge",
+  "stepsEn": [
+   "Rinse the rice and simmer in 600 ml of water for 25 minutes, stirring now and then.",
+   "Season the pork with fish sauce and pepper and cook through.",
+   "Add the pork and chopped carrot to the porridge and cook for 8 more minutes.",
+   "Season and add pepper."
+  ]
+ },
+ {
+  "id": "banhmi-opla",
+  "name": "Bánh mì ốp la xúc xích",
+  "meals": "S",
+  "minutes": 10,
+  "kind": "Chiên, nướng",
+  "cuisine": "Việt",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "banhmi",
+    "qty": 0.25,
+    "unit": "gói"
+   },
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "xucxich",
+    "qty": 0.25,
+    "unit": "gói"
+   },
+   {
+    "food": "duachuot",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Cắt xúc xích, chiên vàng rồi gắp ra.",
+   "Đập trứng vào chảo, chiên tới khi lòng trắng đông và lòng đỏ chín theo ý thích.",
+   "Làm nóng bánh mì, ăn kèm dưa leo thái lát."
+  ],
+  "nameEn": "Bread with fried eggs and sausage",
+  "stepsEn": [
+   "Slice the sausage, fry until golden and set aside.",
+   "Crack the eggs into the pan and fry until the whites set and the yolks are done to your liking.",
+   "Warm the bread and serve with sliced cucumber."
+  ]
+ },
+ {
+  "id": "miy-bobam",
+  "name": "Mì Ý sốt bò bằm",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món xào",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "miy",
+    "qty": 90.0,
+    "unit": "g"
+   },
+   {
+    "food": "bo",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "cachua",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Băm nhỏ bò, hành tây và cà chua.",
+   "Xào hành thơm, cho bò vào xào tới khi không còn màu hồng.",
+   "Thêm cà chua, muối và tiêu, nấu nhỏ lửa 15 phút cho sánh.",
+   "Luộc mì theo thời gian ghi trên gói, vớt ra trộn với sốt."
+  ],
+  "nameEn": "Spaghetti bolognese",
+  "stepsEn": [
+   "Finely chop the beef, onion and tomatoes.",
+   "Fry the onion until fragrant, add the beef and cook until no longer pink.",
+   "Add the tomatoes, salt and pepper and simmer for 15 minutes until thick.",
+   "Boil the spaghetti for the time on the pack, drain and mix with the sauce."
+  ]
+ },
+ {
+  "id": "miy-kemnam",
+  "name": "Mì Ý kem nấm",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món xào",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "miy",
+    "qty": 90.0,
+    "unit": "g"
+   },
+   {
+    "food": "nam",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "sua",
+    "qty": 150.0,
+    "unit": "ml"
+   },
+   {
+    "food": "phomai",
+    "qty": 0.25,
+    "unit": "gói"
+   }
+  ],
+  "steps": [
+   "Luộc mì theo thời gian ghi trên gói, giữ lại một ít nước luộc.",
+   "Xào nấm với chút dầu tới khi ráo nước.",
+   "Thêm sữa, đun nhỏ lửa 3 phút, cho phô mai vào khuấy tan.",
+   "Trộn mì với sốt, thêm nước luộc nếu đặc quá, rắc tiêu."
+  ],
+  "nameEn": "Creamy mushroom spaghetti",
+  "stepsEn": [
+   "Boil the spaghetti for the time on the pack and keep a little of the water.",
+   "Fry the mushrooms in a little oil until dry.",
+   "Add the milk, simmer for 3 minutes and stir in the cheese until melted.",
+   "Mix in the spaghetti, loosen with the cooking water if needed and add pepper."
+  ]
+ },
+ {
+  "id": "miy-tomtoi",
+  "name": "Mì Ý tôm tỏi",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "miy",
+    "qty": 90.0,
+    "unit": "g"
+   },
+   {
+    "food": "tom",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "toi",
+    "qty": 1.0,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Luộc mì theo thời gian ghi trên gói, giữ lại một ít nước luộc.",
+   "Phi tỏi lửa nhỏ cho thơm, đừng để cháy.",
+   "Cho tôm vào xào 3 đến 4 phút tới khi chuyển hồng và chín hẳn.",
+   "Thêm mì, chút nước luộc, muối và tiêu, đảo đều."
+  ],
+  "nameEn": "Garlic shrimp spaghetti",
+  "stepsEn": [
+   "Boil the spaghetti for the time on the pack and keep a little of the water.",
+   "Gently fry the garlic until fragrant without burning it.",
+   "Add the shrimp and cook for 3 to 4 minutes until pink and cooked through.",
+   "Add the spaghetti, a little cooking water, salt and pepper and toss."
+  ]
+ },
+ {
+  "id": "sup-khoaitay",
+  "name": "Súp kem khoai tây",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món nước",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "khoaitay",
+    "qty": 2.0,
+    "unit": "củ"
+   },
+   {
+    "food": "sua",
+    "qty": 200.0,
+    "unit": "ml"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Gọt khoai, cắt nhỏ, thái hành tây.",
+   "Xào hành mềm, cho khoai và 200 ml nước vào nấu 15 phút tới khi khoai mềm.",
+   "Nghiền hoặc xay nhuyễn.",
+   "Thêm sữa, đun nhỏ lửa 3 phút, nêm muối và tiêu."
+  ],
+  "nameEn": "Creamy potato soup",
+  "stepsEn": [
+   "Peel and dice the potatoes and slice the onion.",
+   "Soften the onion, add the potatoes and 200 ml of water and cook for 15 minutes until soft.",
+   "Mash or blend until smooth.",
+   "Add the milk, simmer for 3 minutes and season with salt and pepper."
+  ]
+ },
+ {
+  "id": "bittet",
+  "name": "Bít tết khoai tây",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "khoaitay",
+    "qty": 1.0,
+    "unit": "củ"
+   },
+   {
+    "food": "xalach",
+    "qty": 0.25,
+    "unit": "cây"
+   }
+  ],
+  "steps": [
+   "Cắt khoai múi cau, luộc 5 phút, để ráo rồi chiên vàng.",
+   "Thấm khô bò, rắc muối và tiêu.",
+   "Áp chảo lửa lớn mỗi mặt 3 đến 4 phút, lâu hơn nếu muốn chín kỹ.",
+   "Để thịt nghỉ 5 phút rồi cắt, ăn với khoai và xà lách."
+  ],
+  "nameEn": "Steak with potatoes",
+  "stepsEn": [
+   "Cut the potato into wedges, boil for 5 minutes, drain and fry until golden.",
+   "Pat the beef dry and season with salt and pepper.",
+   "Sear over high heat for 3 to 4 minutes on each side, longer for well done.",
+   "Rest the meat for 5 minutes, slice and serve with the potatoes and lettuce."
+  ]
+ },
+ {
+  "id": "khoaitay-dutlo",
+  "name": "Khoai tây đút lò phô mai",
+  "meals": "TC",
+  "minutes": 50,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "Lò nướng",
+  "ingredients": [
+   {
+    "food": "khoaitay",
+    "qty": 2.0,
+    "unit": "củ"
+   },
+   {
+    "food": "phomai",
+    "qty": 0.5,
+    "unit": "gói"
+   },
+   {
+    "food": "sua",
+    "qty": 100.0,
+    "unit": "ml"
+   }
+  ],
+  "steps": [
+   "Làm nóng lò ở 190 độ C.",
+   "Gọt khoai, thái lát mỏng, luộc 5 phút rồi để ráo.",
+   "Xếp khoai vào khay, rưới sữa, rắc muối, tiêu và phô mai.",
+   "Nướng 30 phút tới khi khoai mềm và mặt vàng."
+  ],
+  "nameEn": "Cheesy potato bake",
+  "stepsEn": [
+   "Heat the oven to 190 degrees C.",
+   "Peel and thinly slice the potatoes, boil for 5 minutes and drain.",
+   "Layer in a dish, pour over the milk and add salt, pepper and cheese.",
+   "Bake for 30 minutes until soft and golden on top."
+  ]
+ },
+ {
+  "id": "trungcuon-nam",
+  "name": "Trứng cuộn nấm phô mai",
+  "meals": "S",
+  "minutes": 15,
+  "kind": "Chiên, nướng",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "nam",
+    "qty": 60.0,
+    "unit": "g"
+   },
+   {
+    "food": "phomai",
+    "qty": 0.25,
+    "unit": "gói"
+   }
+  ],
+  "steps": [
+   "Thái nấm, xào ráo nước rồi múc ra.",
+   "Đánh trứng với muối và tiêu, đổ vào chảo lửa vừa.",
+   "Khi trứng gần đông, cho nấm và phô mai vào một nửa.",
+   "Gập đôi, chiên thêm 1 phút cho phô mai chảy."
+  ],
+  "nameEn": "Mushroom cheese omelette",
+  "stepsEn": [
+   "Slice the mushrooms, fry until dry and set aside.",
+   "Beat the eggs with salt and pepper and pour into a pan over medium heat.",
+   "When nearly set, put the mushrooms and cheese on one half.",
+   "Fold over and cook for 1 more minute until the cheese melts."
+  ]
+ },
+ {
+  "id": "sandwich-ga",
+  "name": "Sandwich gà",
+  "meals": "STC",
+  "minutes": 20,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Âu",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "banhmi",
+    "qty": 0.25,
+    "unit": "gói"
+   },
+   {
+    "food": "ga",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "xalach",
+    "qty": 0.25,
+    "unit": "cây"
+   },
+   {
+    "food": "cachua",
+    "qty": 0.5,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Ướp gà với muối và tiêu, áp chảo mỗi mặt 5 đến 6 phút tới khi chín hẳn.",
+   "Để nguội bớt rồi thái lát.",
+   "Nướng sơ bánh mì, thái cà chua.",
+   "Kẹp gà, cà chua và xà lách vào bánh."
+  ],
+  "nameEn": "Chicken sandwich",
+  "stepsEn": [
+   "Season the chicken with salt and pepper and pan-fry for 5 to 6 minutes on each side until cooked through.",
+   "Let it cool a little and slice.",
+   "Toast the bread and slice the tomato.",
+   "Fill the bread with chicken, tomato and lettuce."
+  ]
+ },
+ {
+  "id": "bibimbap",
+  "name": "Cơm trộn Hàn Quốc",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Món xào",
+  "cuisine": "Hàn",
+  "level": 2,
+  "spicy": true,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "bo",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   },
+   {
+    "food": "duachuot",
+    "qty": 0.5,
+    "unit": "quả"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Nấu cơm, thái sợi cà rốt và dưa leo.",
+   "Thái bò mỏng, ướp nước tương, đường và tỏi, xào chín.",
+   "Xào cà rốt 2 phút, chiên một trứng ốp la.",
+   "Xếp tất cả lên cơm, thêm tương ớt Hàn hoặc tương ớt thường rồi trộn đều."
+  ],
+  "nameEn": "Bibimbap",
+  "stepsEn": [
+   "Cook the rice and cut the carrot and cucumber into thin strips.",
+   "Slice the beef thinly, marinate with soy sauce, sugar and garlic and stir-fry until cooked.",
+   "Stir-fry the carrot for 2 minutes and fry an egg.",
+   "Arrange everything on the rice, add Korean or ordinary chilli sauce and mix."
+  ]
+ },
+ {
+  "id": "mi-kimchi",
+  "name": "Mì kimchi trứng",
+  "meals": "STC",
+  "minutes": 10,
+  "kind": "Món nước",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": false,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "mi",
+    "qty": 1.0,
+    "unit": "gói"
+   },
+   {
+    "food": "kimchi",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Đun sôi 450 ml nước, cho kimchi vào nấu 3 phút.",
+   "Thêm mì và nửa gói gia vị.",
+   "Đập trứng vào, nấu thêm 3 phút tới khi mì mềm và trứng chín."
+  ],
+  "nameEn": "Kimchi noodles with egg",
+  "stepsEn": [
+   "Boil 450 ml of water and cook the kimchi in it for 3 minutes.",
+   "Add the noodles and half of the seasoning.",
+   "Crack in the egg and cook for 3 more minutes until the noodles are soft and the egg is done."
+  ]
+ },
+ {
+  "id": "heo-kimchi",
+  "name": "Heo xào kimchi",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món xào",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "heo",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "kimchi",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thái thịt mỏng, ướp nước tương và chút đường.",
+   "Xào thịt lửa lớn tới khi chín hẳn.",
+   "Thêm hành tây và kimchi, xào 5 phút.",
+   "Nếm lại rồi mới nêm thêm vì kimchi đã mặn."
+  ],
+  "nameEn": "Pork and kimchi stir-fry",
+  "stepsEn": [
+   "Slice the pork thinly and marinate with soy sauce and a little sugar.",
+   "Stir-fry over high heat until cooked through.",
+   "Add the onion and kimchi and stir-fry for 5 minutes.",
+   "Taste before seasoning because kimchi is already salty."
+  ]
+ },
+ {
+  "id": "bo-kieuhan",
+  "name": "Bò xào kiểu Hàn",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Món xào",
+  "cuisine": "Hàn",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   },
+   {
+    "food": "carot",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thái bò thật mỏng, ướp nước tương, đường, tỏi và dầu mè 15 phút.",
+   "Thái mỏng hành tây và cà rốt.",
+   "Xào rau 2 phút lửa lớn rồi cho bò vào.",
+   "Đảo nhanh 4 phút tới khi bò chín."
+  ],
+  "nameEn": "Bulgogi beef",
+  "stepsEn": [
+   "Slice the beef very thinly and marinate with soy sauce, sugar, garlic and sesame oil for 15 minutes.",
+   "Thinly slice the onion and carrot.",
+   "Stir-fry the vegetables over high heat for 2 minutes, then add the beef.",
+   "Toss quickly for 4 minutes until the beef is cooked."
+  ]
+ },
+ {
+  "id": "oyakodon",
+  "name": "Cơm gà trứng Nhật",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Món kho",
+  "cuisine": "Nhật",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "ga",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Nấu cơm, thái gà miếng nhỏ và thái mỏng hành tây.",
+   "Đun 100 ml nước với nước tương và đường, cho hành và gà vào nấu 8 phút tới khi gà chín hẳn.",
+   "Đánh trứng, rưới đều lên, đậy nắp 2 phút tới khi trứng chín.",
+   "Múc lên cơm."
+  ],
+  "nameEn": "Oyakodon",
+  "stepsEn": [
+   "Cook the rice, cut the chicken into small pieces and thinly slice the onion.",
+   "Heat 100 ml of water with soy sauce and sugar and cook the onion and chicken for 8 minutes until the chicken is cooked through.",
+   "Beat the eggs, pour over, cover and cook for 2 minutes until done.",
+   "Spoon over the rice."
+  ]
+ },
+ {
+  "id": "gyudon",
+  "name": "Cơm bò hành tây Nhật",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Món kho",
+  "cuisine": "Nhật",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "bo",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 1.0,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Nấu cơm, thái mỏng bò và hành tây.",
+   "Đun 120 ml nước với nước tương, đường và một lát gừng.",
+   "Cho hành vào nấu 5 phút cho mềm.",
+   "Thêm bò nấu 4 phút tới khi chín, múc lên cơm."
+  ],
+  "nameEn": "Gyudon",
+  "stepsEn": [
+   "Cook the rice and thinly slice the beef and onion.",
+   "Heat 120 ml of water with soy sauce, sugar and a slice of ginger.",
+   "Cook the onion for 5 minutes until soft.",
+   "Add the beef, cook for 4 minutes until done and spoon over the rice."
+  ]
+ },
+ {
+  "id": "cahoi-teriyaki",
+  "name": "Cá hồi teriyaki",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Chiên, nướng",
+  "cuisine": "Nhật",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ca",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "toi",
+    "qty": 0.25,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Thấm khô cá, áp chảo lửa vừa mỗi mặt 4 phút.",
+   "Trộn 2 thìa nước tương, 1 thìa đường, 2 thìa nước và tỏi băm.",
+   "Rót sốt vào chảo, đun 2 phút cho sánh, vừa đun vừa rưới lên cá.",
+   "Tắt bếp khi cá tách thớ dễ dàng."
+  ],
+  "nameEn": "Teriyaki salmon",
+  "stepsEn": [
+   "Pat the salmon dry and pan-fry over medium heat for 4 minutes on each side.",
+   "Mix 2 spoons of soy sauce, 1 spoon of sugar, 2 spoons of water and chopped garlic.",
+   "Pour in the sauce and simmer for 2 minutes until thick, spooning it over the fish.",
+   "Turn off the heat when the fish flakes easily."
+  ]
+ },
+ {
+  "id": "karaage",
+  "name": "Gà chiên karaage",
+  "meals": "TC",
+  "minutes": 35,
+  "kind": "Chiên, nướng",
+  "cuisine": "Nhật",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "ga",
+    "qty": 200.0,
+    "unit": "g"
+   },
+   {
+    "food": "toi",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Cắt gà miếng vừa ăn, ướp nước tương, tỏi và gừng 15 phút.",
+   "Áo đều bột bắp hoặc bột mì.",
+   "Chiên ngập dầu lửa vừa 6 phút, vớt ra để 3 phút.",
+   "Chiên lại 1 đến 2 phút cho giòn, cắt thử một miếng xem đã chín hẳn chưa."
+  ],
+  "nameEn": "Karaage fried chicken",
+  "stepsEn": [
+   "Cut the chicken into bite-size pieces and marinate with soy sauce, garlic and ginger for 15 minutes.",
+   "Coat with cornflour or plain flour.",
+   "Deep-fry over medium heat for 6 minutes, then rest for 3 minutes.",
+   "Fry again for 1 to 2 minutes until crisp and cut one piece open to check it is cooked through."
+  ]
+ },
+ {
+  "id": "tamagoyaki",
+  "name": "Trứng cuộn Nhật",
+  "meals": "S",
+  "minutes": 15,
+  "kind": "Chiên, nướng",
+  "cuisine": "Nhật",
+  "level": 2,
+  "spicy": false,
+  "fishSauce": false,
+  "soySauce": true,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 3.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Đánh trứng với nửa thìa nước tương, một thìa đường và một thìa nước.",
+   "Quét dầu lên chảo lửa nhỏ, đổ một lớp trứng mỏng.",
+   "Khi trứng gần đông thì cuộn lại, dồn về một bên.",
+   "Đổ thêm lớp mới và cuộn tiếp tới khi hết trứng, để nguội rồi cắt."
+  ],
+  "nameEn": "Tamagoyaki",
+  "stepsEn": [
+   "Beat the eggs with half a spoon of soy sauce, a spoon of sugar and a spoon of water.",
+   "Brush a pan with oil over low heat and pour in a thin layer of egg.",
+   "When nearly set, roll it up and push it to one side.",
+   "Pour in another layer and keep rolling until the egg is used up, then cool and slice."
+  ]
+ },
+ {
+  "id": "comchien-thai",
+  "name": "Cơm chiên tôm kiểu Thái",
+  "meals": "TC",
+  "minutes": 30,
+  "kind": "Món xào",
+  "cuisine": "Thái",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "gao",
+    "qty": 100.0,
+    "unit": "g"
+   },
+   {
+    "food": "tom",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "trung",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.5,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Nấu cơm hơi khô rồi để nguội, có cơm nguội thì càng tốt.",
+   "Xào tôm chín hẳn rồi múc ra.",
+   "Xào hành tây, đập trứng vào đảo tơi, cho cơm vào đảo lửa lớn 4 phút.",
+   "Nêm nước mắm và chút đường, cho tôm lại vào, ăn kèm chanh."
+  ],
+  "nameEn": "Thai shrimp fried rice",
+  "stepsEn": [
+   "Cook the rice slightly dry and let it cool, or use leftover rice.",
+   "Stir-fry the shrimp until cooked through and set aside.",
+   "Fry the onion, scramble in the egg, add the rice and toss over high heat for 4 minutes.",
+   "Season with fish sauce and a little sugar, return the shrimp and serve with lime."
+  ]
+ },
+ {
+  "id": "goibo-thai",
+  "name": "Gỏi bò kiểu Thái",
+  "meals": "TC",
+  "minutes": 25,
+  "kind": "Ăn nhẹ",
+  "cuisine": "Thái",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "bo",
+    "qty": 150.0,
+    "unit": "g"
+   },
+   {
+    "food": "duachuot",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.25,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Ướp bò với muối và tiêu, áp chảo mỗi mặt 4 phút hoặc tới độ chín bạn thích.",
+   "Để thịt nghỉ 5 phút rồi thái mỏng.",
+   "Trộn nước mắm, nước chanh, đường và ớt băm.",
+   "Trộn bò với dưa leo, cà chua, hành tây thái mỏng và nước trộn."
+  ],
+  "nameEn": "Thai beef salad",
+  "stepsEn": [
+   "Season the beef with salt and pepper and sear for 4 minutes on each side or until done to your liking.",
+   "Rest the meat for 5 minutes and slice thinly.",
+   "Mix fish sauce, lime juice, sugar and chopped chilli.",
+   "Toss the beef with thinly sliced cucumber, tomato and onion and the dressing."
+  ]
+ },
+ {
+  "id": "canhtom-thai",
+  "name": "Canh tôm chua cay kiểu Thái",
+  "meals": "TC",
+  "minutes": 20,
+  "kind": "Món nước",
+  "cuisine": "Thái",
+  "level": 1,
+  "spicy": true,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "tom",
+    "qty": 120.0,
+    "unit": "g"
+   },
+   {
+    "food": "nam",
+    "qty": 80.0,
+    "unit": "g"
+   },
+   {
+    "food": "cachua",
+    "qty": 1.0,
+    "unit": "quả"
+   }
+  ],
+  "steps": [
+   "Đun 450 ml nước với sả, riềng và lá chanh nếu có, khoảng 5 phút.",
+   "Cho nấm và cà chua vào nấu 4 phút.",
+   "Thêm tôm, nấu 3 phút tới khi chuyển hồng và chín hẳn.",
+   "Tắt bếp, nêm nước mắm, nước chanh và ớt."
+  ],
+  "nameEn": "Tom yum style shrimp soup",
+  "stepsEn": [
+   "Simmer 450 ml of water with lemongrass, galangal and lime leaves if you have them for about 5 minutes.",
+   "Add the mushrooms and tomato and cook for 4 minutes.",
+   "Add the shrimp and cook for 3 minutes until pink and cooked through.",
+   "Turn off the heat and season with fish sauce, lime juice and chilli."
+  ]
+ },
+ {
+  "id": "trungchien-thai",
+  "name": "Trứng chiên thịt bằm kiểu Thái",
+  "meals": "STC",
+  "minutes": 15,
+  "kind": "Chiên, nướng",
+  "cuisine": "Thái",
+  "level": 1,
+  "spicy": false,
+  "fishSauce": true,
+  "soySauce": false,
+  "tool": "",
+  "ingredients": [
+   {
+    "food": "trung",
+    "qty": 2.0,
+    "unit": "quả"
+   },
+   {
+    "food": "heoxay",
+    "qty": 60.0,
+    "unit": "g"
+   },
+   {
+    "food": "hanhtay",
+    "qty": 0.25,
+    "unit": "củ"
+   }
+  ],
+  "steps": [
+   "Đánh trứng thật bông với thịt xay, hành tây băm và nước mắm.",
+   "Làm nóng nhiều dầu hơn món trứng thường.",
+   "Đổ trứng vào, chiên lửa vừa 4 phút cho phồng và giòn mép.",
+   "Lật mặt, chiên 3 phút tới khi thịt chín hẳn, ăn với tương ớt nếu thích."
+  ],
+  "nameEn": "Thai minced pork omelette",
+  "stepsEn": [
+   "Beat the eggs until fluffy with the minced pork, chopped onion and fish sauce.",
+   "Heat more oil than for a normal omelette.",
+   "Pour in the egg and fry over medium heat for 4 minutes until puffed with crisp edges.",
+   "Flip and fry for 3 minutes until the pork is fully cooked, and serve with chilli sauce if you like."
   ]
  }
 ]

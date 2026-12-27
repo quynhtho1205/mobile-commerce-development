@@ -120,7 +120,6 @@
     <string name="sheet_filters_text">What do you feel like today?</string>
     <string name="sheet_filters_text_2">Must use</string>
     <string name="sheet_filters_text_3">Kind of dish</string>
-    <string name="sheet_filters_text_4">Cuisine</string>
     <string name="sheet_filters_text_5">Difficulty</string>
     <string name="sheet_filters_text_6">Missing ingredients allowed</string>
     <string name="reason_fits">This fits the meal and time you chose.</string>
@@ -296,7 +295,7 @@
     <string name="location_far">You are far from the sample stores</string>
     <string name="location_used">I measure distances from your approximate location.</string>
     <string name="save">Save</string>
-    <string name="price_note">Stores, locations and prices are samples our team set on %1$s, not the real prices of any store.</string>
+    <string name="price_note">These are sample prices our team set on %1$s, not the real prices of these stores. Delivery fees and distances are samples too.</string>
     <string name="still_have">You still have: %1$s</string>
     <string name="still_have_text">You have %1$s. Would you still like to buy more?</string>
     <string name="already_listed">%1$s is already on the list</string>
@@ -308,7 +307,7 @@
     <string name="bought_item">Bought %1$s</string>
     <string name="remove_item">Remove %1$s</string>
     <string name="removed_item">Removed %1$s</string>
-    <string name="store_price_note">These are sample prices. Stores sell whole packs, so you may get a little more than you need.</string>
+    <string name="store_price_note">These are sample prices, not the real prices of this store. Stores sell whole packs, so you may get a little more than you need.</string>
     <string name="no_price_here">There is no sample price for this item here</string>
     <string name="unavailable">Not sold</string>
     <string name="packs">%1$d × %2$s</string>
@@ -465,6 +464,8 @@
     <string-array name="cuisines">
         <item>Vietnamese</item>
         <item>Korean</item>
+        <item>Japanese</item>
+        <item>Thai</item>
         <item>Western</item>
     </string-array>
     <string-array name="allergies">
@@ -607,4 +608,6 @@
     <string name="error_scan_busy">The recognition service is busy or out of quota. Wait a few minutes and try again, or type the items.</string>
     <string name="error_scan_other">I could not recognise this photo. Try again in a few minutes, or type the items.</string>
     <string name="error_scan_slow">The recognition service took too long. Tap Recognise to try again, or type the items.</string>
+    <string name="any_cuisine">All</string>
+    <string name="usual_stores">Where do you usually shop? Pick some and I will only show those.</string>
 </resources>

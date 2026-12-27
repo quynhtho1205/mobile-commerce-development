@@ -45,6 +45,8 @@ import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
+import vn.edu.uel.fridgemate.model.Store;
+import vn.edu.uel.fridgemate.model.Taste;
 
 /** Tab Đi chợ: danh sách mua và so giá ở các nơi bán. */
 public class ShopFragment extends BaseFragment {
@@ -92,6 +94,16 @@ public class ShopFragment extends BaseFragment {
             retrying = true;
             openStores();
         });
+        // Lưu cùng khẩu vị để lần sau mở lại, hoặc đổi máy, vẫn chỉ thấy nơi mình hay mua.
+        Taste taste = kitchen.taste().copy();
+        for (Store s : kitchen.catalog.stores()) {
+            Ui.toggle(view.usual, s.name, s.id, taste.stores, () -> {
+                Taste now = kitchen.taste().copy();
+                now.stores.clear();
+                now.stores.addAll(taste.stores);
+                kitchen.setTaste(now);
+            });
+        }
         Ui.chip(view.sort, Words.get(R.string.cheapest), !nearest, on -> sortBy(!on));
         Ui.chip(view.sort, Words.get(R.string.nearest), nearest, this::sortBy);
         view.priceNote.setText(Words.get(R.string.price_note, 
@@ -190,7 +202,7 @@ public class ShopFragment extends BaseFragment {
         Ui.show(view.allowLocation, denied);
         List<BuyItem> items = toBuy();
         List<RowItem> rows = new ArrayList<>();
-        for (PriceBook.Quote q : new PriceBook(kitchen.catalog).compare(items, lat(), lng(), nearest)) {
+        for (PriceBook.Quote q : new PriceBook(kitchen.catalog).compare(items, lat(), lng(), nearest, kitchen.taste().stores)) {
             rows.add(RowItem.of(q.store.name)
                     .subtitle(Words.get(R.string.store_summary, Text.number(Math.round(q.km * 10) / 10.0), q.available, items.size())
                             + ", " + Text.lower(q.store.delivers ? Words.get(R.string.delivers, Text.money(q.store.fee)) : Words.get(R.string.pickup_only)))

@@ -9,7 +9,7 @@ import vn.edu.uel.fridgemate.logic.Words;
 /** Một công thức, đọc từ assets/recipes.json. Lượng tính cho một người. */
 public class Recipe {
     public static final String[] KINDS = {"Món nước", "Món xào", "Món kho", "Chiên, nướng", "Ăn nhẹ"};
-    public static final String[] CUISINES = {"Việt", "Hàn", "Âu"};
+    public static final String[] CUISINES = {"Việt", "Hàn", "Nhật", "Thái", "Âu"};
     public static final String BREAKFAST = "S", LUNCH = "T", DINNER = "C";
 
     public static class Part {
@@ -30,6 +30,7 @@ public class Recipe {
     public int level;
     public boolean spicy;
     public boolean fishSauce;
+    public boolean soySauce;
     /** Dụng cụ đặc biệt cần có, rỗng nếu chỉ cần bếp. */
     public String tool;
     public List<Part> parts;

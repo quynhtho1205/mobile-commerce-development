@@ -57,6 +57,7 @@ public class CookFragment extends BaseFragment {
                 renderList();
             });
         }
+        showCuisines();
         view.search.setText(q.query);
         Ui.onText(view.search, s -> {
             q.query = s;
@@ -65,6 +66,7 @@ public class CookFragment extends BaseFragment {
         view.more.setOnClickListener(v -> showFilters());
         view.clear.setOnClickListener(v -> {
             q.clearExtras();
+            showCuisines();
             view.search.setText("");
             renderList();
         });
@@ -82,6 +84,27 @@ public class CookFragment extends BaseFragment {
         if (view == null) return;
         // Trang chi tiết món đặt lại điều kiện rồi mở tab này, nên ô tìm phải theo cho khớp.
         if (!kitchen.request.query.contentEquals(String.valueOf(view.search.getText()))) view.search.setText(kitchen.request.query);
+        showCuisines();
+        renderList();
+    }
+
+    /** Hàng nút chọn món Việt, Hàn, Nhật... Trang khác có thể đặt lại điều kiện nên dựng lại cho khớp. */
+    private void showCuisines() {
+        RecipeEngine.Request q = kitchen.request;
+        view.cuisines.removeAllViews();
+        Ui.chip(view.cuisines, Words.get(R.string.any_cuisine), q.cuisine == null, on -> {
+            if (on) pickCuisine(null);
+        });
+        for (int i = 0; i < Recipe.CUISINES.length; i++) {
+            String cuisine = Recipe.CUISINES[i];
+            Ui.chip(view.cuisines, Words.list(R.array.cuisines)[i], cuisine.equals(q.cuisine), on -> {
+                if (on) pickCuisine(cuisine);
+            });
+        }
+    }
+
+    private void pickCuisine(String cuisine) {
+        kitchen.request.cuisine = cuisine;
         renderList();
     }
 
@@ -192,14 +215,6 @@ public class CookFragment extends BaseFragment {
         for (int i = 0; i < Recipe.KINDS.length; i++) {
             Ui.toggle(f.kinds, Words.list(R.array.kinds)[i], Recipe.KINDS[i], q.kinds, refresh);
         }
-        for (int i = 0; i < Recipe.CUISINES.length; i++) {
-            String cuisine = Recipe.CUISINES[i];
-            Ui.chip(f.cuisine, Words.list(R.array.cuisines)[i], cuisine.equals(q.cuisine), on -> {
-                if (on) q.cuisine = cuisine;
-                else if (cuisine.equals(q.cuisine)) q.cuisine = null;
-                refresh.run();
-            });
-        }
         String[] levels = Words.list(R.array.levels);
         for (int i = 0; i < levels.length; i++) {
             int level = i + 1;
@@ -219,7 +234,7 @@ public class CookFragment extends BaseFragment {
                 refresh.run();
             });
         }
-        boolean usesMore = !q.kinds.isEmpty() || q.cuisine != null || q.level > 0 || q.maxMissing < ANY_MISSING;
+        boolean usesMore = !q.kinds.isEmpty() || q.level > 0 || q.maxMissing < ANY_MISSING;
         Ui.show(f.moreBox, usesMore);
         Ui.show(f.more, !usesMore);
         f.more.setOnClickListener(v -> {
@@ -229,6 +244,7 @@ public class CookFragment extends BaseFragment {
         f.done.setOnClickListener(v -> dialog.dismiss());
         f.clear.setOnClickListener(v -> {
             q.clearExtras();
+            showCuisines();
             renderList();
             dialog.dismiss();
         });

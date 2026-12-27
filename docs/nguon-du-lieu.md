@@ -13,7 +13,7 @@ Nguồn đều của Mỹ và viết cho nhóm thực phẩm chung. Thực phẩ
 
 ## Số nhóm tự ước chừng
 
-Rau muống (ngăn mát); Cải ngọt (ngăn mát); Bí xanh (ngăn mát); Chuối (tủ khô); Kimchi (ngăn mát); Gạo (ngăn đông); Mì gói (ngăn mát, ngăn đông, tủ khô); Bún tươi (ngăn mát, tủ khô); Yến mạch (ngăn mát, ngăn đông).
+Rau muống (ngăn mát); Cải ngọt (ngăn mát); Bí xanh (ngăn mát); Chuối (tủ khô); Kimchi (ngăn mát); Gạo (ngăn đông); Mì gói (ngăn mát, ngăn đông, tủ khô); Bún tươi (ngăn mát, tủ khô); Bánh phở (ngăn mát, tủ khô); Mì Ý (ngăn mát, ngăn đông, tủ khô); Yến mạch (ngăn mát, ngăn đông).
 
 Các món này được ghi rõ là ước chừng ở màn hình chi tiết món trong app.
 
@@ -58,3 +58,5 @@ Các món này được ghi rõ là ước chừng ở màn hình chi tiết mó
 | Bún tươi | 2 (ước chừng) |  | 1 (ước chừng) |
 | Yến mạch | 180 (ước chừng) | 180 (ước chừng) | 180 (Nebraska Lincoln) |
 | Bánh mì | 7 (Nebraska Lincoln) | 90 (Nebraska Lincoln) | 3 (Nebraska Lincoln) |
+| Bánh phở | 2 (ước chừng) |  | 1 (ước chừng) |
+| Mì Ý | 365 (ước chừng) | 365 (ước chừng) | 365 (ước chừng) |

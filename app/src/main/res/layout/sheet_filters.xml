@@ -106,17 +106,6 @@
                     style="@style/H2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/sheet_filters_text_4" />
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/cuisine"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:singleSelection="true"
-                    app:chipSpacingVertical="0dp" />
-                <TextView
-                    style="@style/H2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:text="@string/sheet_filters_text_5" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/level"

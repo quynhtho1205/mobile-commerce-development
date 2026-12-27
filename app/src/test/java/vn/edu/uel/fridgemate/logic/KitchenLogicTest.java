@@ -274,14 +274,14 @@ public class KitchenLogicTest {
     public void storesSortByCompletenessThenPriceOrByDistance() {
         List<BuyItem> items = Arrays.asList(buy("ga", 500.0, "g"), buy("trung", 10.0, "quả"), buy("tom", 300.0, "g"));
         PriceBook book = new PriceBook(catalog);
-        List<PriceBook.Quote> cheap = book.compare(items, catalog.centerLat(), catalog.centerLng(), false);
+        List<PriceBook.Quote> cheap = book.compare(items, catalog.centerLat(), catalog.centerLng(), false, Collections.emptySet());
         for (int i = 1; i < cheap.size(); i++) {
             PriceBook.Quote a = cheap.get(i - 1), b = cheap.get(i);
             assertTrue(a.available > b.available || a.available == b.available && a.sum <= b.sum);
         }
-        List<PriceBook.Quote> near = book.compare(items, catalog.centerLat(), catalog.centerLng(), true);
+        List<PriceBook.Quote> near = book.compare(items, catalog.centerLat(), catalog.centerLng(), true, Collections.emptySet());
         for (int i = 1; i < near.size(); i++) assertTrue(near.get(i - 1).km <= near.get(i).km);
-        assertTrue(book.compare(new ArrayList<>(), 0, 0, true).isEmpty());
+        assertTrue(book.compare(new ArrayList<>(), 0, 0, true, Collections.emptySet()).isEmpty());
     }
 
     // Hóa đơn
@@ -342,5 +342,33 @@ public class KitchenLogicTest {
         assertTrue(catalog.isStandardName("dauhu", "Đậu phụ"));
         assertEquals(catalog.food("dauhu").name, catalog.label("dauhu", "Đậu phụ"));
         assertEquals("Ức gà giữ tên riêng", "Ức gà", catalog.label("ga", "Ức gà"));
+    }
+
+    @Test
+    public void usualStoresHideTheOthers() {
+        BuyItem b = new BuyItem();
+        b.foodId = "trung";
+        b.name = "Trứng";
+        b.unit = "quả";
+        List<PriceBook.Quote> found = new PriceBook(catalog).compare(Arrays.asList(b), catalog.centerLat(), catalog.centerLng(),
+                false, Collections.singleton("coopmart"));
+        assertEquals(1, found.size());
+        assertEquals("Co.opmart", found.get(0).store.name);
+        for (Store s : catalog.stores()) assertFalse(s.name, s.name.toLowerCase().contains("chợ"));
+    }
+
+    @Test
+    public void everyCuisineHasDishesAndSoyAllergyHidesSoySauce() {
+        for (String cuisine : Recipe.CUISINES) {
+            long n = catalog.recipes().stream().filter(r -> r.cuisine.equals(cuisine)).count();
+            assertTrue(cuisine + " " + n, n >= 4);
+        }
+        Taste soy = new Taste();
+        soy.allergies.add("soy");
+        for (Recipe r : catalog.recipes()) {
+            boolean mentions = String.join(" ", r.stepsVi).contains("nước tương");
+            assertEquals(r.id, mentions, r.soySauce);
+            if (mentions) assertFalse(r.id, new RecipeEngine(catalog, new Shelf(catalog)).fits(r, soy));
+        }
     }
 }
