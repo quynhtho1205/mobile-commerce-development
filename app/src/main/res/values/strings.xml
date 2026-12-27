@@ -526,6 +526,7 @@
     <string name="reason_soon_today">Bạn nên nấu món này hôm nay để dùng kịp %1$s nhé.</string>
     <string name="reason_some">Bếp của bạn đã có một phần nguyên liệu cho món này.</string>
     <string name="row_soon">%1$s, dùng kịp %2$s</string>
+    <plurals name="reason_soon">
         <item quantity="other">Nấu món này để dùng kịp %2$s, chỉ còn %1$d ngày thôi.</item>
     </plurals>
     <string name="lots_hint">Bạn nhớ dùng phần cũ trước nhé.</string>

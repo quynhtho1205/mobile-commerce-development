@@ -549,6 +549,7 @@
     <string name="reason_soon_today">Cook this today to use up %1$s in time.</string>
     <string name="reason_some">You already have some of the food for this dish.</string>
     <string name="row_soon">%1$s, uses up %2$s</string>
+    <plurals name="reason_soon">
         <item quantity="one">Cook this to use up %2$s, with only %1$d day left.</item>
         <item quantity="other">Cook this to use up %2$s, with only %1$d days left.</item>
     </plurals>
