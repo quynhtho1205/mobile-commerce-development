@@ -15,9 +15,11 @@ Ngày 27/12/2026, bản debug được cài và bấm thử trên máy ảo OPPO
 7. Tiếng Anh, giao diện sáng, tối, theo máy, cỡ chữ 130% và 200%.
 8. Tắt mạng, tắt hẳn app rồi mở lại: dữ liệu và cài đặt vẫn còn.
 
+Các phần trên được thử với giao diện ver1, khi máy ảo còn đặt sai mật độ màn hình (320). Máy ảo nay để 480, cho màn hình rộng 360dp đúng như thiết kế. Số 480 suy ra từ thông số máy, cần đọc lại trên OPPO thật. Giao diện ver2 đã qua test tự động và soát ảnh từng màn hình, phần bấm thử trên máy ảo ghi thêm ở đây khi làm xong.
+
 ## Chưa test được
 
-Cả 86 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 91 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng nhập, tạo tài khoản, đồng bộ Firestore với project Firebase thật. Phần chuyển dữ liệu mới thử với tài khoản giả lập. `firestore.rules` đã qua 4 test trên bộ giả lập nhưng chưa chạy trên project thật.

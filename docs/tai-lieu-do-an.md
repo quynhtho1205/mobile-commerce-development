@@ -10,11 +10,11 @@ Vòng lặp chính: thêm món, theo dõi kho, chọn món, nấu và trừ kho,
 
 | Tab | Chức năng |
 |---|---|
-| Hôm nay | Món cần dùng sớm, câu hỏi sau khi nấu, gợi ý cho bữa tới, món cần kiểm tra và cần mua |
+| Hôm nay | Món cần dùng sớm, câu hỏi sau khi nấu hoặc một món gợi ý cho bữa tới, món cần kiểm tra và cần mua, chuông mở trang Thông báo |
 | Tủ bếp | Hình ba ngăn tủ, lọc theo nơi cất và nhóm, tìm không dấu, chi tiết từng lần mua |
 | Nấu gì | Lọc theo bữa, thời gian, số người, món phải dùng, kiểu món, ẩm thực, độ khó, số món được thiếu |
 | Đi chợ | Danh sách mua có đối chiếu kho, so giá, đặt mua thử, đơn đã đặt |
-| Của tôi | Tài khoản, khẩu vị, đánh giá món, ngôn ngữ, giao diện sáng tối, thông báo, nút trình diễn |
+| Của tôi | Tài khoản, khẩu vị, đánh giá món, ngôn ngữ, giao diện sáng tối, thông báo, trang Trình diễn |
 
 Lần đầu mở app có ba trang giới thiệu ngắn, xem lại được trong tab Của tôi. App dùng được bằng tiếng Việt và tiếng Anh, mặc định tiếng Việt.
 
@@ -72,7 +72,7 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 8. **Khóa màn hình dọc.** Mục tiêu là điện thoại.
 9. **Dữ liệu lưu bằng tên tiếng Việt, chỉ dịch lúc hiển thị.** Đổi ngôn ngữ không phải sửa dữ liệu, và món mua khi dùng tiếng Anh vẫn gộp đúng với món cũ. Tên người dùng tự đặt thì giữ nguyên.
 10. **Đổi ngôn ngữ trong app thay vì theo máy.** Mặc định tiếng Việt kể cả khi điện thoại để tiếng Anh, và đổi được ngay lúc thuyết trình.
-11. **Nút trình diễn nằm trong tab Của tôi.** Không phải chờ tới giờ nhắc khi thuyết trình.
+11. **Nút trình diễn nằm ở trang riêng, mở từ tab Của tôi.** Không phải chờ tới giờ nhắc khi thuyết trình.
 
 ## 7. Nguồn dữ liệu
 
@@ -83,4 +83,4 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 
 ## 8. Kiểm thử
 
-86 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
+91 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).

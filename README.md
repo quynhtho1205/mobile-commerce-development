@@ -14,6 +14,7 @@ FridgeMate is an Android app that tells a household what food is in the kitchen,
 - **Update stock after cooking.** The app asks whether the dish was cooked and never deducts anything on its own.
 - **Shop.** Missing ingredients go to a shopping list, prices are compared across four stores, and an order can be placed as a simulation.
 - **Remind** once a day about food to use soon, and ask after a meal whether the dish was cooked.
+- **Collect news in one place.** The bell on Today lists food to use soon, the question about the last dish, and open trial orders. A red dot marks anything new.
 - **Introduce itself** with three short pages on first launch.
 - **Adapt** to the user: Vietnamese or English, light, dark or system theme, large system text, and TalkBack labels.
 - **Sign in** with email to keep data in Firestore, or try the app without an account using local SQLite.
@@ -49,7 +50,7 @@ Release builds have no App Check provider yet, so fridge recognition works only 
 ./gradlew testDebugUnitTest
 ```
 
-86 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
+91 tests cover the expiry, recipe, stock, price and receipt rules, storage and account switching, notifications, and every screen, including denied permissions, missing Firebase and empty data. One suite opens every screen in both languages, both themes and at text sizes up to 200%, and fails on untranslated text, clipped text, small touch targets or unlabelled buttons. They run on the JVM with Robolectric, and save a screenshot of each screen to `app/build/screens`.
 
 The Firestore rules have their own tests, which run on the Firebase emulator (Node.js 22+ and Java 25+ are required):
 

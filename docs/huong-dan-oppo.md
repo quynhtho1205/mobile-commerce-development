@@ -19,7 +19,7 @@ Máy không hiện trong danh sách thì thử lần lượt: đổi cáp, chọ
 
 ## Để thông báo tới đúng giờ
 
-ColorOS có thể tắt app chạy nền để tiết kiệm pin, khi đó lời nhắc tới trễ hoặc không tới. Vào Cài đặt, Ứng dụng, FridgeMate, phần pin, cho phép chạy nền. Lúc thuyết trình thì không cần chờ: dùng các nút gửi thử trong tab Của tôi.
+ColorOS có thể tắt app chạy nền để tiết kiệm pin, khi đó lời nhắc tới trễ hoặc không tới. Vào Cài đặt, Ứng dụng, FridgeMate, phần pin, cho phép chạy nền. Lúc thuyết trình thì không cần chờ: dùng các nút gửi thử trong Của tôi, mục Trình diễn.
 
 ## Bật đăng nhập và AI
 
