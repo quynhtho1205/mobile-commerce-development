@@ -20,65 +20,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/tab_cook" />
-        <LinearLayout
-            android:id="@+id/taste_box"
-            style="@style/Box"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_box"
-            android:orientation="vertical">
-            <TextView
-                style="@style/Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textStyle="bold"
-                android:text="@string/taste_title" />
-            <TextView
-                android:id="@+id/taste_text"
-                style="@style/Small"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-        </LinearLayout>
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/meals"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:singleSelection="true"
-            app:selectionRequired="true"
-            app:chipSpacingVertical="0dp" />
-        <vn.edu.uel.fridgemate.ui.AdaptiveRow
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:baselineAligned="false"
-            android:gravity="bottom">
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/FieldMenu"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="8dp"
-                android:hint="@string/cook_text">
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/minutes"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/FieldMenu"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/cook_text_2">
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/people"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
-        </vn.edu.uel.fridgemate.ui.AdaptiveRow>
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Field"
             android:layout_width="match_parent"
@@ -93,11 +34,22 @@
                 android:imeOptions="actionSearch"
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/meals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:chipSpacingVertical="0dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/more"
             style="@style/BtnAlt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            app:icon="@drawable/ic_filter"
+            app:iconGravity="textStart"
             android:text="@string/cook_more" />
         <TextView
             android:id="@+id/count"
@@ -105,7 +57,7 @@
             style="@style/Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="12dp" />
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/list"
             android:layout_width="match_parent"

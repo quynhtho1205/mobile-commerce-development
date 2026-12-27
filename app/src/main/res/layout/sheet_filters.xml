@@ -15,6 +15,57 @@
             android:layout_height="wrap_content"
             android:textSize="22sp"
             android:text="@string/sheet_filters_text" />
+        <vn.edu.uel.fridgemate.ui.AdaptiveRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:gravity="bottom">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/FieldMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/cook_text">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/minutes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/FieldMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/cook_text_2">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/people"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </vn.edu.uel.fridgemate.ui.AdaptiveRow>
+        <LinearLayout
+            android:id="@+id/taste_box"
+            style="@style/Box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_setting"
+            android:orientation="vertical">
+            <TextView
+                style="@style/Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:text="@string/taste_sheet" />
+            <TextView
+                android:id="@+id/taste_text"
+                style="@style/Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
         <TextView
             style="@style/H2"
             android:layout_width="match_parent"

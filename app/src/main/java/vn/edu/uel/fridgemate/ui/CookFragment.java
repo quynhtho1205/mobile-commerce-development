@@ -57,28 +57,11 @@ public class CookFragment extends BaseFragment {
                 renderList();
             });
         }
-        String[] minutes = new String[MINUTES.length];
-        int selected = 3;
-        for (int i = 0; i < MINUTES.length; i++) {
-            minutes[i] = minutesName(MINUTES[i]);
-            if (MINUTES[i] == q.minutes) selected = i;
-        }
-        Ui.menu(view.minutes, minutes, selected, i -> {
-            q.minutes = MINUTES[i];
-            renderList();
-        });
-        String[] people = new String[MAX_PEOPLE];
-        for (int i = 0; i < MAX_PEOPLE; i++) people[i] = Words.count(R.plurals.people, i + 1);
-        Ui.menu(view.people, people, q.people - 1, i -> {
-            q.people = i + 1;
-            renderList();
-        });
         view.search.setText(q.query);
         Ui.onText(view.search, s -> {
             q.query = s;
             renderList();
         });
-        view.tasteBox.setOnClickListener(v -> startActivity(new Intent(requireContext(), TasteActivity.class)));
         view.more.setOnClickListener(v -> showFilters());
         view.clear.setOnClickListener(v -> {
             q.clearExtras();
@@ -96,9 +79,9 @@ public class CookFragment extends BaseFragment {
 
     @Override
     protected void render() {
-        view.tasteText.setText(describe(kitchen, Words.get(R.string.taste_none)));
-        view.people.setText(Words.count(R.plurals.people, kitchen.request.people), false);
-        view.minutes.setText(minutesName(kitchen.request.minutes), false);
+        if (view == null) return;
+        // Trang chi tiết món đặt lại điều kiện rồi mở tab này, nên ô tìm phải theo cho khớp.
+        if (!kitchen.request.query.contentEquals(String.valueOf(view.search.getText()))) view.search.setText(kitchen.request.query);
         renderList();
     }
 
@@ -112,33 +95,34 @@ public class CookFragment extends BaseFragment {
         view.more.setText(extra == 0 ? Words.get(R.string.cook_more) : Words.get(R.string.cook_more_count, extra));
         List<RowItem> rows = new ArrayList<>();
         for (RecipeEngine.Suggestion s : kitchen.suggest()) rows.add(row(requireContext(), s));
-        int hidden = 0;
-        for (Recipe r : kitchen.catalog.recipes()) if (!kitchen.recipes.fits(r, kitchen.taste())) hidden++;
-        view.count.setText(Words.count(R.plurals.dishes_found, rows.size())
-                + (hidden == 0 ? "" : " " + Words.count(R.plurals.dishes_hidden, hidden)));
+        String found = Words.count(R.plurals.dishes_found, rows.size());
+        String people = Words.count(R.plurals.people, kitchen.request.people);
+        view.count.setText(kitchen.request.minutes == ANY_TIME ? Words.get(R.string.found_any_time, found, people)
+                : Words.get(R.string.found_in_time, found, people, minutesName(kitchen.request.minutes)));
         Ui.show(view.none, rows.isEmpty());
         list.submit(rows);
     }
 
+    /** Một món trong danh sách, chỉ một dòng chữ xám: thời gian và lý do đáng nấu nhất. */
     static RowItem row(Context c, RecipeEngine.Suggestion s) {
-        Food main = s.needs.get(0).food;
-        for (RecipeEngine.Need n : s.needs) {
-            if (n.soon) {
-                main = n.food;
-                break;
-            }
-        }
-        RowItem row = RowItem.of(s.recipe.name).icon(main.icon, false)
-                .subtitle(Words.get(R.string.minutes, s.recipe.minutes) + ", " + Text.lower(s.recipe.kindName())
-                        + (s.recipe.spicy ? ", " + Words.get(R.string.spicy) : "")
-                        + (s.liking >= 2 ? ", " + Words.get(R.string.liked) : ""))
-                .note(s.reason)
+        List<String> soon = new ArrayList<>();
+        for (RecipeEngine.Need n : s.needs) if (n.soon) soon.add(Text.lower(n.food.name));
+        String minutes = Words.get(R.string.minutes, s.recipe.minutes) + (s.recipe.spicy ? ", " + Words.get(R.string.spicy) : "");
+        RowItem row = RowItem.of(s.recipe.name).icon(mainFood(s).icon, false)
+                .subtitle(!soon.isEmpty() ? Words.get(R.string.row_soon, minutes, String.join(", ", soon))
+                        : minutes + ", " + (s.liking >= 2 ? Words.get(R.string.liked) : Text.lower(s.recipe.kindName())))
                 .click(() -> RecipeActivity.open(c, s.recipe.id));
         if (s.missingCount > 0) return row.tag(Words.get(R.string.missing_count, s.missingCount), Shelf.Status.CHECK);
         for (RecipeEngine.Need n : s.needs) {
             if (n.have == RecipeEngine.Have.CHECK || n.have == RecipeEngine.Have.UNSURE) return row.tag(Words.get(R.string.check_stock), Shelf.Status.CHECK);
         }
         return row.tag(Words.get(R.string.have_all), Shelf.Status.FRESH);
+    }
+
+    /** Nguyên liệu lấy làm hình cho món: đồ cần dùng sớm trước, không có thì nguyên liệu đầu tiên. */
+    static Food mainFood(RecipeEngine.Suggestion s) {
+        for (RecipeEngine.Need n : s.needs) if (n.soon) return n.food;
+        return s.needs.get(0).food;
     }
 
     /** Tóm tắt khẩu vị thành một câu ngắn. */
@@ -175,6 +159,30 @@ public class CookFragment extends BaseFragment {
             renderList();
             f.done.setText(Words.count(R.plurals.show_dishes, list.getItemCount()));
         };
+        String[] minutes = new String[MINUTES.length];
+        int selected = 3;
+        for (int i = 0; i < MINUTES.length; i++) {
+            minutes[i] = minutesName(MINUTES[i]);
+            if (MINUTES[i] == q.minutes) selected = i;
+        }
+        Ui.menu(f.minutes, minutes, selected, i -> {
+            q.minutes = MINUTES[i];
+            refresh.run();
+        });
+        String[] people = new String[MAX_PEOPLE];
+        for (int i = 0; i < MAX_PEOPLE; i++) people[i] = Words.count(R.plurals.people, i + 1);
+        Ui.menu(f.people, people, q.people - 1, i -> {
+            q.people = i + 1;
+            refresh.run();
+        });
+        int hidden = 0;
+        for (Recipe r : kitchen.catalog.recipes()) if (!kitchen.recipes.fits(r, kitchen.taste())) hidden++;
+        f.tasteText.setText(describe(kitchen, Words.get(R.string.taste_nothing))
+                + (hidden == 0 ? "" : " " + Words.count(R.plurals.dishes_hidden, hidden)));
+        f.tasteBox.setOnClickListener(v -> {
+            dialog.dismiss();
+            startActivity(new Intent(requireContext(), TasteActivity.class));
+        });
         for (Shelf.Group g : kitchen.groups()) {
             Food food = kitchen.catalog.food(g.foodId);
             if (food != null && g.status != Shelf.Status.CHECK) {
