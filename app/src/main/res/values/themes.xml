@@ -1,25 +1,24 @@
 <resources>
     <style name="Theme.FridgeMate" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/leaf</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/on_leaf</item>
         <item name="colorPrimaryContainer">@color/leaf_soft</item>
         <item name="colorOnPrimaryContainer">@color/leaf</item>
         <item name="colorSecondary">@color/leaf</item>
-        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/on_leaf</item>
         <item name="colorSecondaryContainer">@color/leaf_soft</item>
         <item name="colorOnSecondaryContainer">@color/leaf</item>
-        <item name="colorSurface">@color/white</item>
+        <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/ink</item>
         <item name="colorOnSurfaceVariant">@color/muted</item>
-        <item name="colorSurfaceContainer">@color/white</item>
-        <item name="colorSurfaceContainerLow">@color/white</item>
-        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
         <item name="colorOutline">@color/muted</item>
         <item name="colorOutlineVariant">@color/line</item>
         <item name="elevationOverlayEnabled">false</item>
         <item name="android:windowBackground">@color/mist</item>
         <item name="android:colorBackground">@color/mist</item>
-        <item name="android:windowLightStatusBar">true</item>
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="fontFamily">@font/be_vietnam_pro</item>
     </style>
@@ -36,6 +35,7 @@
         <item name="android:textColor">@color/ink</item>
         <item name="android:layout_marginTop">24dp</item>
         <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28" xmlns:tools="http://schemas.android.com/tools">true</item>
     </style>
     <style name="Body">
         <item name="android:textSize">15sp</item>
@@ -75,10 +75,10 @@
     </style>
     <style name="Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_marginTop">12dp</item>
-        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxBackgroundColor">@color/surface</item>
     </style>
     <style name="FieldMenu" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="android:layout_marginTop">12dp</item>
-        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxBackgroundColor">@color/surface</item>
     </style>
 </resources>

@@ -1,9 +1,15 @@
 {
- "note": "Mốc của thịt, cá, trứng dựa theo FoodSafety.gov; các món khác là số tạm của nhóm. 0 nghĩa là không có mốc riêng cho nơi cất đó.",
+ "note": "Số ngày theo thứ tự ngăn mát, ngăn đông, tủ khô; 0 là không có mốc. Nguồn từng món ở trường source, giải thích trong docs/nguon-du-lieu.md.",
  "foods": [
   {
    "id": "ga",
    "name": "Thịt gà",
+   "nameEn": "Chicken",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
@@ -29,6 +35,12 @@
   {
    "id": "heo",
    "name": "Thịt heo",
+   "nameEn": "Pork",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
@@ -58,6 +70,12 @@
   {
    "id": "heoxay",
    "name": "Thịt heo xay",
+   "nameEn": "Minced pork",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
@@ -76,12 +94,21 @@
     "thịt xay",
     "heo xay",
     "thịt lợn xay",
-    "thịt băm"
+    "thịt băm",
+    "ground pork",
+    "minced meat",
+    "ground meat"
    ]
   },
   {
    "id": "bo",
    "name": "Thịt bò",
+   "nameEn": "Beef",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
@@ -106,6 +133,12 @@
   {
    "id": "ca",
    "name": "Cá hồi",
+   "nameEn": "Salmon",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
@@ -127,12 +160,18 @@
   {
    "id": "tom",
    "name": "Tôm",
+   "nameEn": "Shrimp",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "g",
    "place": 0,
    "days": [
-    2,
-    90,
+    3,
+    180,
     0
    ],
    "icon": "tom",
@@ -144,18 +183,27 @@
     "tôm sú",
     "tôm thẻ",
     "tép",
-    "shrimp"
+    "shrimp",
+    "shrimps",
+    "prawn",
+    "prawns"
    ]
   },
   {
    "id": "xucxich",
    "name": "Xúc xích",
+   "nameEn": "Sausages",
+   "source": [
+    "foodsafety",
+    "foodsafety",
+    ""
+   ],
    "category": 0,
    "unit": "gói",
    "place": 0,
    "days": [
     7,
-    60,
+    30,
     0
    ],
    "icon": "xx",
@@ -166,12 +214,19 @@
    ],
    "aliases": [
     "lạp xưởng",
-    "sausage"
+    "sausage",
+    "sausages"
    ]
   },
   {
    "id": "trung",
    "name": "Trứng",
+   "nameEn": "Eggs",
+   "source": [
+    "foodsafety",
+    "",
+    ""
+   ],
    "category": 2,
    "unit": "quả",
    "place": 0,
@@ -197,6 +252,12 @@
   {
    "id": "sua",
    "name": "Sữa tươi",
+   "nameEn": "Fresh milk",
+   "source": [
+    "unl",
+    "",
+    ""
+   ],
    "category": 2,
    "unit": "ml",
    "place": 0,
@@ -212,18 +273,25 @@
    ],
    "aliases": [
     "sữa",
-    "milk"
+    "milk",
+    "fresh milk"
    ]
   },
   {
    "id": "suachua",
    "name": "Sữa chua",
+   "nameEn": "Yogurt",
+   "source": [
+    "unl",
+    "unl",
+    ""
+   ],
    "category": 2,
    "unit": "hộp",
    "place": 0,
    "days": [
-    14,
-    60,
+    10,
+    30,
     0
    ],
    "icon": "sc",
@@ -233,18 +301,25 @@
    ],
    "aliases": [
     "yaourt",
-    "yogurt"
+    "yogurt",
+    "yoghurt"
    ]
   },
   {
    "id": "phomai",
    "name": "Phô mai",
+   "nameEn": "Cheese",
+   "source": [
+    "unl",
+    "",
+    ""
+   ],
    "category": 2,
    "unit": "gói",
    "place": 0,
    "days": [
     21,
-    120,
+    0,
     0
    ],
    "icon": "pm",
@@ -260,6 +335,12 @@
   {
    "id": "raumuong",
    "name": "Rau muống",
+   "nameEn": "Water spinach",
+   "source": [
+    "estimate",
+    "",
+    ""
+   ],
    "category": 1,
    "unit": "bó",
    "place": 0,
@@ -278,6 +359,12 @@
   {
    "id": "caingot",
    "name": "Cải ngọt",
+   "nameEn": "Choy sum",
+   "source": [
+    "estimate",
+    "",
+    ""
+   ],
    "category": 1,
    "unit": "g",
    "place": 0,
@@ -294,12 +381,20 @@
     "rau cải",
     "cải xanh",
     "cải thìa",
-    "cải bẹ"
+    "cải bẹ",
+    "bok choy",
+    "mustard greens"
    ]
   },
   {
    "id": "xalach",
    "name": "Xà lách",
+   "nameEn": "Lettuce",
+   "source": [
+    "unl",
+    "",
+    ""
+   ],
    "category": 1,
    "unit": "cây",
    "place": 0,
@@ -319,12 +414,18 @@
   {
    "id": "bongcai",
    "name": "Bông cải xanh",
+   "nameEn": "Broccoli",
+   "source": [
+    "unl",
+    "unl",
+    ""
+   ],
    "category": 1,
    "unit": "cây",
    "place": 0,
    "days": [
-    5,
-    240,
+    4,
+    300,
     0
    ],
    "icon": "bc",
@@ -340,12 +441,18 @@
   {
    "id": "bapcai",
    "name": "Bắp cải",
+   "nameEn": "Cabbage",
+   "source": [
+    "unl",
+    "unl",
+    ""
+   ],
    "category": 1,
    "unit": "cây",
    "place": 0,
    "days": [
-    14,
-    0,
+    10,
+    300,
     0
    ],
    "icon": "bcx",
@@ -360,24 +467,37 @@
   {
    "id": "carot",
    "name": "Cà rốt",
+   "nameEn": "Carrots",
+   "source": [
+    "unl",
+    "unl",
+    ""
+   ],
    "category": 1,
    "unit": "củ",
    "place": 0,
    "days": [
     14,
-    240,
+    300,
     0
    ],
    "icon": "cr",
    "pack": 3,
    "tags": [],
    "aliases": [
-    "carrot"
+    "carrot",
+    "carrots"
    ]
   },
   {
    "id": "cachua",
    "name": "Cà chua",
+   "nameEn": "Tomatoes",
+   "source": [
+    "clemson",
+    "unl",
+    ""
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
@@ -390,36 +510,50 @@
    "pack": 5,
    "tags": [],
    "aliases": [
-    "tomato"
+    "tomato",
+    "tomatoes"
    ]
   },
   {
    "id": "khoaitay",
    "name": "Khoai tây",
+   "nameEn": "Potatoes",
+   "source": [
+    "foodkeeper",
+    "",
+    "unl"
+   ],
    "category": 1,
    "unit": "củ",
    "place": 2,
    "days": [
-    21,
+    7,
     0,
-    21
+    30
    ],
    "icon": "kt",
    "pack": 4,
    "tags": [],
    "aliases": [
     "khoai",
-    "potato"
+    "potato",
+    "potatoes"
    ]
   },
   {
    "id": "duachuot",
    "name": "Dưa leo",
+   "nameEn": "Cucumbers",
+   "source": [
+    "unl",
+    "",
+    ""
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
    "days": [
-    6,
+    5,
     0,
     0
    ],
@@ -428,17 +562,24 @@
    "tags": [],
    "aliases": [
     "dưa chuột",
-    "cucumber"
+    "cucumber",
+    "cucumbers"
    ]
   },
   {
    "id": "bixanh",
    "name": "Bí xanh",
+   "nameEn": "Winter melon",
+   "source": [
+    "estimate",
+    "",
+    ""
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
    "days": [
-    7,
+    5,
     0,
     0
    ],
@@ -453,12 +594,18 @@
   {
    "id": "nam",
    "name": "Nấm rơm",
+   "nameEn": "Straw mushrooms",
+   "source": [
+    "clemson",
+    "foodkeeper",
+    ""
+   ],
    "category": 1,
    "unit": "g",
    "place": 0,
    "days": [
     4,
-    120,
+    300,
     0
    ],
    "icon": "nam",
@@ -469,18 +616,25 @@
     "nấm kim châm",
     "nấm hương",
     "nấm đùi gà",
-    "mushroom"
+    "mushroom",
+    "mushrooms"
    ]
   },
   {
    "id": "otchuong",
    "name": "Ớt chuông",
+   "nameEn": "Bell peppers",
+   "source": [
+    "clemson",
+    "foodkeeper",
+    ""
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
    "days": [
-    8,
-    120,
+    7,
+    180,
     0
    ],
    "icon": "ot",
@@ -488,37 +642,51 @@
    "tags": [],
    "aliases": [
     "ớt đà lạt",
-    "bell pepper"
+    "bell pepper",
+    "bell peppers"
    ]
   },
   {
    "id": "hanhtay",
    "name": "Hành tây",
-   "category": 1,
-   "unit": "củ",
-   "place": 2,
-   "days": [
-    20,
-    90,
-    20
+   "nameEn": "Onions",
+   "source": [
+    "unl",
+    "unl",
+    "unl"
    ],
-   "icon": "ht",
-   "pack": 3,
-   "tags": [],
-   "aliases": [
-    "onion"
-   ]
-  },
-  {
-   "id": "toi",
-   "name": "Tỏi",
    "category": 1,
    "unit": "củ",
    "place": 2,
    "days": [
     60,
-    120,
-    60
+    300,
+    30
+   ],
+   "icon": "ht",
+   "pack": 3,
+   "tags": [],
+   "aliases": [
+    "onion",
+    "onions"
+   ]
+  },
+  {
+   "id": "toi",
+   "name": "Tỏi",
+   "nameEn": "Garlic",
+   "source": [
+    "foodkeeper",
+    "foodkeeper",
+    "foodkeeper"
+   ],
+   "category": 1,
+   "unit": "củ",
+   "place": 2,
+   "days": [
+    10,
+    30,
+    30
    ],
    "icon": "toi",
    "pack": 5,
@@ -530,66 +698,93 @@
   {
    "id": "chuoi",
    "name": "Chuối",
+   "nameEn": "Bananas",
+   "source": [
+    "unl",
+    "unl",
+    "estimate"
+   ],
    "category": 1,
    "unit": "quả",
    "place": 2,
    "days": [
-    5,
+    3,
     60,
-    5
+    4
    ],
    "icon": "ch",
    "pack": 6,
    "tags": [],
    "aliases": [
-    "banana"
+    "banana",
+    "bananas"
    ]
   },
   {
    "id": "tao",
    "name": "Táo",
+   "nameEn": "Apples",
+   "source": [
+    "unl",
+    "unl",
+    "unl"
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
    "days": [
     28,
-    0,
-    10
+    240,
+    21
    ],
    "icon": "tao",
    "pack": 4,
    "tags": [],
    "aliases": [
-    "apple"
+    "apple",
+    "apples"
    ]
   },
   {
    "id": "cam",
    "name": "Cam",
+   "nameEn": "Oranges",
+   "source": [
+    "unl",
+    "unl",
+    "unl"
+   ],
    "category": 1,
    "unit": "quả",
    "place": 0,
    "days": [
-    21,
-    0,
-    7
+    14,
+    120,
+    10
    ],
    "icon": "cam",
    "pack": 5,
    "tags": [],
    "aliases": [
-    "orange"
+    "orange",
+    "oranges"
    ]
   },
   {
    "id": "dauhu",
    "name": "Đậu hũ",
+   "nameEn": "Tofu",
+   "source": [
+    "foodkeeper",
+    "foodkeeper",
+    ""
+   ],
    "category": 4,
    "unit": "miếng",
    "place": 0,
    "days": [
     5,
-    60,
+    150,
     0
    ],
    "icon": "dh",
@@ -606,6 +801,12 @@
   {
    "id": "kimchi",
    "name": "Kimchi",
+   "nameEn": "Kimchi",
+   "source": [
+    "estimate",
+    "",
+    ""
+   ],
    "category": 4,
    "unit": "g",
    "place": 0,
@@ -627,13 +828,19 @@
   {
    "id": "gao",
    "name": "Gạo",
+   "nameEn": "Rice",
+   "source": [
+    "foodkeeper",
+    "estimate",
+    "foodkeeper"
+   ],
    "category": 3,
    "unit": "g",
    "place": 2,
    "days": [
     180,
-    180,
-    180
+    365,
+    365
    ],
    "icon": "gao",
    "pack": 2000,
@@ -647,6 +854,12 @@
   {
    "id": "mi",
    "name": "Mì gói",
+   "nameEn": "Instant noodles",
+   "source": [
+    "estimate",
+    "estimate",
+    "estimate"
+   ],
    "category": 3,
    "unit": "gói",
    "place": 2,
@@ -662,12 +875,19 @@
     "mì",
     "mì ăn liền",
     "mì tôm",
-    "noodle"
+    "noodle",
+    "noodles"
    ]
   },
   {
    "id": "bun",
    "name": "Bún tươi",
+   "nameEn": "Rice noodles",
+   "source": [
+    "estimate",
+    "",
+    "estimate"
+   ],
    "category": 4,
    "unit": "g",
    "place": 0,
@@ -688,6 +908,12 @@
   {
    "id": "yenmach",
    "name": "Yến mạch",
+   "nameEn": "Oats",
+   "source": [
+    "estimate",
+    "estimate",
+    "unl"
+   ],
    "category": 3,
    "unit": "g",
    "place": 2,
@@ -707,12 +933,18 @@
   {
    "id": "banhmi",
    "name": "Bánh mì",
+   "nameEn": "Bread",
+   "source": [
+    "unl",
+    "unl",
+    "unl"
+   ],
    "category": 4,
    "unit": "gói",
    "place": 2,
    "days": [
     7,
-    60,
+    90,
     3
    ],
    "icon": "bm",

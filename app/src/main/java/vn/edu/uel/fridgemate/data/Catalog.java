@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.model.Store;
@@ -48,7 +49,7 @@ public final class Catalog {
     private final List<Alias> aliases = new ArrayList<>();
     private String pricesUpdated;
     private double centerLat, centerLng;
-    private String centerName;
+    private String centerName, centerNameEn;
 
     public static synchronized Catalog get(Context context) {
         if (instance == null) {
@@ -65,6 +66,30 @@ public final class Catalog {
         readFoods(new JSONObject(read(assets, "foods.json")));
         readRecipes(new JSONArray(read(assets, "recipes.json")));
         readStores(new JSONObject(read(assets, "stores.json")));
+        useLanguage();
+    }
+
+    /** Đổi tên món, tên công thức và cách làm sang ngôn ngữ đang chọn. */
+    public void useLanguage() {
+        boolean en = Words.english();
+        for (Food f : foods.values()) f.name = en ? f.nameEn : f.nameVi;
+        for (Recipe r : recipes.values()) {
+            r.name = en ? r.nameEn : r.nameVi;
+            r.steps = en ? r.stepsEn : r.stepsVi;
+        }
+    }
+
+    /** Tên đã lưu có đúng là tên chuẩn của món đó không, xét cả hai ngôn ngữ. */
+    public boolean isStandardName(String foodId, String name) {
+        Food f = food(foodId);
+        if (f == null) return false;
+        String typed = Text.plain(name);
+        return typed.equals(Text.plain(f.nameVi)) || typed.equals(Text.plain(f.nameEn));
+    }
+
+    /** Tên để hiển thị: tên chuẩn thì theo ngôn ngữ đang chọn, tên người dùng tự đặt thì giữ nguyên. */
+    public String label(String foodId, String name) {
+        return isStandardName(foodId, name) ? food(foodId).name : name;
     }
 
     public Collection<Food> foods() {
@@ -100,7 +125,7 @@ public final class Catalog {
     }
 
     public String centerName() {
-        return centerName;
+        return Words.english() ? centerNameEn : centerName;
     }
 
     /**
@@ -137,7 +162,9 @@ public final class Catalog {
             JSONObject j = a.getJSONObject(i);
             Food f = new Food();
             f.id = j.getString("id");
-            f.name = j.getString("name");
+            f.nameVi = j.getString("name");
+            f.nameEn = j.getString("nameEn");
+            f.sources = strings(j.getJSONArray("source")).toArray(new String[0]);
             f.category = j.getInt("category");
             f.unit = j.getString("unit");
             f.place = j.getInt("place");
@@ -152,7 +179,8 @@ public final class Catalog {
             g.food = f;
             g.icon = f.icon;
             g.category = f.category;
-            addAlias(f.name, g);
+            addAlias(f.nameVi, g);
+            addAlias(f.nameEn, g);
             for (String s : f.aliases) addAlias(s, g);
         }
         JSONArray icons = root.getJSONArray("iconAliases");
@@ -177,7 +205,8 @@ public final class Catalog {
             JSONObject j = a.getJSONObject(i);
             Recipe r = new Recipe();
             r.id = j.getString("id");
-            r.name = j.getString("name");
+            r.nameVi = j.getString("name");
+            r.nameEn = j.getString("nameEn");
             r.meals = j.getString("meals");
             r.minutes = j.getInt("minutes");
             r.kind = j.getString("kind");
@@ -186,7 +215,8 @@ public final class Catalog {
             r.spicy = j.getBoolean("spicy");
             r.fishSauce = j.getBoolean("fishSauce");
             r.tool = j.getString("tool");
-            r.steps = strings(j.getJSONArray("steps"));
+            r.stepsVi = strings(j.getJSONArray("steps"));
+            r.stepsEn = strings(j.getJSONArray("stepsEn"));
             r.parts = new ArrayList<>();
             JSONArray parts = j.getJSONArray("ingredients");
             for (int k = 0; k < parts.length(); k++) {
@@ -205,6 +235,7 @@ public final class Catalog {
         pricesUpdated = root.getString("updated");
         JSONObject center = root.getJSONObject("center");
         centerName = center.getString("name");
+        centerNameEn = center.getString("nameEn");
         centerLat = center.getDouble("lat");
         centerLng = center.getDouble("lng");
         JSONArray a = root.getJSONArray("stores");

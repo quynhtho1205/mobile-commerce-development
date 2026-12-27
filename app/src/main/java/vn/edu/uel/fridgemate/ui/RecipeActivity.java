@@ -21,6 +21,7 @@ import vn.edu.uel.fridgemate.databinding.ActivityRecipeBinding;
 import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.PendingCook;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.notify.Notifier;
@@ -38,7 +39,7 @@ public class RecipeActivity extends BaseActivity {
 
     private final ActivityResultLauncher<String> askNotify = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), granted -> {
-                if (!granted) message("Không có thông báo cũng được, trang Hôm nay sẽ hỏi bạn đã nấu chưa.");
+                if (!granted) message(Words.get(R.string.no_notify_ok));
             });
 
     static void open(Context c, String recipeId) {
@@ -58,8 +59,9 @@ public class RecipeActivity extends BaseActivity {
         people = state != null ? state.getInt(PEOPLE) : isCooking() ? kitchen.pending().people : kitchen.request.people;
         view.needs.setAdapter(needs);
         view.name.setText(recipe.name);
-        view.meta.setText(recipe.minutes + " phút, " + Text.lower(recipe.kind) + ", món " + recipe.cuisine
-                + (recipe.spicy ? ", cay" : "") + (recipe.tool.isEmpty() ? "" : ", cần " + Text.lower(recipe.tool)));
+        view.meta.setText(Words.get(R.string.recipe_meta, recipe.minutes, Text.lower(recipe.kindName()), recipe.cuisineName())
+                + (recipe.spicy ? ", " + Words.get(R.string.spicy) : "")
+                + (recipe.tool.isEmpty() ? "" : ", " + Words.get(R.string.needs_tool, Text.lower(recipe.toolName()))));
         for (int i = 0; i < recipe.steps.size(); i++) {
             TextView t = new TextView(this, null, 0, R.style.Body);
             t.setText((i + 1) + ". " + recipe.steps.get(i));
@@ -99,24 +101,24 @@ public class RecipeActivity extends BaseActivity {
         for (RecipeEngine.Need n : kitchen.needs(recipe, people)) {
             if (n.lacking > 0) missing++;
             RowItem row = RowItem.of(n.food.name).icon(n.food.icon, n.have == RecipeEngine.Have.NONE)
-                    .subtitle("Cần " + Text.amount(n.qty, n.unit));
-            if (n.have == RecipeEngine.Have.ENOUGH) row.tag(n.soon ? "Đủ, dùng sớm" : "Đủ", n.soon ? Shelf.Status.SOON : Shelf.Status.FRESH);
-            if (n.have == RecipeEngine.Have.PARTLY) row.tag("Thiếu " + Text.amount(n.lacking, n.unit), Shelf.Status.CHECK);
-            if (n.have == RecipeEngine.Have.NONE) row.tag("Chưa có", R.color.muted, R.color.line);
-            if (n.have == RecipeEngine.Have.UNSURE) row.tag("Xem còn đủ không", Shelf.Status.CHECK);
-            if (n.have == RecipeEngine.Have.CHECK) row.tag("Cần kiểm tra", Shelf.Status.CHECK);
+                    .subtitle(Words.get(R.string.need_amount, Text.amount(n.qty, n.unit)));
+            if (n.have == RecipeEngine.Have.ENOUGH) row.tag(n.soon ? Words.get(R.string.enough_soon) : Words.get(R.string.enough), n.soon ? Shelf.Status.SOON : Shelf.Status.FRESH);
+            if (n.have == RecipeEngine.Have.PARTLY) row.tag(Words.get(R.string.lacking, Text.amount(n.lacking, n.unit)), Shelf.Status.CHECK);
+            if (n.have == RecipeEngine.Have.NONE) row.tag(Words.get(R.string.not_in_stock), R.color.muted, R.color.line);
+            if (n.have == RecipeEngine.Have.UNSURE) row.tag(Words.get(R.string.is_it_enough), Shelf.Status.CHECK);
+            if (n.have == RecipeEngine.Have.CHECK) row.tag(Words.get(R.string.status_check), Shelf.Status.CHECK);
             if (kitchen.group(n.food.id) != null) row.click(() -> ItemActivity.open(this, n.food.id));
             rows.add(row);
         }
         needs.submit(rows);
-        view.people.setText(people + " người");
+        view.people.setText(Words.count(R.plurals.people, people));
         view.less.setEnabled(!cooking && people > 1);
         view.plus.setEnabled(!cooking && people < MAX_PEOPLE);
-        Ui.text(view.reason, fits ? null : "Món này không hợp khẩu vị hoặc dụng cụ bạn đã khai.");
+        Ui.text(view.reason, fits ? null : Words.get(R.string.does_not_fit));
         view.reason.setTextColor(getColor(R.color.soon));
         Ui.show(view.missing, missing > 0);
-        view.missing.setText("Thêm " + missing + " món thiếu vào Đi chợ");
-        view.cook.setText(cooking ? "Nấu xong, cập nhật kho" : "Nấu món này");
+        view.missing.setText(Words.count(R.plurals.add_missing, missing));
+        view.cook.setText(cooking ? Words.get(R.string.cook_finished) : Words.get(R.string.recipe_cook));
     }
 
     private void addMissing() {
@@ -126,7 +128,7 @@ public class RecipeActivity extends BaseActivity {
             kitchen.addBuy(n.food.name, n.lacking, n.unit);
             count++;
         }
-        message("Đã thêm " + count + " món vào danh sách mua", "Mở",
+        message(Words.count(R.plurals.added_missing, count), Words.get(R.string.open),
                 () -> startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_shop)
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
     }
@@ -142,10 +144,10 @@ public class RecipeActivity extends BaseActivity {
             return;
         }
         String before = kitchen.catalog.recipe(kitchen.pending().recipeId).name;
-        new MaterialAlertDialogBuilder(this).setTitle("Bạn đã nấu " + before + " chưa?")
-                .setMessage("Món đó chưa được trừ kho.")
-                .setPositiveButton("Đã nấu", (d, i) -> startActivity(new Intent(this, CookedActivity.class)))
-                .setNegativeButton("Chưa nấu, đổi món", (d, i) -> startCooking()).show();
+        new MaterialAlertDialogBuilder(this).setTitle(Words.get(R.string.ask_cooked, before))
+                .setMessage(Words.get(R.string.not_deducted))
+                .setPositiveButton(Words.get(R.string.cook_answer_done), (d, i) -> startActivity(new Intent(this, CookedActivity.class)))
+                .setNegativeButton(Words.get(R.string.switch_dish), (d, i) -> startCooking()).show();
     }
 
     private void startCooking() {
@@ -154,6 +156,6 @@ public class RecipeActivity extends BaseActivity {
         if (!Notifier.allowed(this) && Build.VERSION.SDK_INT >= 33) {
             askNotify.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
-        message("Kho chưa bị trừ. Nấu xong bạn bấm nút bên dưới, hoặc app sẽ hỏi lại sau bữa ăn.");
+        message(Words.get(R.string.cook_started));
     }
 }

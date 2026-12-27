@@ -18,6 +18,7 @@ import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 
@@ -60,16 +61,17 @@ public class ItemActivity extends BaseActivity {
         view.icon.setImageAlpha(group.isLow() ? 110 : 255);
         view.name.setText(group.name);
         view.amount.setText(Text.capital(Shelf.totalAmount(group.lots)));
-        Ui.tag(view.tag, group.status.label, Ui.color(group.status), Ui.background(group.status));
+        Ui.tag(view.tag, group.status.label(), Ui.color(group.status), Ui.background(group.status));
         view.advice.setText(advice(today));
+        Ui.text(view.storage, storage());
         Ui.show(view.cook, group.foodId != null && group.status != Shelf.Status.CHECK);
-        view.lotsTitle.setText(group.lots.size() == 1 ? "Lần mua" : group.lots.size() + " lần mua, phần cũ dùng trước");
+        view.lotsTitle.setText(Words.count(R.plurals.lots_title, group.lots.size()));
         List<RowItem> rows = new ArrayList<>();
         for (FoodLot l : group.lots) {
-            String dates = (l.bought == null ? "Chưa rõ ngày mua" : "Mua " + Dates.day(l.bought))
-                    + (l.expires == null ? "" : ", hạn " + Dates.day(l.expires) + " (" + Shelf.sourceName(l) + ")")
-                    + (l.opened == null ? "" : ", mở " + Dates.day(l.opened));
-            rows.add(RowItem.of(Text.capital(Shelf.totalAmount(List.of(l))) + ", " + Text.lower(Food.PLACES[l.place]))
+            String dates = (l.bought == null ? Words.get(R.string.no_purchase_date) : Words.get(R.string.bought_on, Dates.day(l.bought)))
+                    + (l.expires == null ? "" : ", " + Words.get(R.string.expires_on, Dates.day(l.expires), Shelf.sourceName(l)))
+                    + (l.opened == null ? "" : ", " + Words.get(R.string.opened_on, Dates.day(l.opened)));
+            rows.add(RowItem.of(Text.capital(Shelf.totalAmount(List.of(l))) + ", " + Text.lower(Words.list(R.array.places)[l.place]))
                     .subtitle(dates).tag(kitchen.shelf.timeLeft(l, today), kitchen.shelf.status(l, today))
                     .click(() -> edit(l)));
         }
@@ -79,15 +81,38 @@ public class ItemActivity extends BaseActivity {
     private String advice(long today) {
         FoodLot worst = group.worst;
         if (group.status == Shelf.Status.CHECK) {
-            String why = worst.expires == null ? "Chưa rõ mua từ khi nào."
-                    : "Đã qua hạn " + Shelf.sourceName(worst) + " " + (today - worst.expires) + " ngày.";
-            return why + " Hãy xem màu, mùi và bao bì trước khi dùng, nghi ngờ thì bỏ. App không biết chắc món còn dùng được không.";
+            String why = worst.expires == null ? Words.get(R.string.advice_unknown)
+                    : Words.count(R.plurals.advice_over, (int) (today - worst.expires), Shelf.sourceName(worst));
+            return why + " " + Words.get(R.string.advice_check);
         }
-        if (worst.expires == null) return "Đồ để được lâu. Thêm hạn trên bao bì nếu bạn muốn được nhắc.";
+        if (worst.expires == null) return Words.get(R.string.advice_long);
         String source = Shelf.sourceName(worst);
         return group.status == Shelf.Status.SOON
-                ? "Nên nấu sớm, hạn " + source + " là " + Dates.day(worst.expires) + "."
-                : "Chưa cần gấp, hạn " + source + " là " + Dates.day(worst.expires) + ".";
+                ? Words.get(R.string.advice_soon, source, Dates.day(worst.expires))
+                : Words.get(R.string.advice_fresh, source, Dates.day(worst.expires));
+    }
+
+    /** Số ngày bảo quản thông thường và nguồn của số đó. Trống với món app chưa biết. */
+    private String storage() {
+        Food f = kitchen.catalog.food(group.foodId);
+        int place = group.worst.place;
+        if (f == null || f.days[place] == 0) return null;
+        String days = Words.count(R.plurals.days, f.days[place]);
+        String where = Text.lower(Words.list(R.array.places)[place]);
+        int source = sourceName(f.sources[place]);
+        return source == 0 ? Words.get(R.string.storage_line_estimate, days, where)
+                : Words.get(R.string.storage_line, days, where, Words.get(source));
+    }
+
+    /** 0 khi số ngày là nhóm tự ước chừng. */
+    private static int sourceName(String source) {
+        switch (source) {
+            case "foodsafety": return R.string.source_foodsafety;
+            case "unl": return R.string.source_unl;
+            case "clemson": return R.string.source_clemson;
+            case "foodkeeper": return R.string.source_foodkeeper;
+            default: return 0;
+        }
     }
 
     private void edit(FoodLot old) {
@@ -110,15 +135,15 @@ public class ItemActivity extends BaseActivity {
 
     private void stillPlenty() {
         setLevel(null);
-        message("Đã ghi còn nhiều");
+        message(Words.get(R.string.noted_much));
     }
 
     private void runningLow() {
         setLevel(FoodLot.LOW);
         String name = group.name;
-        message("Đã ghi còn ít", "Thêm vào đồ cần mua", () -> {
+        message(Words.get(R.string.noted_low), Words.get(R.string.add_to_list), () -> {
             kitchen.addBuy(name, null, null);
-            message("Đã thêm " + name + " vào Đi chợ");
+            message(Words.get(R.string.added_to_shop, name));
         });
     }
 
@@ -134,11 +159,11 @@ public class ItemActivity extends BaseActivity {
         List<FoodLot> removed = new ArrayList<>(group.lots);
         String name = group.name;
         kitchen.removeLots(removed);
-        new MaterialAlertDialogBuilder(this).setTitle("Đã bỏ " + name + " khỏi tủ")
-                .setMessage("Thêm vào danh sách mua để mua lại không?")
-                .setPositiveButton("Thêm", (d, i) -> kitchen.addBuy(name, null, null))
-                .setNegativeButton("Không", null)
-                .setNeutralButton("Hoàn tác", (d, i) -> kitchen.saveLots(removed))
+        new MaterialAlertDialogBuilder(this).setTitle(Words.get(R.string.removed_from_kitchen, name))
+                .setMessage(Words.get(R.string.buy_again))
+                .setPositiveButton(Words.get(R.string.action_add), (d, i) -> kitchen.addBuy(name, null, null))
+                .setNegativeButton(Words.get(R.string.no), null)
+                .setNeutralButton(Words.get(R.string.undo), (d, i) -> kitchen.saveLots(removed))
                 .setOnDismissListener(d -> {
                     asking = false;
                     render();

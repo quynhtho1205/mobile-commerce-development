@@ -13,6 +13,7 @@ import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.databinding.ActivityMainBinding;
+import vn.edu.uel.fridgemate.logic.Words;
 
 /** Màn hình chính chứa năm tab. */
 public class MainActivity extends BaseActivity {
@@ -73,7 +74,7 @@ public class MainActivity extends BaseActivity {
         view.nav.setSelectedItemId(tab);
     }
 
-    void openPantry(String filter) {
+    void openPantry(int filter) {
         openTab(R.id.tab_pantry);
         getSupportFragmentManager().executePendingTransactions();
         Fragment f = getSupportFragmentManager().findFragmentByTag(String.valueOf(R.id.tab_pantry));
@@ -102,8 +103,8 @@ public class MainActivity extends BaseActivity {
     }
 
     private void chooseHowToAdd() {
-        String[] ways = {"Chụp tủ lạnh", "Quét hóa đơn", "Nhập tay một món"};
-        new MaterialAlertDialogBuilder(this).setTitle("Thêm món vào tủ")
+        String[] ways = Words.list(R.array.add_ways);
+        new MaterialAlertDialogBuilder(this).setTitle(Words.get(R.string.add_title))
                 .setItems(ways, (d, i) -> {
                     if (i == 2) addByHand();
                     else scan(i == 1);

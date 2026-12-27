@@ -17,6 +17,7 @@ import vn.edu.uel.fridgemate.databinding.ActivityReviewBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
@@ -42,17 +43,17 @@ public class ReviewActivity extends BaseActivity {
             return;
         }
         boolean fridge = draft.source == Draft.Source.FRIDGE;
-        view.title.setText(draft.source == Draft.Source.MANUAL ? "Thêm món" : "Xem lại trước khi cất");
+        view.title.setText(draft.source == Draft.Source.MANUAL ? Words.get(R.string.main_add) : Words.get(R.string.review_before));
         view.list.setAdapter(list);
         Ui.show(view.sampleNote, draft.sample);
         Ui.show(view.whenBox, fridge);
-        view.add.setText(draft.source == Draft.Source.MANUAL ? "Thêm món nữa" : "Thêm món còn sót");
+        view.add.setText(draft.source == Draft.Source.MANUAL ? Words.get(R.string.add_another) : Words.get(R.string.review_add));
         view.add.setOnClickListener(v -> addLot());
         view.save.setOnClickListener(v -> save());
         if (fridge) {
-            when("Hôm nay", 0);
-            when("Khoảng 3 ngày trước", 3);
-            Ui.chip(view.when, "Không nhớ", draft.boughtUnknown, on -> {
+            when(Words.get(R.string.today), 0);
+            when(Words.get(R.string.three_days_ago), 3);
+            Ui.chip(view.when, Words.get(R.string.cannot_remember), draft.boughtUnknown, on -> {
                 if (on) boughtAll(null);
             });
         }
@@ -108,12 +109,12 @@ public class ReviewActivity extends BaseActivity {
         for (FoodLot l : draft.lots) {
             missingQty |= l.qty == null;
             Shelf.Group same = kitchen.group(kitchen.shelf.key(l));
-            RowItem row = RowItem.of(l.name).icon(kitchen.catalog.iconFor(l.name, l.category), false)
-                    .subtitle(Text.capital(Text.amount(l.qty, l.unit)) + ", " + Text.lower(Food.PLACES[l.place])
-                            + (l.expires == null ? "" : "\nHạn " + Dates.day(l.expires) + " (" + Shelf.sourceName(l) + ")"))
+            RowItem row = RowItem.of(kitchen.catalog.label(l.foodId, l.name)).icon(kitchen.catalog.iconFor(l.name, l.category), false)
+                    .subtitle(Text.capital(Text.amount(l.qty, l.unit)) + ", " + Text.lower(Words.list(R.array.places)[l.place])
+                            + (l.expires == null ? "" : "\n" + Text.capital(Words.get(R.string.expires_on, Dates.day(l.expires), Shelf.sourceName(l)))))
                     .click(() -> edit(l));
             if (same != null) {
-                row.note("Trong tủ đang có " + Shelf.totalAmount(same.lots) + ". Món này được ghi thành lần mua riêng.");
+                row.note(Words.get(R.string.already_have, Shelf.totalAmount(same.lots)));
             }
             if (!unanswered || datesEdited.contains(l.id)) {
                 row.tag(kitchen.shelf.timeLeft(l, Dates.today()), kitchen.shelf.status(l, Dates.today()));
@@ -121,10 +122,11 @@ public class ReviewActivity extends BaseActivity {
             rows.add(row);
         }
         list.submit(rows);
-        Ui.text(view.note, draft.lots.isEmpty() ? "Chưa có món nào để cất."
-                : missingQty ? "Bấm vào từng món để thêm số lượng nếu bạn biết. Để trống vẫn lưu được." : "Bấm vào món để sửa.");
+        Ui.text(view.note, draft.lots.isEmpty() ? Words.get(R.string.nothing_to_save)
+                : missingQty ? Words.get(R.string.tap_to_add_qty) : Words.get(R.string.tap_to_edit));
         view.save.setEnabled(!draft.lots.isEmpty());
-        view.save.setText(draft.lots.isEmpty() ? "Lưu vào tủ" : "Lưu " + draft.lots.size() + " món vào tủ");
+        view.save.setText(draft.lots.isEmpty() ? Words.get(R.string.review_save)
+                : Words.count(R.plurals.save_items, draft.lots.size()));
     }
 
     private boolean isUnanswered() {
@@ -133,7 +135,7 @@ public class ReviewActivity extends BaseActivity {
 
     private void save() {
         if (isUnanswered()) {
-            message("Chọn các món này mua khi nào, không nhớ cũng được");
+            message(Words.get(R.string.choose_when));
             view.whenBox.getParent().requestChildFocus(view.whenBox, view.whenBox);
             return;
         }
@@ -152,7 +154,7 @@ public class ReviewActivity extends BaseActivity {
         int count = draft.lots.size();
         kitchen.draft = null;
         startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_pantry)
-                .putExtra(MainActivity.EXTRA_MESSAGE, "Đã cất " + count + " món vào tủ")
+                .putExtra(MainActivity.EXTRA_MESSAGE, Words.count(R.plurals.saved_items, count))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         finish();
     }

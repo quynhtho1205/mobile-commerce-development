@@ -32,7 +32,6 @@
             android:id="@+id/unit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="none"
-            android:maxLines="1" />
+            android:inputType="none" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

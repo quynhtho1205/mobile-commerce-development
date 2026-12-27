@@ -47,7 +47,7 @@
             app:singleSelection="true"
             app:selectionRequired="true"
             app:chipSpacingVertical="0dp" />
-        <LinearLayout
+        <vn.edu.uel.fridgemate.ui.AdaptiveRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -64,8 +64,7 @@
                     android:id="@+id/minutes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:maxLines="1" />
+                    android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/FieldMenu"
@@ -77,10 +76,9 @@
                     android:id="@+id/people"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:maxLines="1" />
+                    android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
+        </vn.edu.uel.fridgemate.ui.AdaptiveRow>
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Field"
             android:layout_width="match_parent"
@@ -103,6 +101,7 @@
             android:text="@string/cook_more" />
         <TextView
             android:id="@+id/count"
+            android:accessibilityLiveRegion="polite"
             style="@style/Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

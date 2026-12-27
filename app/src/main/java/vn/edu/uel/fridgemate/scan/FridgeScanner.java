@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.concurrent.Executor;
 
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 
 /**
  * Nhờ Gemini nhận ra thực phẩm trong ảnh, gọi qua Firebase AI Logic nên app không chứa khóa API.
@@ -37,8 +38,8 @@ public final class FridgeScanner {
     private static final String MODEL = "gemini-4-hydrogen";
 
     private static final String PROMPT = "Đây là ảnh chụp bên trong tủ lạnh hoặc tủ bếp của một gia đình Việt Nam. "
-            + "Liệt kê các loại thực phẩm bạn nhìn thấy rõ. Dùng tên tiếng Việt ngắn gọn, thông dụng, "
-            + "ví dụ \"Thịt gà\", \"Rau muống\", \"Trứng\". Mỗi loại chỉ ghi một lần. "
+            + "Liệt kê các loại thực phẩm bạn nhìn thấy rõ. Dùng tên %s ngắn gọn, thông dụng, "
+            + "ví dụ %s. Mỗi loại chỉ ghi một lần. "
             + "Bỏ qua món không chắc, không đoán số lượng, không ghi thương hiệu. "
             + "Chỉ trả về một mảng JSON các chuỗi, không thêm chữ nào khác. Không thấy thực phẩm thì trả về [].";
 
@@ -49,7 +50,7 @@ public final class FridgeScanner {
                 FirebaseAI.getInstance(GenerativeBackend.googleAI()).generativeModel(MODEL));
         Content.Builder content = new Content.Builder();
         for (Bitmap b : photos) content.addImage(b);
-        ListenableFuture<GenerateContentResponse> reply = model.generateContent(content.addText(PROMPT).build());
+        ListenableFuture<GenerateContentResponse> reply = model.generateContent(content.addText(prompt()).build());
         Futures.addCallback(reply, new FutureCallback<GenerateContentResponse>() {
             @Override
             public void onSuccess(GenerateContentResponse result) {
@@ -66,6 +67,12 @@ public final class FridgeScanner {
             }
         }, executor);
         return reply;
+    }
+
+    /** Hỏi tên theo ngôn ngữ đang chọn để danh sách trả về đọc được ngay. */
+    private static String prompt() {
+        return Words.english() ? String.format(PROMPT, "tiếng Anh", "\"Chicken\", \"Water spinach\", \"Eggs\"")
+                : String.format(PROMPT, "tiếng Việt", "\"Thịt gà\", \"Rau muống\", \"Trứng\"");
     }
 
     /** Đọc mảng JSON trong câu trả lời, chấp nhận cả khi mô hình bọc thêm chữ hoặc dấu ```. */

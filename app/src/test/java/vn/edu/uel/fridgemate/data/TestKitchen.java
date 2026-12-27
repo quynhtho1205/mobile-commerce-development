@@ -11,6 +11,8 @@ import org.robolectric.Shadows;
 
 import java.lang.reflect.Field;
 
+import vn.edu.uel.fridgemate.logic.Words;
+
 /** Tạo bếp trống cho mỗi test, vì Kitchen là một đối tượng dùng chung toàn app. */
 public final class TestKitchen {
     private TestKitchen() { }
@@ -18,6 +20,9 @@ public final class TestKitchen {
     public static Kitchen fresh() {
         Context c = ApplicationProvider.getApplicationContext();
         c.deleteDatabase("fridgemate.db");
+        AppPrefs.setLanguage(c, AppPrefs.VIETNAMESE);
+        Words.use(c);
+        Catalog.get(c).useLanguage();
         Account.setGuest(c, true);
         return reopen();
     }

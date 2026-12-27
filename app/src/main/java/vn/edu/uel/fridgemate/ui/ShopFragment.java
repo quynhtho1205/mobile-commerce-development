@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.databinding.DialogAmountBinding;
 import vn.edu.uel.fridgemate.databinding.FragmentShopBinding;
@@ -38,6 +39,7 @@ import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.PriceBook;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
@@ -58,7 +60,7 @@ public class ShopFragment extends BaseFragment {
     private final ActivityResultLauncher<String> askLocation = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), granted -> {
                 if (granted) locate();
-                else useDefaultPlace("Bạn chưa cho phép vị trí");
+                else useDefaultPlace(Words.get(R.string.location_denied));
             });
 
     @Override
@@ -75,11 +77,10 @@ public class ShopFragment extends BaseFragment {
         view.orders.setOnClickListener(v -> startActivity(new Intent(requireContext(), OrdersActivity.class)));
         view.bought.setOnClickListener(v -> storeBought());
         view.findStores.setOnClickListener(v -> openStores());
-        Ui.chip(view.sort, "Rẻ nhất", !nearest, on -> sortBy(!on));
-        Ui.chip(view.sort, "Gần nhất", nearest, this::sortBy);
-        view.priceNote.setText("Cửa hàng, vị trí và giá đều là giá mẫu, đặt ngày "
-                + Dates.full(LocalDate.parse(kitchen.catalog.pricesUpdated()).toEpochDay())
-                + ", không phải giá thật của nơi bán nào.");
+        Ui.chip(view.sort, Words.get(R.string.cheapest), !nearest, on -> sortBy(!on));
+        Ui.chip(view.sort, Words.get(R.string.nearest), nearest, this::sortBy);
+        view.priceNote.setText(Words.get(R.string.price_note, 
+                Dates.full(LocalDate.parse(kitchen.catalog.pricesUpdated()).toEpochDay())));
         return view.getRoot();
     }
 
@@ -99,7 +100,7 @@ public class ShopFragment extends BaseFragment {
     private void addTyped() {
         String name = String.valueOf(view.newItem.getText()).trim();
         if (name.isEmpty()) {
-            host().message("Gõ tên món cần mua trước");
+            host().message(Words.get(R.string.type_item_first));
             return;
         }
         Shelf.Group have = inStock(name);
@@ -107,10 +108,10 @@ public class ShopFragment extends BaseFragment {
             add(name);
             return;
         }
-        new MaterialAlertDialogBuilder(requireContext()).setTitle("Trong tủ vẫn còn " + Text.lower(have.name))
-                .setMessage("Đang có " + Shelf.totalAmount(have.lots) + ". Bạn vẫn muốn mua thêm?")
-                .setPositiveButton("Vẫn thêm", (d, i) -> add(name))
-                .setNegativeButton("Thôi", (d, i) -> view.newItem.setText("", false)).show();
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.still_have, Text.lower(have.name)))
+                .setMessage(Words.get(R.string.still_have_text, Shelf.totalAmount(have.lots)))
+                .setPositiveButton(Words.get(R.string.add_anyway), (d, i) -> add(name))
+                .setNegativeButton(Words.get(R.string.never_mind), (d, i) -> view.newItem.setText("", false)).show();
     }
 
     /** Món còn trong tủ, bỏ qua phần sắp hết hoặc cần kiểm tra. */
@@ -126,7 +127,7 @@ public class ShopFragment extends BaseFragment {
     private void add(String name) {
         boolean added = kitchen.addBuy(name, null, null);
         view.newItem.setText("", false);
-        if (!added) host().message(Text.capital(name) + " đã có trong danh sách");
+        if (!added) host().message(Words.get(R.string.already_listed, Text.capital(name)));
     }
 
     /** Món đã tick sang bước xem lại rồi mới vào kho. */
@@ -152,7 +153,7 @@ public class ShopFragment extends BaseFragment {
         list.submit(buys);
         Ui.show(view.empty, buys.isEmpty());
         Ui.show(view.bought, done > 0);
-        view.bought.setText("Cất " + done + " món đã mua vào tủ");
+        view.bought.setText(Words.count(R.plurals.store_bought, done));
         Ui.show(view.storesBox, done < buys.size());
         renderStores();
     }
@@ -167,12 +168,12 @@ public class ShopFragment extends BaseFragment {
         List<RowItem> rows = new ArrayList<>();
         for (PriceBook.Quote q : new PriceBook(kitchen.catalog).compare(items, lat(), lng(), nearest)) {
             rows.add(RowItem.of(q.store.name)
-                    .subtitle(Text.number(Math.round(q.km * 10) / 10.0) + " km, có " + q.available + "/" + items.size() + " món"
-                            + (q.store.delivers ? "\nGiao tận nơi, phí " + Text.money(q.store.fee) : "\nMua tại chỗ"))
+                    .subtitle(Words.get(R.string.store_summary, Text.number(Math.round(q.km * 10) / 10.0), q.available, items.size())
+                            + "\n" + (q.store.delivers ? Words.get(R.string.delivers, Text.money(q.store.fee)) : Words.get(R.string.pickup_only)))
                     .tag(Text.money(q.sum), Shelf.Status.FRESH)
                     .click(() -> StoreActivity.open(requireContext(), q.store.id, lat(), lng())));
         }
-        if (rows.isEmpty()) rows.add(RowItem.of("Chưa có giá mẫu cho các món này"));
+        if (rows.isEmpty()) rows.add(RowItem.of(Words.get(R.string.no_prices)));
         stores.submit(rows);
     }
 
@@ -203,10 +204,10 @@ public class ShopFragment extends BaseFragment {
                 ? LocationManager.FUSED_PROVIDER
                 : m.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
         if (provider == null) {
-            useDefaultPlace("Điện thoại đang tắt vị trí");
+            useDefaultPlace(Words.get(R.string.location_off));
             return;
         }
-        useDefaultPlace("Đang tìm vị trí của bạn");
+        useDefaultPlace(Words.get(R.string.locating));
         locating = new CancellationSignal();
         LocationManagerCompat.getCurrentLocation(m, provider, locating,
                 ContextCompat.getMainExecutor(requireContext()), this::onLocation);
@@ -215,40 +216,44 @@ public class ShopFragment extends BaseFragment {
     private void onLocation(@Nullable Location found) {
         if (view == null) return;
         if (found == null) {
-            useDefaultPlace("Chưa lấy được vị trí");
+            useDefaultPlace(Words.get(R.string.location_failed));
             return;
         }
         double km = PriceBook.distanceKm(found.getLatitude(), found.getLongitude(),
                 kitchen.catalog.centerLat(), kitchen.catalog.centerLng());
         if (km > MAX_KM) {
-            useDefaultPlace("Bạn đang ở xa các cửa hàng mẫu");
+            useDefaultPlace(Words.get(R.string.location_far));
             return;
         }
         location = found;
-        locationNote = "Khoảng cách tính từ vị trí gần đúng của bạn.";
+        locationNote = Words.get(R.string.location_used);
         renderStores();
     }
 
     private void useDefaultPlace(String why) {
         storesOpen = true;
         location = null;
-        locationNote = why + ", khoảng cách tạm tính từ " + kitchen.catalog.centerName() + ".";
+        locationNote = Words.get(R.string.location_default, why, kitchen.catalog.centerName());
         renderStores();
+    }
+
+    private String label(BuyItem b) {
+        return kitchen.catalog.label(b.foodId, b.name);
     }
 
     private void editAmount(BuyItem b) {
         DialogAmountBinding v = DialogAmountBinding.inflate(getLayoutInflater());
         String[] unit = {b.unit};
         v.qty.setText(b.qty == null ? "" : Text.number(b.qty));
-        Ui.menu(v.unit, Food.UNITS, Ui.indexOf(Food.UNITS, b.unit), i -> unit[0] = Food.UNITS[i]);
-        new MaterialAlertDialogBuilder(requireContext()).setTitle("Mua bao nhiêu " + Text.lower(b.name) + "?")
+        Ui.menu(v.unit, Words.list(R.array.units), Ui.indexOf(Food.UNITS, b.unit), i -> unit[0] = Food.UNITS[i]);
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.how_much_to_buy, Text.lower(label(b))))
                 .setView(v.getRoot())
-                .setPositiveButton("Lưu", (d, i) -> {
+                .setPositiveButton(Words.get(R.string.save), (d, i) -> {
                     b.qty = Text.parse(String.valueOf(v.qty.getText()));
                     b.unit = unit[0];
                     kitchen.saveBuy(b);
                 })
-                .setNegativeButton("Hủy", null).show();
+                .setNegativeButton(Words.get(R.string.cancel), null).show();
     }
 
     private class BuyAdapter extends RecyclerView.Adapter<BuyHolder> {
@@ -277,23 +282,25 @@ public class ShopFragment extends BaseFragment {
             RowBuyBinding v = holder.view;
             Food food = kitchen.catalog.food(b.foodId);
             v.icon.setImageResource(Ui.icon(requireContext(), kitchen.catalog.iconFor(b.name, food == null ? 4 : food.category)));
-            v.title.setText(b.name);
+            v.title.setText(label(b));
             v.title.setPaintFlags(b.done ? v.title.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG
                     : v.title.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
             Ui.text(v.subtitle, null);
-            v.qty.setText(b.qty == null ? "Số lượng" : Text.amount(b.qty, b.unit));
+            String amount = Text.amount(b.qty, b.unit);
+            v.qty.setText(b.qty == null ? Words.get(R.string.field_qty) : amount);
+            v.qty.setContentDescription(Words.get(R.string.edit_amount, label(b), amount));
             v.check.setOnCheckedChangeListener(null);
             v.check.setChecked(b.done);
-            v.check.setContentDescription("Đã mua " + b.name);
+            v.check.setContentDescription(Words.get(R.string.bought_item, label(b)));
             v.check.setOnCheckedChangeListener((x, on) -> {
                 b.done = on;
                 kitchen.saveBuy(b);
             });
             v.qty.setOnClickListener(x -> editAmount(b));
-            v.remove.setContentDescription("Bỏ " + b.name);
+            v.remove.setContentDescription(Words.get(R.string.remove_item, label(b)));
             v.remove.setOnClickListener(x -> {
                 kitchen.removeBuys(Collections.singletonList(b));
-                host().message("Đã bỏ " + b.name, "Hoàn tác", () -> kitchen.saveBuy(b));
+                host().message(Words.get(R.string.removed_item, label(b)), Words.get(R.string.undo), () -> kitchen.saveBuy(b));
             });
         }
     }

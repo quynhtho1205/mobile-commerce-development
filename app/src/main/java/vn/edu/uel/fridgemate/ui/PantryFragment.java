@@ -25,35 +25,38 @@ import vn.edu.uel.fridgemate.databinding.FragmentPantryBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 
 /** Tab Tủ bếp: hình ba ngăn tủ và danh sách lọc được. */
 public class PantryFragment extends BaseFragment {
-    static final String ALL = "Tất cả", CHECK = "Cần kiểm tra";
-    private static final String ALL_CATEGORIES = "Tất cả nhóm";
+    /** Vị trí của chip lọc: 0 là tất cả, 1 đến 3 là nơi cất, 4 là cần kiểm tra. */
+    static final int ALL = 0, CHECK = 4;
     private static final int COLUMNS = 6;
 
     private FragmentPantryBinding view;
     private final RowAdapter list = new RowAdapter();
-    private String filter = ALL;
+    private int filter = ALL;
     private int category = -1;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle state) {
         view = FragmentPantryBinding.inflate(inflater, parent, false);
         view.list.setAdapter(list);
-        String[] filters = {ALL, Food.PLACES[0], Food.PLACES[1], Food.PLACES[2], CHECK};
-        for (String f : filters) {
-            Ui.chip(view.places, f, f.equals(filter), on -> {
+        String[] filters = Words.list(R.array.pantry_filters);
+        for (int i = 0; i < filters.length; i++) {
+            int f = i;
+            Ui.chip(view.places, filters[i], i == filter, on -> {
                 if (!on) return;
                 filter = f;
                 renderList();
             });
         }
-        String[] categories = new String[Food.CATEGORIES.length + 1];
-        categories[0] = ALL_CATEGORIES;
-        System.arraycopy(Food.CATEGORIES, 0, categories, 1, Food.CATEGORIES.length);
+        String[] names = Words.list(R.array.categories);
+        String[] categories = new String[names.length + 1];
+        categories[0] = Words.get(R.string.all_categories);
+        System.arraycopy(names, 0, categories, 1, names.length);
         Ui.menu(view.category, categories, category + 1, i -> {
             category = i - 1;
             renderList();
@@ -68,14 +71,11 @@ public class PantryFragment extends BaseFragment {
         super.onDestroyView();
     }
 
-    void filterBy(String name) {
+    void filterBy(int position) {
         view.search.setText("");
         category = -1;
-        view.category.setText(ALL_CATEGORIES, false);
-        for (int i = 0; i < view.places.getChildCount(); i++) {
-            Chip c = (Chip) view.places.getChildAt(i);
-            if (name.contentEquals(c.getText())) c.setChecked(true);
-        }
+        view.category.setText(Words.get(R.string.all_categories), false);
+        ((Chip) view.places.getChildAt(position)).setChecked(true);
     }
 
     @Override
@@ -98,7 +98,7 @@ public class PantryFragment extends BaseFragment {
         box.setPadding(dp(8), dp(8), dp(8), dp(8));
         box.setClipChildren(false);
         TextView name = new TextView(requireContext(), null, 0, R.style.Small);
-        name.setText(Food.PLACES[place]);
+        name.setText(Words.list(R.array.places)[place]);
         name.setPadding(dp(4), 0, 0, dp(2));
         box.addView(name);
 
@@ -125,7 +125,7 @@ public class PantryFragment extends BaseFragment {
         v.setImageResource(Ui.icon(requireContext(), g.icon));
         v.setImageAlpha(g.isLow() ? 110 : 255);
         v.setPadding(dp(3), dp(6), dp(3), 0);
-        v.setContentDescription(g.name + ", " + Text.lower(g.status.label));
+        v.setContentDescription(g.name + ", " + Text.lower(g.status.label()));
         v.setOnClickListener(x -> ItemActivity.open(requireContext(), g.key));
         if (kitchen.justStored.contains(g.key)) {
             Animation drop = AnimationUtils.loadAnimation(requireContext(), R.anim.drop);
@@ -167,12 +167,12 @@ public class PantryFragment extends BaseFragment {
         Shelf.Status last = null;
         for (Shelf.Group g : groups) {
             if (!matches(g, query)) continue;
-            if (g.status != last) rows.add(RowItem.header(g.status.label));
+            if (g.status != last) rows.add(RowItem.header(g.status.label()));
             last = g.status;
-            String lots = g.lots.size() > 1 ? ", " + g.lots.size() + " lần mua" : "";
+            String lots = g.lots.size() > 1 ? ", " + Words.count(R.plurals.lots, g.lots.size()) : "";
             boolean estimated = g.worst.expires != null && FoodLot.ESTIMATED.equals(g.worst.expirySource);
             rows.add(RowItem.of(g.name).icon(g.icon, g.isLow())
-                    .subtitle(Text.capital(Shelf.totalAmount(g.lots)) + lots + (estimated ? "\nHạn ước tính" : ""))
+                    .subtitle(Text.capital(Shelf.totalAmount(g.lots)) + lots + (estimated ? "\n" + Words.get(R.string.estimated_date) : ""))
                     .tag(kitchen.shelf.timeLeft(g.worst, Dates.today()), g.status)
                     .click(() -> ItemActivity.open(requireContext(), g.key)));
         }
@@ -183,8 +183,8 @@ public class PantryFragment extends BaseFragment {
     private boolean matches(Shelf.Group g, String query) {
         if (category >= 0 && g.lots.get(0).category != category) return false;
         if (!Text.plain(g.name).contains(query)) return false;
-        if (filter.equals(ALL)) return true;
-        if (filter.equals(CHECK)) return g.status == Shelf.Status.CHECK;
-        return isIn(g, Ui.indexOf(Food.PLACES, filter));
+        if (filter == ALL) return true;
+        if (filter == CHECK) return g.status == Shelf.Status.CHECK;
+        return isIn(g, filter - 1);
     }
 }

@@ -10,10 +10,8 @@ import java.util.Set;
 
 /** Khẩu vị của nhà do người dùng tự khai. */
 public class Taste {
-    /** Tên dị ứng và nhãn thực phẩm tương ứng trong foods.json. */
-    public static final String[][] ALLERGIES = {
-            {"Tôm, cua", "shellfish"}, {"Cá", "fish"}, {"Sữa", "milk"}, {"Trứng", "egg"}, {"Đậu nành", "soy"}};
-    public static final String[] DIETS = {"Không kiêng", "Chay có trứng sữa", "Thuần chay", "Không ăn heo"};
+    /** Nhãn thực phẩm trong foods.json, cùng thứ tự với tên dị ứng trong R.array.allergies. */
+    public static final String[] ALLERGIES = {"shellfish", "fish", "milk", "egg", "soy"};
     public static final int ANY = 0, VEGETARIAN = 1, VEGAN = 2, NO_PORK = 3;
     public static final String[] TOOLS = {"Nồi chiên không dầu", "Lò nướng"};
 

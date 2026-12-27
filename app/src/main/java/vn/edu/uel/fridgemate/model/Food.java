@@ -10,7 +10,9 @@ public class Food {
     public static final int FRIDGE = 0, FREEZER = 1, DRY = 2;
 
     public String id;
+    /** Tên theo ngôn ngữ đang chọn. */
     public String name;
+    public String nameVi, nameEn;
     public int category;
     public String unit;
     public int place;
@@ -19,6 +21,8 @@ public class Food {
     public String icon;
     /** Lượng thường mua một lần. */
     public double pack;
+    /** Nguồn của từng số trong days, rỗng nếu không có số. Xem docs/nguon-du-lieu.md. */
+    public String[] sources;
     public List<String> tags;
     public List<String> aliases;
 }

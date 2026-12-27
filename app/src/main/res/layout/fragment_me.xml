@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -74,6 +75,18 @@
             style="@style/H2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/me_language" />
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/language"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:chipSpacingVertical="0dp" />
+        <TextView
+            style="@style/H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/me_text" />
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/notify"
@@ -84,6 +97,8 @@
             android:text="@string/me_notify" />
         <TextView
             android:id="@+id/notify_note"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
             style="@style/Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -26,8 +26,6 @@
         android:textColor="@color/ink"
         android:textStyle="bold"
         android:gravity="center"
-        android:maxLines="1"
-        android:ellipsize="end"
         android:layout_marginTop="4dp" />
     <ImageView
         android:id="@+id/icon"

@@ -3,6 +3,7 @@ package vn.edu.uel.fridgemate.logic;
 import java.util.ArrayList;
 import java.util.List;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 
@@ -58,8 +59,9 @@ public final class Stock {
             }
             if (rest > 0.001 && unsure) out.ask.add(u.food);
             if (rest < u.qty) {
-                out.messages.add(u.food.name + ": dùng " + Text.amount(u.qty - rest, u.unit) + ", "
-                        + (remaining.isEmpty() ? "đã hết" : "còn " + Shelf.totalAmount(remaining)));
+                out.messages.add(remaining.isEmpty()
+                        ? Words.get(R.string.used_all, u.food.name, Text.amount(u.qty - rest, u.unit))
+                        : Words.get(R.string.used_some, u.food.name, Text.amount(u.qty - rest, u.unit), Shelf.totalAmount(remaining)));
             }
         }
         return out;

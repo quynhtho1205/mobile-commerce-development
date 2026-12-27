@@ -20,6 +20,7 @@ import vn.edu.uel.fridgemate.databinding.ViewSoonBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Shelf;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.notify.Reminders;
@@ -42,7 +43,7 @@ public class TodayFragment extends BaseFragment {
         view.notCooked.setOnClickListener(v -> {
             kitchen.setPending(null);
             Reminders.cancelCook(requireContext());
-            host().message("Giữ nguyên kho");
+            host().message(Words.get(R.string.stock_kept));
         });
         return view.getRoot();
     }
@@ -68,9 +69,9 @@ public class TodayFragment extends BaseFragment {
             if (g.isLow()) low.add(g.name);
         }
         boolean empty = groups.isEmpty();
-        view.date.setText("Hôm nay, " + Dates.full(Dates.today()));
-        view.headline.setText(empty ? "Tủ bếp đang trống"
-                : soon.isEmpty() ? "Chưa có món nào cần gấp" : soon.size() + " món nên dùng sớm");
+        view.date.setText(Words.get(R.string.today_date, Dates.full(Dates.today())));
+        view.headline.setText(empty ? Words.get(R.string.kitchen_empty)
+                : soon.isEmpty() ? Words.get(R.string.nothing_urgent) : Words.count(R.plurals.soon_count, soon.size()));
         Ui.show(view.empty, empty);
         renderSoon(soon);
         renderPending();
@@ -81,7 +82,8 @@ public class TodayFragment extends BaseFragment {
     private void renderSoon(List<Shelf.Group> soon) {
         Ui.show(view.soonShelf, !soon.isEmpty());
         view.soonRow.removeAllViews();
-        for (Shelf.Group g : soon.subList(0, Math.min(3, soon.size()))) {
+        int columns = AdaptiveRow.isLargeText(requireContext()) ? 2 : 3;
+        for (Shelf.Group g : soon.subList(0, Math.min(columns, soon.size()))) {
             ViewSoonBinding v = ViewSoonBinding.inflate(getLayoutInflater(), view.soonRow, false);
             ((LinearLayout.LayoutParams) v.getRoot().getLayoutParams()).weight = 1;
             v.left.setText(kitchen.shelf.timeLeft(g.worst, Dates.today()));
@@ -95,8 +97,8 @@ public class TodayFragment extends BaseFragment {
     private void renderPending() {
         Ui.show(view.pending, kitchen.pending() != null);
         if (kitchen.pending() != null) {
-            view.pendingTitle.setText("Bạn đã nấu "
-                    + kitchen.catalog.recipe(kitchen.pending().recipeId).name + " chưa?");
+            view.pendingTitle.setText(Words.get(R.string.ask_cooked,
+                    kitchen.catalog.recipe(kitchen.pending().recipeId).name));
         }
     }
 
@@ -114,25 +116,25 @@ public class TodayFragment extends BaseFragment {
         boolean show = !empty && !rows.isEmpty();
         Ui.show(view.suggestTitle, show);
         Ui.show(view.suggestions, show);
-        view.suggestTitle.setText("Nấu gì cho bữa " + Recipe.mealName(q.meal));
+        view.suggestTitle.setText(Words.get(R.string.cook_for, Words.list(R.array.meals)[Recipe.mealIndex(q.meal)]));
         suggestions.submit(rows);
     }
 
     private void renderRest(List<String> check, List<String> low) {
         List<RowItem> rows = new ArrayList<>();
         if (!check.isEmpty()) {
-            rows.add(RowItem.of(check.size() + " món cần kiểm tra").subtitle(String.join(", ", check))
-                    .tag("Xem", Shelf.Status.CHECK).click(() -> host().openPantry(PantryFragment.CHECK)));
+            rows.add(RowItem.of(Words.count(R.plurals.check_count, check.size())).subtitle(String.join(", ", check))
+                    .tag(Words.get(R.string.view), Shelf.Status.CHECK).click(() -> host().openPantry(PantryFragment.CHECK)));
         }
         if (!low.isEmpty()) {
-            rows.add(RowItem.of(low.size() + " món sắp hết").subtitle(String.join(", ", low))
+            rows.add(RowItem.of(Words.count(R.plurals.low_count, low.size())).subtitle(String.join(", ", low))
                     .click(() -> host().openTab(R.id.tab_pantry)));
         }
         List<String> buys = new ArrayList<>();
-        for (BuyItem b : kitchen.buys()) if (!b.done) buys.add(b.name);
+        for (BuyItem b : kitchen.buys()) if (!b.done) buys.add(kitchen.catalog.label(b.foodId, b.name));
         if (!buys.isEmpty()) {
-            rows.add(RowItem.of(buys.size() + " món cần mua").subtitle(String.join(", ", buys))
-                    .tag("Mở", Shelf.Status.FRESH).click(() -> host().openTab(R.id.tab_shop)));
+            rows.add(RowItem.of(Words.count(R.plurals.buy_count, buys.size())).subtitle(String.join(", ", buys))
+                    .tag(Words.get(R.string.open), Shelf.Status.FRESH).click(() -> host().openTab(R.id.tab_shop)));
         }
         Ui.show(view.restTitle, !rows.isEmpty());
         rest.submit(rows);

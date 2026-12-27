@@ -16,13 +16,16 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Kitchen;
 import vn.edu.uel.fridgemate.databinding.FragmentCookBinding;
 import vn.edu.uel.fridgemate.databinding.SheetFiltersBinding;
 import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.model.Taste;
@@ -48,7 +51,7 @@ public class CookFragment extends BaseFragment {
         view.list.setAdapter(list);
         RecipeEngine.Request q = kitchen.request;
         for (String meal : new String[]{Recipe.BREAKFAST, Recipe.LUNCH, Recipe.DINNER}) {
-            Ui.chip(view.meals, "Bữa " + Recipe.mealName(meal), meal.equals(q.meal), on -> {
+            Ui.chip(view.meals, Words.list(R.array.meal_chips)[Recipe.mealIndex(meal)], meal.equals(q.meal), on -> {
                 if (!on) return;
                 q.meal = meal;
                 renderList();
@@ -65,7 +68,7 @@ public class CookFragment extends BaseFragment {
             renderList();
         });
         String[] people = new String[MAX_PEOPLE];
-        for (int i = 0; i < MAX_PEOPLE; i++) people[i] = (i + 1) + " người";
+        for (int i = 0; i < MAX_PEOPLE; i++) people[i] = Words.count(R.plurals.people, i + 1);
         Ui.menu(view.people, people, q.people - 1, i -> {
             q.people = i + 1;
             renderList();
@@ -93,26 +96,26 @@ public class CookFragment extends BaseFragment {
 
     @Override
     protected void render() {
-        view.tasteText.setText(describe(kitchen, "Chưa khai. Bấm để app tự loại món không hợp."));
-        view.people.setText(kitchen.request.people + " người", false);
+        view.tasteText.setText(describe(kitchen, Words.get(R.string.taste_none)));
+        view.people.setText(Words.count(R.plurals.people, kitchen.request.people), false);
         view.minutes.setText(minutesName(kitchen.request.minutes), false);
         renderList();
     }
 
     private static String minutesName(int minutes) {
-        return minutes == ANY_TIME ? "Tùy ý" : minutes + " phút";
+        return minutes == ANY_TIME ? Words.get(R.string.any_time) : Words.get(R.string.minutes, minutes);
     }
 
     private void renderList() {
         if (view == null) return;
         int extra = kitchen.request.extraCount();
-        view.more.setText(extra == 0 ? "Thêm điều kiện" : "Thêm điều kiện (" + extra + " đang chọn)");
+        view.more.setText(extra == 0 ? Words.get(R.string.cook_more) : Words.get(R.string.cook_more_count, extra));
         List<RowItem> rows = new ArrayList<>();
         for (RecipeEngine.Suggestion s : kitchen.suggest()) rows.add(row(requireContext(), s));
         int hidden = 0;
         for (Recipe r : kitchen.catalog.recipes()) if (!kitchen.recipes.fits(r, kitchen.taste())) hidden++;
-        view.count.setText(rows.size() + " món hợp, món dùng đồ sắp hết hạn xếp trước."
-                + (hidden == 0 ? "" : " Đã ẩn " + hidden + " món không hợp khẩu vị hoặc thiếu dụng cụ."));
+        view.count.setText(Words.count(R.plurals.dishes_found, rows.size())
+                + (hidden == 0 ? "" : " " + Words.count(R.plurals.dishes_hidden, hidden)));
         Ui.show(view.none, rows.isEmpty());
         list.submit(rows);
     }
@@ -126,15 +129,16 @@ public class CookFragment extends BaseFragment {
             }
         }
         RowItem row = RowItem.of(s.recipe.name).icon(main.icon, false)
-                .subtitle(s.recipe.minutes + " phút, " + Text.lower(s.recipe.kind) + (s.recipe.spicy ? ", cay" : "")
-                        + (s.liking >= 2 ? ", nhà mình thích" : ""))
+                .subtitle(Words.get(R.string.minutes, s.recipe.minutes) + ", " + Text.lower(s.recipe.kindName())
+                        + (s.recipe.spicy ? ", " + Words.get(R.string.spicy) : "")
+                        + (s.liking >= 2 ? ", " + Words.get(R.string.liked) : ""))
                 .note(s.reason)
                 .click(() -> RecipeActivity.open(c, s.recipe.id));
-        if (s.missingCount > 0) return row.tag("Thiếu " + s.missingCount, Shelf.Status.CHECK);
+        if (s.missingCount > 0) return row.tag(Words.get(R.string.missing_count, s.missingCount), Shelf.Status.CHECK);
         for (RecipeEngine.Need n : s.needs) {
-            if (n.have == RecipeEngine.Have.CHECK || n.have == RecipeEngine.Have.UNSURE) return row.tag("Xem lại đồ", Shelf.Status.CHECK);
+            if (n.have == RecipeEngine.Have.CHECK || n.have == RecipeEngine.Have.UNSURE) return row.tag(Words.get(R.string.check_stock), Shelf.Status.CHECK);
         }
-        return row.tag("Đủ đồ", Shelf.Status.FRESH);
+        return row.tag(Words.get(R.string.have_all), Shelf.Status.FRESH);
     }
 
     /** Tóm tắt khẩu vị thành một câu ngắn. */
@@ -142,16 +146,25 @@ public class CookFragment extends BaseFragment {
         Taste t = k.taste();
         List<String> parts = new ArrayList<>();
         List<String> allergies = new ArrayList<>();
-        for (String[] a : Taste.ALLERGIES) if (t.allergies.contains(a[1])) allergies.add(Text.lower(a[0]));
-        if (!allergies.isEmpty()) parts.add("Dị ứng " + String.join(", ", allergies));
-        if (t.diet != Taste.ANY) parts.add(Taste.DIETS[t.diet]);
-        if (!t.spicyOk) parts.add("Không ăn cay");
+        for (int i = 0; i < Taste.ALLERGIES.length; i++) {
+            if (t.allergies.contains(Taste.ALLERGIES[i])) allergies.add(Text.lower(Words.list(R.array.allergies)[i]));
+        }
+        if (!allergies.isEmpty()) parts.add(Words.get(R.string.taste_allergic, String.join(", ", allergies)));
+        if (t.diet != Taste.ANY) parts.add(Words.list(R.array.diets)[t.diet]);
+        if (!t.spicyOk) parts.add(Words.get(R.string.not_spicy));
         List<String> dislikes = new ArrayList<>();
         for (String id : t.dislikes) if (k.catalog.food(id) != null) dislikes.add(Text.lower(k.catalog.food(id).name));
-        if (!dislikes.isEmpty()) parts.add("Không thích " + String.join(", ", dislikes));
-        if (!t.cuisines.isEmpty()) parts.add("Thích món " + String.join(", ", t.cuisines));
-        if (!t.tools.isEmpty()) parts.add("Có " + Text.lower(String.join(", ", t.tools)));
+        if (!dislikes.isEmpty()) parts.add(Words.get(R.string.taste_dislikes, String.join(", ", dislikes)));
+        if (!t.cuisines.isEmpty()) parts.add(Words.get(R.string.taste_likes, names(t.cuisines, Recipe.CUISINES, R.array.cuisines)));
+        if (!t.tools.isEmpty()) parts.add(Words.get(R.string.taste_has, Text.lower(names(t.tools, Taste.TOOLS, R.array.tools))));
         return parts.isEmpty() ? fallback : String.join(". ", parts) + ".";
+    }
+
+    /** Đổi các giá trị đã lưu sang tên hiển thị theo ngôn ngữ đang chọn. */
+    private static String names(Set<String> chosen, String[] values, int labels) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < values.length; i++) if (chosen.contains(values[i])) out.add(Words.list(labels)[i]);
+        return String.join(", ", out);
     }
 
     private void showFilters() {
@@ -160,7 +173,7 @@ public class CookFragment extends BaseFragment {
         SheetFiltersBinding f = SheetFiltersBinding.inflate(getLayoutInflater());
         Runnable refresh = () -> {
             renderList();
-            f.done.setText("Xem " + list.getItemCount() + " món");
+            f.done.setText(Words.count(R.plurals.show_dishes, list.getItemCount()));
         };
         for (Shelf.Group g : kitchen.groups()) {
             Food food = kitchen.catalog.food(g.foodId);
@@ -168,15 +181,18 @@ public class CookFragment extends BaseFragment {
                 Ui.toggle(f.mustUse, food.name, food.id, q.mustUse, refresh);
             }
         }
-        for (String kind : Recipe.KINDS) Ui.toggle(f.kinds, kind, kind, q.kinds, refresh);
-        for (String cuisine : Recipe.CUISINES) {
-            Ui.chip(f.cuisine, cuisine, cuisine.equals(q.cuisine), on -> {
+        for (int i = 0; i < Recipe.KINDS.length; i++) {
+            Ui.toggle(f.kinds, Words.list(R.array.kinds)[i], Recipe.KINDS[i], q.kinds, refresh);
+        }
+        for (int i = 0; i < Recipe.CUISINES.length; i++) {
+            String cuisine = Recipe.CUISINES[i];
+            Ui.chip(f.cuisine, Words.list(R.array.cuisines)[i], cuisine.equals(q.cuisine), on -> {
                 if (on) q.cuisine = cuisine;
                 else if (cuisine.equals(q.cuisine)) q.cuisine = null;
                 refresh.run();
             });
         }
-        String[] levels = {"Dễ", "Cầu kỳ hơn"};
+        String[] levels = Words.list(R.array.levels);
         for (int i = 0; i < levels.length; i++) {
             int level = i + 1;
             Ui.chip(f.level, levels[i], q.level == level, on -> {
@@ -186,7 +202,7 @@ public class CookFragment extends BaseFragment {
             });
         }
         int[] missing = {0, 1, 99};
-        String[] missingNames = {"Chỉ dùng đồ có sẵn", "Thiếu tối đa 1", "Thiếu cũng được"};
+        String[] missingNames = Words.list(R.array.missing_options);
         for (int i = 0; i < missing.length; i++) {
             int max = missing[i];
             Ui.chip(f.missing, missingNames[i], q.maxMissing == max, on -> {

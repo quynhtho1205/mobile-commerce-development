@@ -28,6 +28,7 @@ import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Stock;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
@@ -35,6 +36,7 @@ import vn.edu.uel.fridgemate.model.Order;
 import vn.edu.uel.fridgemate.model.PendingCook;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.model.Taste;
+import vn.edu.uel.fridgemate.notify.Notifier;
 
 /**
  * Toàn bộ dữ liệu bếp đang mở. Mọi màn hình đọc và sửa qua lớp này.
@@ -357,6 +359,15 @@ public final class Kitchen {
         return r;
     }
 
+    /** Đổi ngôn ngữ của cả app: chữ trên màn hình, tên món, công thức và tên kênh thông báo. */
+    public void setLanguage(String language) {
+        AppPrefs.setLanguage(context, language);
+        Words.use(context);
+        catalog.useLanguage();
+        Notifier.createChannels(context);
+        changed();
+    }
+
     // Danh sách mua
 
     public List<BuyItem> buys() {
@@ -364,7 +375,9 @@ public final class Kitchen {
     }
 
     public BuyItem findBuy(String name) {
-        for (BuyItem b : buys) if (Text.plain(b.name).equals(Text.plain(name))) return b;
+        for (BuyItem b : buys) {
+            if (Text.plain(b.name).equals(Text.plain(name)) || catalog.label(b.foodId, b.name).equals(name)) return b;
+        }
         return null;
     }
 

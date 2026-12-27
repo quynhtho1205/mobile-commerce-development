@@ -1,5 +1,6 @@
 package vn.edu.uel.fridgemate.ui;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 
@@ -14,10 +15,16 @@ import com.google.android.material.snackbar.Snackbar;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Kitchen;
+import vn.edu.uel.fridgemate.logic.Words;
 
 /** Phần chung của mọi màn hình: chừa chỗ cho thanh hệ thống và vẽ lại khi dữ liệu bếp đổi. */
 abstract class BaseActivity extends AppCompatActivity implements Kitchen.Listener {
     protected Kitchen kitchen;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Words.wrap(base));
+    }
 
     @Override
     protected void onCreate(@Nullable Bundle state) {

@@ -15,10 +15,12 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import vn.edu.uel.fridgemate.R;
+import vn.edu.uel.fridgemate.logic.Words;
+
 /** Lưu trên máy bằng SQLite, dùng khi chưa đăng nhập. Mọi thao tác chạy ở luồng nền. */
 public class LocalStore extends SQLiteOpenHelper implements KitchenStore {
     private static final String TAG = "LocalStore";
-    private static final String ERROR = "Không lưu được dữ liệu trên máy. Kiểm tra bộ nhớ còn trống.";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Sink sink;
@@ -94,7 +96,7 @@ public class LocalStore extends SQLiteOpenHelper implements KitchenStore {
             } catch (SQLException e) {
                 Log.e(TAG, "Lỗi SQLite", e);
                 Sink s = sink;
-                if (s != null) s.onError(ERROR);
+                if (s != null) s.onError(Words.get(R.string.error_storage));
             }
         });
     }

@@ -13,6 +13,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import vn.edu.uel.fridgemate.R;
+import vn.edu.uel.fridgemate.logic.Words;
+
 /**
  * Lưu trên Firestore tại users/{uid}/{bảng}/{id}.
  * Firestore tự giữ bản đệm trên máy nên mất mạng vẫn đọc và ghi được, có mạng lại thì tự đồng bộ.
@@ -72,6 +75,6 @@ public class CloudStore implements KitchenStore {
 
     private void fail(Exception e) {
         Log.e(TAG, "Lỗi Firestore", e);
-        if (sink != null) sink.onError("Không đồng bộ được với tài khoản. Kiểm tra mạng rồi thử lại.");
+        if (sink != null) sink.onError(Words.get(R.string.error_sync));
     }
 }

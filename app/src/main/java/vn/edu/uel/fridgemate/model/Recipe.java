@@ -1,6 +1,10 @@
 package vn.edu.uel.fridgemate.model;
 
+import java.util.Arrays;
 import java.util.List;
+
+import vn.edu.uel.fridgemate.R;
+import vn.edu.uel.fridgemate.logic.Words;
 
 /** Một công thức, đọc từ assets/recipes.json. Lượng tính cho một người. */
 public class Recipe {
@@ -15,7 +19,9 @@ public class Recipe {
     }
 
     public String id;
+    /** Tên và cách làm theo ngôn ngữ đang chọn. */
     public String name;
+    public String nameVi, nameEn;
     /** Chuỗi gồm các chữ S, T, C ứng với bữa sáng, trưa, tối. */
     public String meals;
     public int minutes;
@@ -28,8 +34,23 @@ public class Recipe {
     public String tool;
     public List<Part> parts;
     public List<String> steps;
+    public List<String> stepsVi, stepsEn;
 
-    public static String mealName(String meal) {
-        return BREAKFAST.equals(meal) ? "sáng" : LUNCH.equals(meal) ? "trưa" : "tối";
+    /** Vị trí của bữa trong các danh sách tên bữa. */
+    public static int mealIndex(String meal) {
+        return BREAKFAST.equals(meal) ? 0 : LUNCH.equals(meal) ? 1 : 2;
+    }
+
+    public String kindName() {
+        return Words.list(R.array.kinds)[Arrays.asList(KINDS).indexOf(kind)];
+    }
+
+    public String cuisineName() {
+        return Words.list(R.array.cuisines)[Arrays.asList(CUISINES).indexOf(cuisine)];
+    }
+
+    /** Tên dụng cụ đặc biệt, rỗng nếu không cần. */
+    public String toolName() {
+        return tool.isEmpty() ? "" : Words.list(R.array.tools)[Arrays.asList(Taste.TOOLS).indexOf(tool)];
     }
 }

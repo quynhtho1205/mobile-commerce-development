@@ -17,6 +17,7 @@ import java.util.List;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.logic.Shelf;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.ui.CookedActivity;
 import vn.edu.uel.fridgemate.ui.MainActivity;
 
@@ -29,8 +30,8 @@ public final class Notifier {
 
     public static void createChannels(Context c) {
         NotificationManager m = c.getSystemService(NotificationManager.class);
-        m.createNotificationChannel(new NotificationChannel(SOON, "Món cần dùng sớm", NotificationManager.IMPORTANCE_DEFAULT));
-        m.createNotificationChannel(new NotificationChannel(COOK, "Hỏi lại sau bữa ăn", NotificationManager.IMPORTANCE_HIGH));
+        m.createNotificationChannel(new NotificationChannel(SOON, Words.get(R.string.channel_soon), NotificationManager.IMPORTANCE_DEFAULT));
+        m.createNotificationChannel(new NotificationChannel(COOK, Words.get(R.string.channel_cook), NotificationManager.IMPORTANCE_HIGH));
     }
 
     public static boolean allowed(Context c) {
@@ -44,9 +45,10 @@ public final class Notifier {
         Shelf.Group first = soon.get(0);
         Long bought = first.worst.bought;
         String text = bought != null && today > bought
-                ? first.name + " đã ở trong bếp " + (today - bought) + " ngày rồi, hôm nay nấu nhé?"
-                : first.name + " sắp tới hạn, hôm nay nấu nhé?";
-        return soon.size() == 1 ? text : text + " Còn " + (soon.size() - 1) + " món khác cũng nên dùng sớm.";
+                ? Words.count(R.plurals.soon_since, (int) (today - bought), first.name)
+                : Words.get(R.string.soon_due, first.name);
+        return soon.size() == 1 ? text : text + " "
+                + Words.count(R.plurals.soon_more, soon.size() - 1);
     }
 
     public static boolean showSoon(Context c, List<Shelf.Group> soon, long today) {
@@ -54,7 +56,7 @@ public final class Notifier {
         Intent open = new Intent(c, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_cook)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         return show(c, SOON_ID, new NotificationCompat.Builder(c, SOON)
-                .setContentTitle("Nên dùng sớm")
+                .setContentTitle(Words.get(R.string.status_soon))
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
                 .setContentIntent(activity(c, 10, open)));
@@ -67,12 +69,12 @@ public final class Notifier {
                 .setAction(CookAnswerReceiver.NOT_COOKED), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return show(c, COOK_ID, new NotificationCompat.Builder(c, COOK)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setContentTitle("Bạn đã nấu " + recipeName + " chưa?")
-                .setContentText("Trả lời để kho luôn đúng.")
+                .setContentTitle(Words.get(R.string.ask_cooked, recipeName))
+                .setContentText(Words.get(R.string.ask_cooked_text))
                 .setContentIntent(activity(c, 21, edit))
-                .addAction(0, c.getString(R.string.cook_answer_done), activity(c, 20, done))
-                .addAction(0, c.getString(R.string.cook_answer_edit), activity(c, 21, edit))
-                .addAction(0, c.getString(R.string.cook_answer_no), no));
+                .addAction(0, Words.get(R.string.cook_answer_done), activity(c, 20, done))
+                .addAction(0, Words.get(R.string.cook_answer_edit), activity(c, 21, edit))
+                .addAction(0, Words.get(R.string.cook_answer_no), no));
     }
 
     public static void cancelCook(Context c) {

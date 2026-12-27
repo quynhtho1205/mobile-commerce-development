@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Catalog;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
@@ -14,12 +15,16 @@ import vn.edu.uel.fridgemate.model.FoodLot;
 public final class Shelf {
     /** Thứ tự khai báo cũng là thứ tự hiển thị. */
     public enum Status {
-        SOON("Dùng sớm"), CHECK("Cần kiểm tra"), FRESH("Còn tốt");
+        SOON(R.string.status_soon), CHECK(R.string.status_check), FRESH(R.string.status_fresh);
 
-        public final String label;
+        private final int label;
 
-        Status(String label) {
+        Status(int label) {
             this.label = label;
+        }
+
+        public String label() {
+            return Words.get(label);
         }
     }
 
@@ -77,20 +82,20 @@ public final class Shelf {
     }
 
     public String timeLeft(FoodLot lot, long today) {
-        if (lot.expires == null) return shelfDays(lot) > 30 ? "Chưa có hạn" : "Chưa rõ ngày mua";
+        if (lot.expires == null) return shelfDays(lot) > 30 ? Words.get(R.string.no_expiry) : Words.get(R.string.no_purchase_date);
         long left = lot.expires - today;
-        return left < 0 ? "Quá " + -left + " ngày" : left == 0 ? "Hôm nay" : "Còn " + left + " ngày";
+        return left < 0 ? Words.count(R.plurals.days_over, (int) -left)
+                : left == 0 ? Words.get(R.string.today) : Words.count(R.plurals.days_left, (int) left);
     }
 
     public static String sourceName(FoodLot lot) {
-        return FoodLot.LABEL.equals(lot.expirySource) ? "trên nhãn"
-                : FoodLot.TYPED.equals(lot.expirySource) ? "bạn nhập" : "ước tính";
+        return FoodLot.LABEL.equals(lot.expirySource) ? Words.get(R.string.source_label)
+                : FoodLot.TYPED.equals(lot.expirySource) ? Words.get(R.string.source_typed) : Words.get(R.string.source_estimated);
     }
 
     /** Khóa gộp: theo món đã biết, món lạ thì theo tên. */
     public String key(FoodLot lot) {
-        Food f = catalog.food(lot.foodId);
-        return f != null && Text.plain(f.name).equals(Text.plain(lot.name)) ? f.id : Text.plain(lot.name);
+        return catalog.isStandardName(lot.foodId, lot.name) ? lot.foodId : Text.plain(lot.name);
     }
 
     public List<Group> groups(List<FoodLot> lots, long today) {
@@ -116,7 +121,7 @@ public final class Shelf {
                 }
             }
             FoodLot first = g.lots.get(0);
-            g.name = first.name;
+            g.name = catalog.label(first.foodId, first.name);
             g.foodId = first.foodId;
             g.icon = catalog.iconFor(first.name, first.category);
         }
@@ -135,8 +140,8 @@ public final class Shelf {
         Map<String, Double> sums = new LinkedHashMap<>();
         String unsure = null;
         for (FoodLot l : lots) {
-            if (l.isLow()) unsure = "còn ít";
-            else if (l.qty == null) unsure = unsure == null ? "chưa rõ lượng" : unsure;
+            if (l.isLow()) unsure = Words.get(R.string.amount_low);
+            else if (l.qty == null) unsure = unsure == null ? Words.get(R.string.amount_unknown) : unsure;
             else sums.merge(l.unit, l.qty, Double::sum);
         }
         List<String> parts = new ArrayList<>();

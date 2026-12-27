@@ -9,7 +9,9 @@ import com.google.android.material.chip.ChipGroup;
 
 import java.util.Set;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.databinding.ActivityTasteBinding;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.Recipe;
 import vn.edu.uel.fridgemate.model.Taste;
@@ -50,18 +52,24 @@ public class TasteActivity extends BaseActivity {
     protected void render() {
         if (taste != null) return;
         taste = kitchen.taste().copy();
-        for (String[] a : Taste.ALLERGIES) toggle(view.allergies, a[0], a[1], taste.allergies);
-        for (int i = 0; i < Taste.DIETS.length; i++) {
+        for (int i = 0; i < Taste.ALLERGIES.length; i++) {
+            toggle(view.allergies, Words.list(R.array.allergies)[i], Taste.ALLERGIES[i], taste.allergies);
+        }
+        for (int i = 0; i < Words.list(R.array.diets).length; i++) {
             int diet = i;
-            Ui.chip(view.diet, Taste.DIETS[i], taste.diet == i, on -> {
+            Ui.chip(view.diet, Words.list(R.array.diets)[i], taste.diet == i, on -> {
                 if (on) taste.diet = diet;
             });
         }
-        Ui.chip(view.spicy, "Ăn được cay", taste.spicyOk, on -> taste.spicyOk = on);
-        Ui.chip(view.spicy, "Không ăn cay", !taste.spicyOk, on -> taste.spicyOk = !on);
+        Ui.chip(view.spicy, Words.get(R.string.spicy_ok), taste.spicyOk, on -> taste.spicyOk = on);
+        Ui.chip(view.spicy, Words.get(R.string.not_spicy), !taste.spicyOk, on -> taste.spicyOk = !on);
         for (Food f : kitchen.catalog.foods()) toggle(view.dislikes, f.name, f.id, taste.dislikes);
-        for (String c : Recipe.CUISINES) toggle(view.cuisines, c, c, taste.cuisines);
-        for (String t : Taste.TOOLS) toggle(view.tools, t, t, taste.tools);
+        for (int i = 0; i < Recipe.CUISINES.length; i++) {
+            toggle(view.cuisines, Words.list(R.array.cuisines)[i], Recipe.CUISINES[i], taste.cuisines);
+        }
+        for (int i = 0; i < Taste.TOOLS.length; i++) {
+            toggle(view.tools, Words.list(R.array.tools)[i], Taste.TOOLS[i], taste.tools);
+        }
     }
 
     private static void toggle(ChipGroup group, String label, String value, Set<String> set) {

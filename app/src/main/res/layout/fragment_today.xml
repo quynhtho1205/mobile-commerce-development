@@ -97,7 +97,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/cook_answer_done" />
-            <LinearLayout
+            <vn.edu.uel.fridgemate.ui.AdaptiveRow
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -118,7 +118,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/cook_answer_no" />
-            </LinearLayout>
+            </vn.edu.uel.fridgemate.ui.AdaptiveRow>
         </LinearLayout>
         <TextView
             android:id="@+id/suggest_title"

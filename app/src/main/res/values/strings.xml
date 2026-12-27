@@ -127,4 +127,393 @@
     <string name="sheet_filters_text_4">Ẩm thực</string>
     <string name="sheet_filters_text_5">Độ khó</string>
     <string name="sheet_filters_text_6">Nguyên liệu được phép thiếu</string>
+    <string name="reason_soon">Dùng được %1$s đang cần nấu sớm</string>
+    <string name="reason_fits">Hợp bữa và thời gian bạn chọn</string>
+    <string name="reason_stock">Dùng đồ có sẵn trong bếp</string>
+    <string name="reason_missing">%1$s, còn thiếu %2$s.</string>
+    <string name="reason_check">%1$s, có món cần kiểm tra trước.</string>
+    <string name="status_soon">Dùng sớm</string>
+    <string name="status_check">Cần kiểm tra</string>
+    <string name="status_fresh">Còn tốt</string>
+    <string name="no_expiry">Chưa có hạn</string>
+    <string name="no_purchase_date">Chưa rõ ngày mua</string>
+    <string name="today">Hôm nay</string>
+    <string name="source_label">trên nhãn</string>
+    <string name="source_typed">bạn nhập</string>
+    <string name="source_estimated">ước tính</string>
+    <string name="amount_low">còn ít</string>
+    <string name="amount_unknown">chưa rõ lượng</string>
+    <string name="used_all">%1$s: dùng %2$s, đã hết</string>
+    <string name="used_some">%1$s: dùng %2$s, còn %3$s</string>
+    <string name="litre">lít</string>
+    <string name="error_sync">Không đồng bộ được với tài khoản. Kiểm tra mạng rồi thử lại.</string>
+    <string name="error_storage">Không lưu được dữ liệu trên máy. Kiểm tra bộ nhớ còn trống.</string>
+    <string name="channel_soon">Món cần dùng sớm</string>
+    <string name="channel_cook">Hỏi lại sau bữa ăn</string>
+    <string name="soon_due">%1$s sắp tới hạn, hôm nay nấu nhé?</string>
+    <string name="ask_cooked">Bạn đã nấu %1$s chưa?</string>
+    <string name="ask_cooked_text">Trả lời để kho luôn đúng.</string>
+    <string name="taste_none">Chưa khai. Bấm để app tự loại món không hợp.</string>
+    <string name="any_time">Tùy ý</string>
+    <string name="minutes">%1$d phút</string>
+    <string name="cook_more_count">Thêm điều kiện (%1$d đang chọn)</string>
+    <string name="spicy">cay</string>
+    <string name="liked">nhà mình thích</string>
+    <string name="missing_count">Thiếu %1$d</string>
+    <string name="check_stock">Xem lại đồ</string>
+    <string name="have_all">Đủ đồ</string>
+    <string name="taste_allergic">Dị ứng %1$s</string>
+    <string name="not_spicy">Không ăn cay</string>
+    <string name="taste_dislikes">Không thích %1$s</string>
+    <string name="taste_likes">Thích món %1$s</string>
+    <string name="taste_has">Có %1$s</string>
+    <string name="used_hint">%1$s đã dùng</string>
+    <string name="cooked_none">Trong tủ không có nguyên liệu nào của món này nên không cần trừ gì.</string>
+    <string name="deduct">Trừ kho</string>
+    <string name="error_number">Nhập một số</string>
+    <string name="cooked_done">Đã cập nhật kho</string>
+    <string name="cooked_no_change">Không có món nào bị trừ theo số.</string>
+    <string name="cooked_deducted">Kho đã trừ, phần cũ dùng trước:</string>
+    <string name="finish">Xong</string>
+    <string name="how_much_left">%1$s còn bao nhiêu?</string>
+    <string name="rated_up">Lần sau món này được ưu tiên</string>
+    <string name="rated_down">Lần sau món này xếp cuối</string>
+    <string name="bought_on">Mua %1$s</string>
+    <string name="expires_on">hạn %1$s (%2$s)</string>
+    <string name="opened_on">mở %1$s</string>
+    <string name="advice_unknown">Chưa rõ mua từ khi nào.</string>
+    <string name="advice_check">Hãy xem màu, mùi và bao bì trước khi dùng, nghi ngờ thì bỏ. App không biết chắc món còn dùng được không.</string>
+    <string name="advice_long">Đồ để được lâu. Thêm hạn trên bao bì nếu bạn muốn được nhắc.</string>
+    <string name="advice_soon">Nên nấu sớm, hạn %1$s là %2$s.</string>
+    <string name="advice_fresh">Chưa cần gấp, hạn %1$s là %2$s.</string>
+    <string name="noted_much">Đã ghi còn nhiều</string>
+    <string name="noted_low">Đã ghi còn ít</string>
+    <string name="add_to_list">Thêm vào đồ cần mua</string>
+    <string name="added_to_shop">Đã thêm %1$s vào Đi chợ</string>
+    <string name="removed_from_kitchen">Đã bỏ %1$s khỏi tủ</string>
+    <string name="buy_again">Thêm vào danh sách mua để mua lại không?</string>
+    <string name="no">Không</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="login_no_firebase">Bản này chưa nối Firebase nên chưa đăng nhập được. Bạn vẫn dùng thử được đầy đủ trên máy.</string>
+    <string name="error_email">Nhập email đúng dạng ten@vidu.com</string>
+    <string name="error_password">Mật khẩu cần ít nhất 6 ký tự</string>
+    <string name="reset_sent">Nếu email này có tài khoản, thư đặt lại mật khẩu đã được gửi.</string>
+    <string name="error_offline">Không có mạng. Kiểm tra kết nối rồi thử lại, hoặc dùng thử trên máy.</string>
+    <string name="error_too_many">Bạn thử quá nhiều lần. Đợi vài phút rồi thử lại.</string>
+    <string name="error_weak">Mật khẩu quá dễ đoán, chọn mật khẩu dài hơn.</string>
+    <string name="error_exists">Email này đã có tài khoản. Bấm Đăng nhập.</string>
+    <string name="error_wrong">Email hoặc mật khẩu chưa đúng.</string>
+    <string name="error_generic">Chưa thực hiện được. Thử lại sau ít phút.</string>
+    <string name="error_name">Nhập tên món</string>
+    <string name="error_qty">Nhập số lớn hơn 0 hoặc để trống</string>
+    <string name="not_remembered">chưa nhớ</string>
+    <string name="bought_line">Ngày mua: %1$s</string>
+    <string name="not_set">chưa có</string>
+    <string name="expires_line">Hạn dùng: %1$s</string>
+    <string name="not_noted">không ghi</string>
+    <string name="opened_line">Ngày mở: %1$s</string>
+    <string name="ask_bought">Mua khi nào?</string>
+    <string name="date_bought">Ngày mua</string>
+    <string name="ask_expiry">Hạn dùng lấy từ đâu?</string>
+    <string name="date_expiry">Hạn dùng</string>
+    <string name="ask_opened">Mở bao bì khi nào?</string>
+    <string name="date_opened">Ngày mở</string>
+    <string name="add_title">Thêm món vào tủ</string>
+    <string name="about">Hạn dùng là số ước tính để nhắc, không thay cho hạn trên bao bì. Công thức do nhóm soạn. Cửa hàng, giá và đơn đặt đều là dữ liệu mẫu. Ảnh tủ lạnh chỉ được gửi đi khi bạn bấm Nhận diện.</string>
+    <string name="guest_account">Đang dùng thử trên máy này</string>
+    <string name="guest_note">Dữ liệu chưa được sao lưu, gỡ app là mất.</string>
+    <string name="account_note">Kho được lưu theo tài khoản. Khi mất mạng bạn vẫn xem và sửa được, có mạng app tự cập nhật.</string>
+    <string name="sign_in_or_up">Đăng nhập hoặc tạo tài khoản</string>
+    <string name="sign_out">Đăng xuất</string>
+    <string name="taste_nothing">Chưa khai gì, app gợi ý mọi món.</string>
+    <string name="notify_blocked">Điện thoại chưa cho phép FridgeMate gửi thông báo. Bấm vào đây để mở cài đặt.</string>
+    <string name="nothing_soon">Chưa có món nào cần dùng sớm để nhắc</string>
+    <string name="allow_then_retry">Cho phép thông báo rồi bấm lại nhé</string>
+    <string name="cook_first">Mở một công thức và bấm Nấu món này trước</string>
+    <string name="sample_title">Thay kho bằng dữ liệu mẫu?</string>
+    <string name="sample_text">Đồ trong tủ và danh sách mua hiện tại sẽ bị xóa, không lấy lại được.</string>
+    <string name="replace">Thay</string>
+    <string name="cancel">Hủy</string>
+    <string name="sign_out_title">Đăng xuất?</string>
+    <string name="sign_out_text">Kho vẫn được giữ trong tài khoản. Nếu đang mất mạng, hãy đợi có mạng để thay đổi mới kịp lưu.</string>
+    <string name="stay">Ở lại</string>
+    <string name="rated_liked">Thích: %1$s.</string>
+    <string name="rated_disliked">Không hợp: %1$s.</string>
+    <string name="cancel_order_title">Hủy đơn ở %1$s?</string>
+    <string name="cancel_order_text">Các món trong đơn sẽ quay lại danh sách mua.</string>
+    <string name="keep_order">Giữ đơn</string>
+    <string name="order_placed">Đã đặt thử</string>
+    <string name="order_stored">Đã cất vào tủ</string>
+    <string name="order_cancelled">Đã hủy</string>
+    <string name="order_meta">%1$s, ngày %2$s, gồm phí giao %3$s\nNhận %4$s tại %5$s</string>
+    <string name="estimated_date">Hạn ước tính</string>
+    <string name="all_categories">Tất cả nhóm</string>
+    <string name="no_notify_ok">Không có thông báo cũng được, trang Hôm nay sẽ hỏi bạn đã nấu chưa.</string>
+    <string name="recipe_meta">%1$d phút, %2$s, món %3$s</string>
+    <string name="needs_tool">cần %1$s</string>
+    <string name="need_amount">Cần %1$s</string>
+    <string name="enough_soon">Đủ, dùng sớm</string>
+    <string name="enough">Đủ</string>
+    <string name="lacking">Thiếu %1$s</string>
+    <string name="not_in_stock">Chưa có</string>
+    <string name="is_it_enough">Xem còn đủ không</string>
+    <string name="does_not_fit">Món này không hợp khẩu vị hoặc dụng cụ bạn đã khai.</string>
+    <string name="cook_finished">Nấu xong, cập nhật kho</string>
+    <string name="open">Mở</string>
+    <string name="not_deducted">Món đó chưa được trừ kho.</string>
+    <string name="switch_dish">Chưa nấu, đổi món</string>
+    <string name="cook_started">Kho chưa bị trừ. Nấu xong bạn bấm nút bên dưới, hoặc app sẽ hỏi lại sau bữa ăn.</string>
+    <string name="review_before">Xem lại trước khi cất</string>
+    <string name="add_another">Thêm món nữa</string>
+    <string name="three_days_ago">Khoảng 3 ngày trước</string>
+    <string name="cannot_remember">Không nhớ</string>
+    <string name="already_have">Trong tủ đang có %1$s. Món này được ghi thành lần mua riêng.</string>
+    <string name="nothing_to_save">Chưa có món nào để cất.</string>
+    <string name="tap_to_add_qty">Bấm vào từng món để thêm số lượng nếu bạn biết. Để trống vẫn lưu được.</string>
+    <string name="tap_to_edit">Bấm vào món để sửa.</string>
+    <string name="choose_when">Chọn các món này mua khi nào, không nhớ cũng được</string>
+    <string name="scan_receipt">Quét hóa đơn</string>
+    <string name="scan_hint_receipt">Đặt hóa đơn phẳng, đủ sáng, chụp gần để chữ rõ. App lấy tên món và số lượng nếu hóa đơn có ghi.</string>
+    <string name="scan_private_receipt">Ảnh hóa đơn được đọc ngay trên điện thoại, không gửi đi đâu.</string>
+    <string name="scan_private_fridge">Ảnh được gửi tới Gemini của Google để nhận diện. App xóa ảnh vừa chụp khi bạn rời màn hình này.</string>
+    <string name="scan_no_firebase">Bản này chưa nối Firebase nên AI chưa nhận diện được. Bạn có thể nhập tay hoặc xem thử với kết quả mẫu.</string>
+    <string name="error_camera">Không mở được máy ảnh. Bạn chọn ảnh có sẵn hoặc nhập tay nhé.</string>
+    <string name="error_photo">Ảnh này không đọc được. Bạn chụp hoặc chọn ảnh khác nhé.</string>
+    <string name="error_some_photo">Có ảnh không đọc được. Bạn chụp lại nhé.</string>
+    <string name="error_recognise">Chưa nhận diện được. Kiểm tra mạng rồi bấm Nhận diện để thử lại, hoặc nhập tay.</string>
+    <string name="error_receipt">Chưa đọc được hóa đơn. Bạn chụp lại gần và rõ hơn, hoặc nhập tay.</string>
+    <string name="nothing_in_photo">Không thấy món nào rõ trong ảnh. Bạn chụp gần hơn hoặc nhập tay nhé.</string>
+    <string name="nothing_on_receipt">Chưa thấy món ăn nào trên hóa đơn này. Bạn chụp lại rõ hơn hoặc nhập tay nhé.</string>
+    <string name="reading_receipt">Đang đọc hóa đơn</string>
+    <string name="recognising">Đang nhận diện, thường mất vài giây</string>
+    <string name="scan_hint_fridge">Mở cửa tủ và chụp rõ từng ngăn, tối đa %1$d ảnh. App nhận ra tên món, bạn xem lại rồi mới lưu.</string>
+    <string name="take_more">Chụp thêm</string>
+    <string name="location_denied">Bạn chưa cho phép vị trí</string>
+    <string name="cheapest">Rẻ nhất</string>
+    <string name="nearest">Gần nhất</string>
+    <string name="type_item_first">Gõ tên món cần mua trước</string>
+    <string name="add_anyway">Vẫn thêm</string>
+    <string name="never_mind">Thôi</string>
+    <string name="no_prices">Chưa có giá mẫu cho các món này</string>
+    <string name="location_off">Điện thoại đang tắt vị trí</string>
+    <string name="locating">Đang tìm vị trí của bạn</string>
+    <string name="location_failed">Chưa lấy được vị trí</string>
+    <string name="location_far">Bạn đang ở xa các cửa hàng mẫu</string>
+    <string name="location_used">Khoảng cách tính từ vị trí gần đúng của bạn.</string>
+    <string name="save">Lưu</string>
+    <string name="price_note">Cửa hàng, vị trí và giá đều là giá mẫu, đặt ngày %1$s, không phải giá thật của nơi bán nào.</string>
+    <string name="still_have">Trong tủ vẫn còn %1$s</string>
+    <string name="still_have_text">Đang có %1$s. Bạn vẫn muốn mua thêm?</string>
+    <string name="already_listed">%1$s đã có trong danh sách</string>
+    <string name="store_summary">%1$s km, có %2$d/%3$d món</string>
+    <string name="delivers">Giao tận nơi, phí %1$s</string>
+    <string name="pickup_only">Mua tại chỗ</string>
+    <string name="location_default">%1$s, khoảng cách tạm tính từ %2$s.</string>
+    <string name="how_much_to_buy">Mua bao nhiêu %1$s?</string>
+    <string name="bought_item">Đã mua %1$s</string>
+    <string name="remove_item">Bỏ %1$s</string>
+    <string name="removed_item">Đã bỏ %1$s</string>
+    <string name="store_price_note">Tất cả là giá mẫu, tính theo phần bán nguyên nên có thể dư so với lượng cần.</string>
+    <string name="no_price_here">Nơi này chưa có giá mẫu cho món hoặc đơn vị này</string>
+    <string name="unavailable">Không có</string>
+    <string name="packs">%1$d phần, mỗi phần %2$s</string>
+    <string name="no_maps">Máy chưa có ứng dụng bản đồ</string>
+    <string name="error_address">Nhập địa chỉ nhận</string>
+    <string name="slot">%1$s, %2$d đến %3$d giờ</string>
+    <string name="spicy_ok">Ăn được cay</string>
+    <string name="stock_kept">Giữ nguyên kho</string>
+    <string name="today_date">Hôm nay, %1$s</string>
+    <string name="kitchen_empty">Tủ bếp đang trống</string>
+    <string name="nothing_urgent">Chưa có món nào cần gấp</string>
+    <string name="cook_for">Nấu gì cho bữa %1$s</string>
+    <string name="view">Xem</string>
+    <plurals name="days_over">
+        <item quantity="other">Quá %1$d ngày</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <plurals name="soon_since">
+        <item quantity="other">%2$s đã ở trong bếp %1$d ngày rồi, hôm nay nấu nhé?</item>
+    </plurals>
+    <plurals name="soon_more">
+        <item quantity="other">Còn %1$d món khác cũng nên dùng sớm.</item>
+    </plurals>
+    <plurals name="people">
+        <item quantity="other">%1$d người</item>
+    </plurals>
+    <plurals name="dishes_found">
+        <item quantity="other">%1$d món hợp, món dùng đồ sắp hết hạn xếp trước.</item>
+    </plurals>
+    <plurals name="dishes_hidden">
+        <item quantity="other">Đã ẩn %1$d món không hợp khẩu vị hoặc thiếu dụng cụ.</item>
+    </plurals>
+    <plurals name="show_dishes">
+        <item quantity="other">Xem %1$d món</item>
+    </plurals>
+    <plurals name="cooked_edit">
+        <item quantity="other">Sửa số nếu bạn dùng khác công thức cho %1$d người. Xóa trống nếu không dùng món đó.</item>
+    </plurals>
+    <plurals name="lots_title">
+        <item quantity="other">%1$d lần mua, phần cũ dùng trước</item>
+    </plurals>
+    <plurals name="advice_over">
+        <item quantity="other">Đã qua hạn %2$s %1$d ngày.</item>
+    </plurals>
+    <plurals name="lots">
+        <item quantity="other">%1$d lần mua</item>
+    </plurals>
+    <plurals name="add_missing">
+        <item quantity="other">Thêm %1$d món thiếu vào Đi chợ</item>
+    </plurals>
+    <plurals name="added_missing">
+        <item quantity="other">Đã thêm %1$d món vào danh sách mua</item>
+    </plurals>
+    <plurals name="save_items">
+        <item quantity="other">Lưu %1$d món vào tủ</item>
+    </plurals>
+    <plurals name="saved_items">
+        <item quantity="other">Đã cất %1$d món vào tủ</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="other">%1$d ảnh, đang xem ảnh cuối</item>
+    </plurals>
+    <plurals name="store_bought">
+        <item quantity="other">Cất %1$d món đã mua vào tủ</item>
+    </plurals>
+    <plurals name="soon_count">
+        <item quantity="other">%1$d món nên dùng sớm</item>
+    </plurals>
+    <plurals name="check_count">
+        <item quantity="other">%1$d món cần kiểm tra</item>
+    </plurals>
+    <plurals name="low_count">
+        <item quantity="other">%1$d món sắp hết</item>
+    </plurals>
+    <plurals name="buy_count">
+        <item quantity="other">%1$d món cần mua</item>
+    </plurals>
+    <string-array name="units">
+        <item>g</item>
+        <item>ml</item>
+        <item>quả</item>
+        <item>củ</item>
+        <item>miếng</item>
+        <item>cây</item>
+        <item>bó</item>
+        <item>hộp</item>
+        <item>gói</item>
+    </string-array>
+    <string-array name="units_many">
+        <item>g</item>
+        <item>ml</item>
+        <item>quả</item>
+        <item>củ</item>
+        <item>miếng</item>
+        <item>cây</item>
+        <item>bó</item>
+        <item>hộp</item>
+        <item>gói</item>
+    </string-array>
+    <string-array name="categories">
+        <item>Thịt cá</item>
+        <item>Rau củ quả</item>
+        <item>Trứng sữa</item>
+        <item>Đồ khô</item>
+        <item>Khác</item>
+    </string-array>
+    <string-array name="places">
+        <item>Ngăn mát</item>
+        <item>Ngăn đông</item>
+        <item>Tủ khô</item>
+    </string-array>
+    <string-array name="kinds">
+        <item>Món nước</item>
+        <item>Món xào</item>
+        <item>Món kho</item>
+        <item>Chiên, nướng</item>
+        <item>Ăn nhẹ</item>
+    </string-array>
+    <string-array name="cuisines">
+        <item>Việt</item>
+        <item>Hàn</item>
+        <item>Âu</item>
+    </string-array>
+    <string-array name="allergies">
+        <item>Tôm, cua</item>
+        <item>Cá</item>
+        <item>Sữa</item>
+        <item>Trứng</item>
+        <item>Đậu nành</item>
+    </string-array>
+    <string-array name="diets">
+        <item>Không kiêng</item>
+        <item>Chay có trứng sữa</item>
+        <item>Thuần chay</item>
+        <item>Không ăn heo</item>
+    </string-array>
+    <string-array name="tools">
+        <item>Nồi chiên không dầu</item>
+        <item>Lò nướng</item>
+    </string-array>
+    <string-array name="meals">
+        <item>sáng</item>
+        <item>trưa</item>
+        <item>tối</item>
+    </string-array>
+    <string-array name="meal_chips">
+        <item>Bữa sáng</item>
+        <item>Bữa trưa</item>
+        <item>Bữa tối</item>
+    </string-array>
+    <string-array name="levels">
+        <item>Dễ</item>
+        <item>Cầu kỳ hơn</item>
+    </string-array>
+    <string-array name="missing_options">
+        <item>Chỉ dùng đồ có sẵn</item>
+        <item>Thiếu tối đa 1</item>
+        <item>Thiếu cũng được</item>
+    </string-array>
+    <string-array name="bought_options">
+        <item>Hôm nay</item>
+        <item>Hôm qua</item>
+        <item>Chọn ngày</item>
+        <item>Không nhớ</item>
+    </string-array>
+    <string-array name="expiry_options">
+        <item>Hạn in trên bao bì</item>
+        <item>Tôi tự ước chừng</item>
+        <item>Để app ước tính</item>
+    </string-array>
+    <string-array name="opened_options">
+        <item>Hôm nay</item>
+        <item>Chọn ngày</item>
+        <item>Không ghi</item>
+    </string-array>
+    <string-array name="add_ways">
+        <item>Chụp tủ lạnh</item>
+        <item>Quét hóa đơn</item>
+        <item>Nhập tay một món</item>
+    </string-array>
+    <string-array name="pantry_filters">
+        <item>Tất cả</item>
+        <item>Ngăn mát</item>
+        <item>Ngăn đông</item>
+        <item>Tủ khô</item>
+        <item>Cần kiểm tra</item>
+    </string-array>
+    <string name="me_language">Ngôn ngữ</string>
+    <string name="language_vi">Tiếng Việt</string>
+    <string name="language_en">English</string>
+    <string name="storage_line">Thường để được %1$s ở %2$s, theo %3$s.</string>
+    <string name="storage_line_estimate">Thường để được khoảng %1$s ở %2$s. Đây là số nhóm ước chừng, chưa có nguồn riêng cho món này.</string>
+    <string name="source_foodsafety">FoodSafety.gov</string>
+    <string name="source_unl">Đại học Nebraska Lincoln</string>
+    <string name="source_clemson">Đại học Clemson</string>
+    <string name="source_foodkeeper">USDA FoodKeeper</string>
+    <string name="edit_amount">Sửa số lượng %1$s, đang là %2$s</string>
+    <plurals name="days">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
 </resources>

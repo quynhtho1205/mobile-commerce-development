@@ -20,10 +20,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
+import vn.edu.uel.fridgemate.data.AppPrefs;
 import vn.edu.uel.fridgemate.databinding.FragmentMeBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Shelf;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.notify.Notifier;
 import vn.edu.uel.fridgemate.notify.Reminders;
 import vn.edu.uel.fridgemate.notify.UseSoonWorker;
@@ -50,8 +53,8 @@ public class MeFragment extends BaseFragment {
         view.sample.setOnClickListener(v -> confirmSample());
         view.notifyNote.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
-        view.about.setText("Hạn dùng là số ước tính để nhắc, không thay cho hạn trên bao bì. Công thức do nhóm soạn. "
-                + "Cửa hàng, giá và đơn đặt đều là dữ liệu mẫu. Ảnh tủ lạnh chỉ được gửi đi khi bạn bấm Nhận diện.");
+        addLanguages();
+        view.about.setText(Words.get(R.string.about));
         return view.getRoot();
     }
 
@@ -64,22 +67,38 @@ public class MeFragment extends BaseFragment {
     @Override
     protected void render() {
         String email = Account.email(requireContext());
-        view.account.setText(email == null ? "Đang dùng thử trên máy này" : email);
-        view.accountNote.setText(email == null ? "Dữ liệu chưa được sao lưu, gỡ app là mất."
-                : "Kho được lưu theo tài khoản. Khi mất mạng bạn vẫn xem và sửa được, có mạng app tự cập nhật.");
-        view.accountAction.setText(email == null ? "Đăng nhập hoặc tạo tài khoản" : "Đăng xuất");
-        view.taste.setText(CookFragment.describe(kitchen, "Chưa khai gì, app gợi ý mọi món."));
+        view.account.setText(email == null ? Words.get(R.string.guest_account) : email);
+        view.accountNote.setText(email == null ? Words.get(R.string.guest_note)
+                : Words.get(R.string.account_note));
+        view.accountAction.setText(email == null ? Words.get(R.string.sign_in_or_up) : Words.get(R.string.sign_out));
+        view.taste.setText(CookFragment.describe(kitchen, Words.get(R.string.taste_nothing)));
         List<String> liked = new ArrayList<>(), disliked = new ArrayList<>();
         for (Map.Entry<String, Integer> e : kitchen.ratings().entrySet()) {
             if (kitchen.catalog.recipe(e.getKey()) == null) continue;
             (e.getValue() > 0 ? liked : disliked).add(kitchen.catalog.recipe(e.getKey()).name);
         }
-        String rated = (liked.isEmpty() ? "" : "Thích: " + String.join(", ", liked) + ".")
+        String rated = (liked.isEmpty() ? "" : Words.get(R.string.rated_liked, String.join(", ", liked)))
                 + (liked.isEmpty() || disliked.isEmpty() ? "" : "\n")
-                + (disliked.isEmpty() ? "" : "Không hợp: " + String.join(", ", disliked) + ".");
+                + (disliked.isEmpty() ? "" : Words.get(R.string.rated_disliked, String.join(", ", disliked)));
         Ui.show(view.ratedTitle, !rated.isEmpty());
         Ui.text(view.rated, rated);
         renderNotify();
+    }
+
+    private void addLanguages() {
+        String now = AppPrefs.language(requireContext());
+        language(Words.get(R.string.language_vi), AppPrefs.VIETNAMESE, now);
+        language(Words.get(R.string.language_en), AppPrefs.ENGLISH, now);
+    }
+
+    private void language(String label, String code, String now) {
+        Ui.chip(view.language, label, code.equals(now), on -> {
+            if (!on) return;
+            kitchen.setLanguage(code);
+            // Mở lại từ đầu để không còn chữ của ngôn ngữ cũ trong các ô đã được Android nhớ.
+            startActivity(new Intent(requireContext(), MainActivity.class).putExtra(MainActivity.EXTRA_TAB, R.id.tab_me)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        });
     }
 
     private void renderNotify() {
@@ -92,7 +111,7 @@ public class MeFragment extends BaseFragment {
         });
         boolean blocked = Reminders.isEnabled(requireContext()) && !Notifier.allowed(requireContext());
         Ui.text(view.notifyNote, blocked
-                ? "Điện thoại chưa cho phép FridgeMate gửi thông báo. Bấm vào đây để mở cài đặt." : null);
+                ? Words.get(R.string.notify_blocked) : null);
     }
 
     /** @return true khi đã được phép gửi ngay */
@@ -104,39 +123,39 @@ public class MeFragment extends BaseFragment {
 
     private void testSoon() {
         List<Shelf.Group> soon = UseSoonWorker.onlySoon(kitchen.groups());
-        if (soon.isEmpty()) host().message("Chưa có món nào cần dùng sớm để nhắc");
+        if (soon.isEmpty()) host().message(Words.get(R.string.nothing_soon));
         else if (requestNotify()) Notifier.showSoon(requireContext(), soon, Dates.today());
-        else host().message("Cho phép thông báo rồi bấm lại nhé");
+        else host().message(Words.get(R.string.allow_then_retry));
     }
 
     private void testCook() {
-        if (kitchen.pending() == null) host().message("Mở một công thức và bấm Nấu món này trước");
+        if (kitchen.pending() == null) host().message(Words.get(R.string.cook_first));
         else if (requestNotify()) {
             Notifier.showCook(requireContext(), kitchen.catalog.recipe(kitchen.pending().recipeId).name);
-        } else host().message("Cho phép thông báo rồi bấm lại nhé");
+        } else host().message(Words.get(R.string.allow_then_retry));
     }
 
     private void confirmSample() {
-        new MaterialAlertDialogBuilder(requireContext()).setTitle("Thay kho bằng dữ liệu mẫu?")
-                .setMessage("Đồ trong tủ và danh sách mua hiện tại sẽ bị xóa, không lấy lại được.")
-                .setPositiveButton("Thay", (d, i) -> {
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.sample_title))
+                .setMessage(Words.get(R.string.sample_text))
+                .setPositiveButton(Words.get(R.string.replace), (d, i) -> {
                     Reminders.cancelCook(requireContext());
                     kitchen.loadSample();
                     host().openPantry(PantryFragment.ALL);
                 })
-                .setNegativeButton("Hủy", null).show();
+                .setNegativeButton(Words.get(R.string.cancel), null).show();
     }
 
     private void confirmSignOut() {
-        new MaterialAlertDialogBuilder(requireContext()).setTitle("Đăng xuất?")
-                .setMessage("Kho vẫn được giữ trong tài khoản. Nếu đang mất mạng, hãy đợi có mạng để thay đổi mới kịp lưu.")
-                .setPositiveButton("Đăng xuất", (d, i) -> {
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(Words.get(R.string.sign_out_title))
+                .setMessage(Words.get(R.string.sign_out_text))
+                .setPositiveButton(Words.get(R.string.sign_out), (d, i) -> {
                     Reminders.cancelCook(requireContext());
                     kitchen.signedOut();
                     Account.signOut(requireContext());
                     startActivity(new Intent(requireContext(), LoginActivity.class)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                 })
-                .setNegativeButton("Ở lại", null).show();
+                .setNegativeButton(Words.get(R.string.stay), null).show();
     }
 }

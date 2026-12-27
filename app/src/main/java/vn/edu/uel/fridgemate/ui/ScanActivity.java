@@ -23,11 +23,13 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.databinding.ActivityScanBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.ReceiptParser;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.FoodLot;
 import vn.edu.uel.fridgemate.scan.FridgeScanner;
 import vn.edu.uel.fridgemate.scan.Photos;
@@ -66,13 +68,13 @@ public class ScanActivity extends BaseActivity {
         view = ActivityScanBinding.inflate(getLayoutInflater());
         setContentView(view.getRoot());
         receipt = getIntent().getBooleanExtra(EXTRA_RECEIPT, false);
-        view.title.setText(receipt ? "Quét hóa đơn" : "Chụp tủ lạnh");
+        view.title.setText(receipt ? Words.get(R.string.scan_receipt) : Words.get(R.string.today_empty_scan));
         view.hint.setText(receipt
-                ? "Đặt hóa đơn phẳng, đủ sáng, chụp gần để chữ rõ. App lấy tên món và số lượng nếu hóa đơn có ghi."
-                : "Mở cửa tủ và chụp rõ từng ngăn, tối đa " + MAX_PHOTOS + " ảnh. App nhận ra tên món, bạn xem lại rồi mới lưu.");
+                ? Words.get(R.string.scan_hint_receipt)
+                : Words.get(R.string.scan_hint_fridge, MAX_PHOTOS));
         view.privacy.setText(receipt
-                ? "Ảnh hóa đơn được đọc ngay trên điện thoại, không gửi đi đâu."
-                : "Ảnh được gửi tới Gemini của Google để nhận diện. App xóa ảnh vừa chụp khi bạn rời màn hình này.");
+                ? Words.get(R.string.scan_private_receipt)
+                : Words.get(R.string.scan_private_fridge));
         view.camera.setOnClickListener(v -> takePhoto());
         view.gallery.setOnClickListener(v -> gallery.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()));
@@ -85,7 +87,7 @@ public class ScanActivity extends BaseActivity {
             if (saved != null) photos = saved;
         }
         if (!receipt && !Account.firebaseReady(this)) {
-            say("Bản này chưa nối Firebase nên AI chưa nhận diện được. Bạn có thể nhập tay hoặc xem thử với kết quả mẫu.");
+            say(Words.get(R.string.scan_no_firebase));
             Ui.show(view.sample, true);
         }
         showPhotos();
@@ -116,7 +118,7 @@ public class ScanActivity extends BaseActivity {
             camera.launch(waitingPhoto);
         } catch (IOException | ActivityNotFoundException e) {
             waitingPhoto = null;
-            say("Không mở được máy ảnh. Bạn chọn ảnh có sẵn hoặc nhập tay nhé.");
+            say(Words.get(R.string.error_camera));
         }
     }
 
@@ -132,10 +134,10 @@ public class ScanActivity extends BaseActivity {
         Ui.show(view.preview, any);
         Ui.show(view.recognize, any);
         view.recognize.setEnabled(!working && (receipt || Account.firebaseReady(this)));
-        view.camera.setText(any ? "Chụp thêm" : "Chụp ảnh");
+        view.camera.setText(any ? Words.get(R.string.take_more) : Words.get(R.string.scan_camera));
         view.camera.setEnabled(!working && photos.size() < MAX_PHOTOS);
         view.gallery.setEnabled(!working && photos.size() < MAX_PHOTOS);
-        Ui.text(view.photoCount, any ? photos.size() + " ảnh, đang xem ảnh cuối" : null);
+        Ui.text(view.photoCount, any ? Words.count(R.plurals.photo_count, photos.size()) : null);
         if (!any) return;
         Uri last = photos.get(photos.size() - 1);
         background.execute(() -> {
@@ -146,7 +148,7 @@ public class ScanActivity extends BaseActivity {
                 main.post(() -> {
                     photos.remove(last);
                     showPhotos();
-                    say("Ảnh này không đọc được. Bạn chụp hoặc chọn ảnh khác nhé.");
+                    say(Words.get(R.string.error_photo));
                 });
             }
         });
@@ -160,7 +162,7 @@ public class ScanActivity extends BaseActivity {
             try {
                 for (Uri u : uris) images.add(Photos.load(getApplicationContext(), u));
             } catch (IOException e) {
-                main.post(() -> fail("Có ảnh không đọc được. Bạn chụp lại nhé."));
+                main.post(() -> fail(Words.get(R.string.error_some_photo)));
                 return;
             }
             main.post(() -> {
@@ -184,7 +186,7 @@ public class ScanActivity extends BaseActivity {
             @Override
             public void onError(Throwable error) {
                 if (isDestroyed()) return;
-                fail("Chưa nhận diện được. Kiểm tra mạng rồi bấm Nhận diện để thử lại, hoặc nhập tay.");
+                fail(Words.get(R.string.error_recognise));
                 Ui.show(view.sample, true);
             }
         });
@@ -206,7 +208,7 @@ public class ScanActivity extends BaseActivity {
             @Override
             public void onError(Exception error) {
                 if (isDestroyed()) return;
-                fail("Chưa đọc được hóa đơn. Bạn chụp lại gần và rõ hơn, hoặc nhập tay.");
+                fail(Words.get(R.string.error_receipt));
                 Ui.show(view.sample, true);
             }
         });
@@ -220,7 +222,7 @@ public class ScanActivity extends BaseActivity {
     private void finishFridge(List<String> names, boolean sample) {
         Draft draft = new Draft(Draft.Source.FRIDGE);
         for (String n : names) draft.lots.add(kitchen.newLot(n, null));
-        finish(draft, sample, "Không thấy món nào rõ trong ảnh. Bạn chụp gần hơn hoặc nhập tay nhé.");
+        finish(draft, sample, Words.get(R.string.nothing_in_photo));
     }
 
     private void finishReceipt(List<String> lines, boolean sample) {
@@ -230,7 +232,7 @@ public class ScanActivity extends BaseActivity {
             kitchen.shelf.estimate(found);
             draft.lots.add(found);
         }
-        finish(draft, sample, "Chưa thấy món ăn nào trên hóa đơn này. Bạn chụp lại rõ hơn hoặc nhập tay nhé.");
+        finish(draft, sample, Words.get(R.string.nothing_on_receipt));
     }
 
     private void finish(Draft draft, boolean sample, String nothingFound) {
@@ -261,7 +263,7 @@ public class ScanActivity extends BaseActivity {
         view.camera.setEnabled(!on && photos.size() < MAX_PHOTOS);
         view.gallery.setEnabled(!on && photos.size() < MAX_PHOTOS);
         view.manual.setEnabled(!on);
-        if (on) say(receipt ? "Đang đọc hóa đơn" : "Đang nhận diện, thường mất vài giây");
+        if (on) say(receipt ? Words.get(R.string.reading_receipt) : Words.get(R.string.recognising));
     }
 
     private void say(String text) {

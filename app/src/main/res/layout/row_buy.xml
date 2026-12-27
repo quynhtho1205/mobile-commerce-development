@@ -18,28 +18,35 @@
         android:layout_height="36dp"
         android:layout_marginEnd="8dp"
         android:importantForAccessibility="no" />
-    <LinearLayout
+    <vn.edu.uel.fridgemate.ui.AdaptiveRow
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:orientation="vertical">
-        <TextView
-            android:id="@+id/title"
-            style="@style/Body"
-            android:layout_width="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:textStyle="bold" />
-        <TextView
-            android:id="@+id/subtitle"
-            style="@style/Small"
-            android:layout_width="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/title"
+                style="@style/Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/subtitle"
+                style="@style/Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/qty"
+            style="@style/BtnText"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
-    </LinearLayout>
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/qty"
-        style="@style/BtnText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+    </vn.edu.uel.fridgemate.ui.AdaptiveRow>
     <ImageButton
         android:id="@+id/remove"
         android:layout_width="48dp"

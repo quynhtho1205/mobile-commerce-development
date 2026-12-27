@@ -15,9 +15,11 @@ import java.util.List;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.databinding.ActivityStoreBinding;
+import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.PriceBook;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.BuyItem;
 import vn.edu.uel.fridgemate.model.Order;
 import vn.edu.uel.fridgemate.model.Store;
@@ -50,27 +52,36 @@ public class StoreActivity extends BaseActivity {
         }
         view.lines.setAdapter(lines);
         view.name.setText(store.name);
-        view.priceNote.setText("Tất cả là giá mẫu, tính theo phần bán nguyên nên có thể dư so với lượng cần.");
+        view.priceNote.setText(Words.get(R.string.store_price_note));
         Ui.show(view.checkout, store.delivers);
         Ui.show(view.feeRow, store.delivers);
         Ui.show(view.order, store.delivers);
         Ui.show(view.pickup, !store.delivers);
         view.address.setText(prefs().getString(ADDRESS, ""));
         Ui.onText(view.address, s -> Ui.error(view.addressBox, null));
-        String[] slots = slots(LocalTime.now());
-        slot = slots[0];
-        Ui.menu(view.slot, slots, 0, i -> slot = slots[i]);
+        List<String> slots = slots(Dates.today(), LocalTime.now());
+        String[] names = new String[slots.size()];
+        for (int i = 0; i < names.length; i++) names[i] = slotName(slots.get(i));
+        slot = slots.get(0);
+        Ui.menu(view.slot, names, 0, i -> slot = slots.get(i));
         view.directions.setOnClickListener(v -> directions());
         view.order.setOnClickListener(v -> order());
     }
 
-    /** Chỉ đưa ra khung giờ còn kịp trong hôm nay. */
-    static String[] slots(LocalTime now) {
+    /** Các khung giờ còn kịp, ghi dạng "ngày|giờ bắt đầu" để hiển thị được ở mọi ngôn ngữ. */
+    static List<String> slots(long today, LocalTime now) {
         List<String> out = new ArrayList<>();
         int[] starts = {8, 11, 16, 18};
-        for (int h : starts) if (now.getHour() < h - 1) out.add("Hôm nay, " + h + " đến " + (h + 2) + " giờ");
-        for (int h : starts) out.add("Ngày mai, " + h + " đến " + (h + 2) + " giờ");
-        return out.toArray(new String[0]);
+        for (int h : starts) if (now.getHour() < h - 1) out.add(today + "|" + h);
+        for (int h : starts) out.add((today + 1) + "|" + h);
+        return out;
+    }
+
+    static String slotName(String slot) {
+        String[] p = slot.split("\\|");
+        if (p.length != 2) return slot;
+        int hour = Integer.parseInt(p[1]);
+        return Words.get(R.string.slot, Dates.day(Long.parseLong(p[0])), hour, hour + 2);
     }
 
     private SharedPreferences prefs() {
@@ -84,13 +95,13 @@ public class StoreActivity extends BaseActivity {
         for (BuyItem b : kitchen.buys()) if (!b.done) items.add(b);
         quote = new PriceBook(kitchen.catalog).quote(store, items,
                 getIntent().getDoubleExtra(EXTRA_LAT, store.lat), getIntent().getDoubleExtra(EXTRA_LNG, store.lng));
-        view.meta.setText("Cách " + Text.number(Math.round(quote.km * 10) / 10.0) + " km, có "
-                + quote.available + "/" + items.size() + " món trong danh sách");
+        view.meta.setText(Words.get(R.string.store_summary, Text.number(Math.round(quote.km * 10) / 10.0),
+                quote.available, items.size()));
         List<RowItem> rows = new ArrayList<>();
         for (PriceBook.Line l : quote.lines) {
-            RowItem row = RowItem.of(l.item.name).icon(kitchen.catalog.iconFor(l.item.name, 4), l.packs == 0);
-            if (l.packs == 0) row.subtitle("Nơi này chưa có giá mẫu cho món hoặc đơn vị này").tag("Không có", R.color.muted, R.color.line);
-            else row.subtitle(l.packs + " phần, mỗi phần " + Text.amount(l.packQty, l.item.unit)).tag(Text.money(l.price), Shelf.Status.FRESH);
+            RowItem row = RowItem.of(kitchen.catalog.label(l.item.foodId, l.item.name)).icon(kitchen.catalog.iconFor(l.item.name, 4), l.packs == 0);
+            if (l.packs == 0) row.subtitle(Words.get(R.string.no_price_here)).tag(Words.get(R.string.unavailable), R.color.muted, R.color.line);
+            else row.subtitle(Words.get(R.string.packs, l.packs, Text.amount(l.packQty, unitOf(l.item)))).tag(Text.money(l.price), Shelf.Status.FRESH);
             rows.add(row);
         }
         lines.submit(rows);
@@ -101,19 +112,23 @@ public class StoreActivity extends BaseActivity {
         view.order.setEnabled(quote.available > 0);
     }
 
+    private String unitOf(BuyItem item) {
+        return kitchen.catalog.food(item.foodId).unit;
+    }
+
     private void directions() {
         Uri place = Uri.parse("geo:" + store.lat + "," + store.lng + "?q=" + store.lat + "," + store.lng
                 + "(" + Uri.encode(store.name) + ")");
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, place));
         } catch (ActivityNotFoundException e) {
-            message("Máy chưa có ứng dụng bản đồ");
+            message(Words.get(R.string.no_maps));
         }
     }
 
     private void order() {
         String address = String.valueOf(view.address.getText()).trim();
-        Ui.error(view.addressBox, address.isEmpty() ? "Nhập địa chỉ nhận" : null);
+        Ui.error(view.addressBox, address.isEmpty() ? Words.get(R.string.error_address) : null);
         if (address.isEmpty() || quote == null || quote.available == 0) return;
         ordered = true;
         prefs().edit().putString(ADDRESS, address).apply();
@@ -130,7 +145,7 @@ public class StoreActivity extends BaseActivity {
             line.name = l.item.name;
             line.packs = l.packs;
             line.qty = l.packs * l.packQty;
-            line.unit = kitchen.catalog.food(l.item.foodId).unit;
+            line.unit = unitOf(l.item);
             line.price = l.price;
             o.lines.add(line);
             bought.add(l.item);

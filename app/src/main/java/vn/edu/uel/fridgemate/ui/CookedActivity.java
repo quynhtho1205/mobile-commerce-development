@@ -19,6 +19,7 @@ import vn.edu.uel.fridgemate.databinding.ViewLevelsBinding;
 import vn.edu.uel.fridgemate.logic.RecipeEngine;
 import vn.edu.uel.fridgemate.logic.Stock;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 import vn.edu.uel.fridgemate.model.Recipe;
@@ -56,15 +57,15 @@ public class CookedActivity extends BaseActivity {
             if (!isStocked(n.food)) continue;
             RowAmountBinding row = RowAmountBinding.inflate(getLayoutInflater(), view.amounts, true);
             row.getRoot().setId(View.generateViewId());
-            row.box.setHint(n.food.name + " đã dùng");
-            row.box.setSuffixText(n.unit);
+            row.box.setHint(Words.get(R.string.used_hint, n.food.name));
+            row.box.setSuffixText(Text.unit(n.unit, n.qty));
             row.input.setText(Text.number(n.qty));
             row.input.setSaveEnabled(false);
             inputs.put(n, row);
         }
-        view.intro.setText(inputs.isEmpty() ? "Trong tủ không có nguyên liệu nào của món này nên không cần trừ gì."
-                : "Sửa số nếu bạn dùng khác công thức cho " + kitchen.pending().people + " người. Xóa trống nếu không dùng món đó.");
-        view.confirm.setText("Trừ kho");
+        view.intro.setText(inputs.isEmpty() ? Words.get(R.string.cooked_none)
+                : Words.count(R.plurals.cooked_edit, kitchen.pending().people));
+        view.confirm.setText(Words.get(R.string.deduct));
         view.confirm.setOnClickListener(v -> confirm());
         if (getIntent().getBooleanExtra(EXTRA_AUTO, false)) confirm();
     }
@@ -84,7 +85,7 @@ public class CookedActivity extends BaseActivity {
             String typed = String.valueOf(e.getValue().input.getText()).trim();
             Double qty = Text.parse(typed);
             boolean unused = typed.isEmpty() || typed.matches("0+([.,]0*)?");
-            Ui.error(e.getValue().box, qty == null && !unused ? "Nhập một số" : null);
+            Ui.error(e.getValue().box, qty == null && !unused ? Words.get(R.string.error_number) : null);
             if (qty == null && !unused) return;
             if (qty != null) used.add(new Stock.Used(e.getKey().food, qty, e.getKey().unit));
         }
@@ -94,8 +95,8 @@ public class CookedActivity extends BaseActivity {
     }
 
     private void showResult(Stock.Result r) {
-        view.title.setText("Đã cập nhật kho");
-        view.intro.setText(r.messages.isEmpty() ? "Không có món nào bị trừ theo số." : "Kho đã trừ, phần cũ dùng trước:");
+        view.title.setText(Words.get(R.string.cooked_done));
+        view.intro.setText(r.messages.isEmpty() ? Words.get(R.string.cooked_no_change) : Words.get(R.string.cooked_deducted));
         Ui.show(view.amounts, false);
         Ui.show(view.result, true);
         RowAdapter messages = new RowAdapter();
@@ -106,22 +107,22 @@ public class CookedActivity extends BaseActivity {
         for (Food f : r.ask) askLevel(f);
         view.like.setOnClickListener(v -> rate(1));
         view.dislike.setOnClickListener(v -> rate(-1));
-        view.confirm.setText("Xong");
+        view.confirm.setText(Words.get(R.string.finish));
     }
 
     /** Kho ghi "1 bó" mà công thức ghi "200 g" thì không trừ được, hỏi nhanh còn bao nhiêu. */
     private void askLevel(Food f) {
         TextView title = new TextView(this, null, 0, R.style.H2);
-        title.setText(f.name + " còn bao nhiêu?");
+        title.setText(Words.get(R.string.how_much_left, f.name));
         title.setPadding(0, getResources().getDimensionPixelSize(R.dimen.question_gap), 0, 0);
         view.asks.addView(title);
         ViewLevelsBinding levels = ViewLevelsBinding.inflate(getLayoutInflater(), view.asks, true);
         levels.getRoot().setId(View.generateViewId());
-        levels.much.setOnClickListener(v -> answer(f, title, levels, null, "còn nhiều"));
-        levels.little.setOnClickListener(v -> answer(f, title, levels, FoodLot.LOW, "còn ít"));
+        levels.much.setOnClickListener(v -> answer(f, title, levels, null, Words.get(R.string.view_levels_much)));
+        levels.little.setOnClickListener(v -> answer(f, title, levels, FoodLot.LOW, Words.get(R.string.view_levels_little)));
         levels.none.setOnClickListener(v -> {
             kitchen.removeLots(lotsOf(f));
-            answered(f, title, levels, "đã hết");
+            answered(f, title, levels, Words.get(R.string.view_levels_none));
         });
     }
 
@@ -140,14 +141,14 @@ public class CookedActivity extends BaseActivity {
     }
 
     private void answered(Food f, TextView title, ViewLevelsBinding levels, String text) {
-        title.setText(f.name + ": " + text);
+        title.setText(f.name + ": " + Text.lower(text));
         Ui.show(levels.getRoot(), false);
     }
 
     private void rate(int rating) {
         kitchen.rate(recipe.id, rating);
         Ui.show(view.rateBox, false);
-        message(rating > 0 ? "Lần sau món này được ưu tiên" : "Lần sau món này xếp cuối");
+        message(rating > 0 ? Words.get(R.string.rated_up) : Words.get(R.string.rated_down));
     }
 
     private void goHome() {

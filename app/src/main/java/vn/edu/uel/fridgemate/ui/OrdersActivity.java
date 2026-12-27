@@ -16,11 +16,13 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Draft;
 import vn.edu.uel.fridgemate.databinding.ActivityOrdersBinding;
 import vn.edu.uel.fridgemate.databinding.RowOrderBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.FoodLot;
 import vn.edu.uel.fridgemate.model.Order;
 
@@ -57,14 +59,14 @@ public class OrdersActivity extends BaseActivity {
     }
 
     private void cancel(Order o) {
-        new MaterialAlertDialogBuilder(this).setTitle("Hủy đơn ở " + o.storeName + "?")
-                .setMessage("Các món trong đơn sẽ quay lại danh sách mua.")
-                .setPositiveButton("Hủy đơn", (d, i) -> {
+        new MaterialAlertDialogBuilder(this).setTitle(Words.get(R.string.cancel_order_title, o.storeName))
+                .setMessage(Words.get(R.string.cancel_order_text))
+                .setPositiveButton(Words.get(R.string.row_order_cancel), (d, i) -> {
                     o.status = Order.CANCELLED;
                     kitchen.saveOrder(o);
                     for (Order.Line l : o.lines) kitchen.addBuy(l.name, l.qty, l.unit);
                 })
-                .setNegativeButton("Giữ đơn", null).show();
+                .setNegativeButton(Words.get(R.string.keep_order), null).show();
     }
 
     private class OrderAdapter extends RecyclerView.Adapter<OrderHolder> {
@@ -92,15 +94,15 @@ public class OrdersActivity extends BaseActivity {
             Order o = orders.get(position);
             RowOrderBinding v = holder.view;
             boolean open = Order.PLACED.equals(o.status);
-            String state = open ? "Đã đặt thử" : Order.STORED.equals(o.status) ? "Đã cất vào tủ" : "Đã hủy";
+            String state = Words.get(open ? R.string.order_placed
+                    : Order.STORED.equals(o.status) ? R.string.order_stored : R.string.order_cancelled);
             long day = Instant.ofEpochMilli(o.placed).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay();
             v.store.setText(o.storeName);
             v.total.setText(Text.money(o.total()));
-            v.meta.setText(state + " ngày " + Dates.day(day) + ", gồm phí giao " + Text.money(o.fee)
-                    + "\nNhận " + Text.lower(o.slot) + " tại " + o.address);
+            v.meta.setText(Words.get(R.string.order_meta, state, Dates.day(day), Text.money(o.fee), StoreActivity.slotName(o.slot), o.address));
             StringBuilder lines = new StringBuilder();
             for (Order.Line l : o.lines) {
-                lines.append(lines.length() == 0 ? "" : "\n").append(l.name).append(", ").append(Text.amount(l.qty, l.unit));
+                lines.append(lines.length() == 0 ? "" : "\n").append(kitchen.catalog.label(l.foodId, l.name)).append(", ").append(Text.amount(l.qty, l.unit));
             }
             v.lines.setText(lines);
             Ui.show(v.receive, open);

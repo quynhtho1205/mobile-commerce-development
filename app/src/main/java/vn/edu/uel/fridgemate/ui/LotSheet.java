@@ -10,12 +10,14 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Catalog;
 import vn.edu.uel.fridgemate.data.Kitchen;
 import vn.edu.uel.fridgemate.databinding.SheetLotBinding;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.logic.Text;
+import vn.edu.uel.fridgemate.logic.Words;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
 
@@ -39,9 +41,9 @@ final class LotSheet {
         view = SheetLotBinding.inflate(activity.getLayoutInflater());
         dialog = new BottomSheetDialog(activity);
 
-        view.heading.setText(onDelete == null ? "Thêm món" : "Sửa món");
+        view.heading.setText(onDelete == null ? Words.get(R.string.main_add) : Words.get(R.string.sheet_lot_heading));
         view.name.setAdapter(new NameAdapter(activity, kitchen.catalog));
-        view.name.setText(lot.name, false);
+        view.name.setText(kitchen.catalog.label(lot.foodId, lot.name), false);
         view.qty.setText(lot.qty == null ? "" : Text.number(lot.qty));
         Ui.onText(view.name, this::nameChanged);
         Ui.onText(view.qty, s -> {
@@ -72,9 +74,9 @@ final class LotSheet {
 
     private boolean isValid() {
         boolean named = !lot.name.trim().isEmpty();
-        Ui.error(view.nameBox, named ? null : "Nhập tên món");
+        Ui.error(view.nameBox, named ? null : Words.get(R.string.error_name));
         boolean qtyOk = lot.qty != null || String.valueOf(view.qty.getText()).trim().isEmpty();
-        Ui.error(view.qtyBox, qtyOk ? null : "Nhập số lớn hơn 0 hoặc để trống");
+        Ui.error(view.qtyBox, qtyOk ? null : Words.get(R.string.error_qty));
         return named && qtyOk;
     }
 
@@ -90,12 +92,12 @@ final class LotSheet {
 
     private void refresh() {
         view.icon.setImageResource(Ui.icon(activity, kitchen.catalog.iconFor(lot.name, lot.category)));
-        Ui.menu(view.unit, Food.UNITS, Ui.indexOf(Food.UNITS, lot.unit), i -> lot.unit = Food.UNITS[i]);
-        Ui.menu(view.place, Food.PLACES, lot.place, i -> {
+        Ui.menu(view.unit, Words.list(R.array.units), Ui.indexOf(Food.UNITS, lot.unit), i -> lot.unit = Food.UNITS[i]);
+        Ui.menu(view.place, Words.list(R.array.places), lot.place, i -> {
             lot.place = i;
             estimateAgain();
         });
-        Ui.menu(view.category, Food.CATEGORIES, lot.category, i -> {
+        Ui.menu(view.category, Words.list(R.array.categories), lot.category, i -> {
             lot.category = i;
             estimateAgain();
         });
@@ -108,10 +110,10 @@ final class LotSheet {
     }
 
     private void showDates() {
-        view.bought.setText("Ngày mua: " + (lot.bought == null ? "chưa nhớ" : Dates.full(lot.bought)));
-        view.expires.setText("Hạn dùng: " + (lot.expires == null ? "chưa có"
+        view.bought.setText(Words.get(R.string.bought_line, lot.bought == null ? Words.get(R.string.not_remembered) : Dates.full(lot.bought)));
+        view.expires.setText(Words.get(R.string.expires_line, lot.expires == null ? Words.get(R.string.not_set)
                 : Dates.full(lot.expires) + " (" + Shelf.sourceName(lot) + ")"));
-        view.opened.setText("Ngày mở: " + (lot.opened == null ? "không ghi" : Dates.full(lot.opened)));
+        view.opened.setText(Words.get(R.string.opened_line, lot.opened == null ? Words.get(R.string.not_noted) : Dates.full(lot.opened)));
     }
 
     private void choose(String title, String[] items, IntConsumer onPick) {
@@ -119,9 +121,9 @@ final class LotSheet {
     }
 
     private void chooseBought() {
-        choose("Mua khi nào?", new String[]{"Hôm nay", "Hôm qua", "Chọn ngày", "Không nhớ"}, i -> {
+        choose(Words.get(R.string.ask_bought), Words.list(R.array.bought_options), i -> {
             if (i == 2) {
-                Ui.pickDate(activity.getSupportFragmentManager(), "Ngày mua", lot.bought, true, this::setBought);
+                Ui.pickDate(activity.getSupportFragmentManager(), Words.get(R.string.date_bought), lot.bought, true, this::setBought);
             } else setBought(i == 3 ? null : Long.valueOf(Dates.today() - i));
         });
     }
@@ -132,13 +134,13 @@ final class LotSheet {
     }
 
     private void chooseExpiry() {
-        choose("Hạn dùng lấy từ đâu?", new String[]{"Hạn in trên bao bì", "Tôi tự ước chừng", "Để app ước tính"}, i -> {
+        choose(Words.get(R.string.ask_expiry), Words.list(R.array.expiry_options), i -> {
             if (i == 2) {
                 lot.expirySource = FoodLot.ESTIMATED;
                 estimateAgain();
                 return;
             }
-            Ui.pickDate(activity.getSupportFragmentManager(), "Hạn dùng", lot.expires, false, day -> {
+            Ui.pickDate(activity.getSupportFragmentManager(), Words.get(R.string.date_expiry), lot.expires, false, day -> {
                 lot.expires = day;
                 lot.expirySource = i == 0 ? FoodLot.LABEL : FoodLot.TYPED;
                 showDates();
@@ -147,9 +149,9 @@ final class LotSheet {
     }
 
     private void chooseOpened() {
-        choose("Mở bao bì khi nào?", new String[]{"Hôm nay", "Chọn ngày", "Không ghi"}, i -> {
+        choose(Words.get(R.string.ask_opened), Words.list(R.array.opened_options), i -> {
             if (i == 1) {
-                Ui.pickDate(activity.getSupportFragmentManager(), "Ngày mở", lot.opened, true, day -> {
+                Ui.pickDate(activity.getSupportFragmentManager(), Words.get(R.string.date_opened), lot.opened, true, day -> {
                     lot.opened = day;
                     showDates();
                 });

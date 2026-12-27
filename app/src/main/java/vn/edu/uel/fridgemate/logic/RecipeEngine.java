@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Catalog;
 import vn.edu.uel.fridgemate.model.Food;
 import vn.edu.uel.fridgemate.model.FoodLot;
@@ -196,9 +197,10 @@ public final class RecipeEngine {
             if (n.lacking > 0) missing.add(name);
             if (n.have == Have.CHECK) check = true;
         }
-        String start = !soon.isEmpty() ? "Dùng được " + String.join(", ", soon) + " đang cần nấu sớm"
-                : missing.size() == s.needs.size() ? "Hợp bữa và thời gian bạn chọn" : "Dùng đồ có sẵn trong bếp";
-        if (!missing.isEmpty()) return start + ", còn thiếu " + String.join(", ", missing) + ".";
-        return start + (check ? ", có món cần kiểm tra trước." : ".");
+        String start = !soon.isEmpty() ? Words.get(R.string.reason_soon, String.join(", ", soon))
+                : missing.size() == s.needs.size() ? Words.get(R.string.reason_fits)
+                : Words.get(R.string.reason_stock);
+        if (!missing.isEmpty()) return Words.get(R.string.reason_missing, start, String.join(", ", missing));
+        return check ? Words.get(R.string.reason_check, start) : start + ".";
     }
 }

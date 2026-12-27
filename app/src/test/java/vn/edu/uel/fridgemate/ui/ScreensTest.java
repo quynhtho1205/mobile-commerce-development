@@ -7,28 +7,20 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.Manifest;
-import android.app.Activity;
-import android.app.Application;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.location.LocationManager;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
-import androidx.test.core.app.ApplicationProvider;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -38,18 +30,11 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowDialog;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
 
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.data.Draft;
-import vn.edu.uel.fridgemate.data.Kitchen;
-import vn.edu.uel.fridgemate.data.TestKitchen;
 import vn.edu.uel.fridgemate.logic.Dates;
 import vn.edu.uel.fridgemate.logic.Shelf;
 import vn.edu.uel.fridgemate.model.BuyItem;
@@ -64,130 +49,7 @@ import vn.edu.uel.fridgemate.model.Taste;
  * Ảnh chụp mỗi màn hình được lưu ở app/build/screens.
  */
 @RunWith(RobolectricTestRunner.class)
-public class ScreensTest {
-    private final List<ActivityController<?>> opened = new ArrayList<>();
-    private Application app;
-    private Kitchen kitchen;
-
-    @Before
-    public void setUp() {
-        app = ApplicationProvider.getApplicationContext();
-        kitchen = TestKitchen.fresh();
-    }
-
-    @After
-    public void tearDown() {
-        for (ActivityController<?> c : opened) if (!c.get().isDestroyed()) c.pause().stop().destroy();
-    }
-
-    // Công cụ
-
-    private <T extends Activity> T open(Class<T> type, Intent intent) {
-        ActivityController<T> c = Robolectric.buildActivity(type, intent).setup();
-        opened.add(c);
-        settle();
-        return c.get();
-    }
-
-    private <T extends Activity> T open(Class<T> type) {
-        return open(type, new Intent(app, type));
-    }
-
-    private MainActivity tab(int tab) {
-        return open(MainActivity.class, new Intent(app, MainActivity.class).putExtra(MainActivity.EXTRA_TAB, tab));
-    }
-
-    private static void settle() {
-        for (int i = 0; i < 4; i++) TestKitchen.idle();
-    }
-
-    private void readyKitchen() {
-        kitchen.setTaste(new Taste());
-        kitchen.loadSample();
-        settle();
-    }
-
-    private static void click(View v) {
-        assertNotNull(v);
-        assertTrue("Nút đang bị khóa", v.isEnabled());
-        v.performClick();
-        settle();
-    }
-
-    private static void click(Activity a, int id) {
-        click(a.findViewById(id));
-    }
-
-    private static String text(View v) {
-        StringBuilder out = new StringBuilder();
-        if (v.getVisibility() != View.VISIBLE) return "";
-        if (v instanceof TextView) out.append(((TextView) v).getText()).append('\n');
-        if (v instanceof ViewGroup) {
-            for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) out.append(text(((ViewGroup) v).getChildAt(i)));
-        }
-        return out.toString();
-    }
-
-    private static String text(Activity a) {
-        return text(a.getWindow().getDecorView());
-    }
-
-    private static void assertShows(Activity a, String expected) {
-        assertTrue("Thiếu chữ \"" + expected + "\" trong:\n" + text(a), text(a).contains(expected));
-    }
-
-    private static View find(View root, String label) {
-        if (root instanceof TextView && root.getVisibility() == View.VISIBLE
-                && label.contentEquals(((TextView) root).getText())) return root;
-        if (root instanceof ViewGroup) {
-            for (int i = 0; i < ((ViewGroup) root).getChildCount(); i++) {
-                View v = find(((ViewGroup) root).getChildAt(i), label);
-                if (v != null) return v;
-            }
-        }
-        return null;
-    }
-
-    private static AlertDialog dialog() {
-        settle();
-        return (AlertDialog) ShadowDialog.getLatestDialog();
-    }
-
-    private Intent next() {
-        return Shadows.shadowOf(app).getNextStartedActivity();
-    }
-
-    private void assertNext(Class<?> type) {
-        Intent i = next();
-        assertNotNull("Không mở " + type.getSimpleName(), i);
-        assertEquals(type.getName(), i.getComponent().getClassName());
-    }
-
-    private static void shoot(View root, String name) {
-        settle();
-        Bitmap b = Bitmap.createBitmap(root.getWidth(), root.getHeight(), Bitmap.Config.ARGB_8888);
-        root.draw(new Canvas(b));
-        File dir = new File("build/screens");
-        dir.mkdirs();
-        try (FileOutputStream out = new FileOutputStream(new File(dir, name + ".png"))) {
-            b.compress(Bitmap.CompressFormat.PNG, 100, out);
-        } catch (IOException e) {
-            throw new AssertionError(e);
-        }
-    }
-
-    private static void shoot(Activity a, String name) {
-        shoot(a.getWindow().getDecorView(), name);
-        View scroll = a.findViewById(R.id.scroll);
-        if (scroll != null) shootWhole((ViewGroup) scroll, name + "-full");
-    }
-
-    /** Vẽ cả phần phải cuộn mới thấy. */
-    private static void shootWhole(ViewGroup scroll, String name) {
-        View all = scroll.getChildAt(0);
-        shoot(all, name);
-    }
-
+public class ScreensTest extends ScreenTestBase {
     // Lần đầu mở app
 
     @Test
@@ -547,8 +409,10 @@ public class ScreensTest {
 
     @Test
     public void deliverySlotsSkipThePast() {
-        assertTrue(StoreActivity.slots(LocalTime.of(6, 0))[0].startsWith("Hôm nay, 8"));
-        assertTrue(StoreActivity.slots(LocalTime.of(17, 30))[0].startsWith("Ngày mai, 8"));
+        assertEquals("100|8", StoreActivity.slots(100, LocalTime.of(6, 0)).get(0));
+        assertEquals("101|8", StoreActivity.slots(100, LocalTime.of(17, 30)).get(0));
+        assertEquals("11/4, 8 đến 10 giờ", StoreActivity.slotName("100|8"));
+        assertEquals("Đơn cũ giữ nguyên chữ", "Hôm nay, 8 đến 10 giờ", StoreActivity.slotName("Hôm nay, 8 đến 10 giờ"));
     }
 
     // Của tôi

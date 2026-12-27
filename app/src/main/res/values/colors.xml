@@ -1,6 +1,7 @@
 <resources>
     <color name="mist">#EDF3F1</color>
-    <color name="white">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_leaf">#FFFFFF</color>
     <color name="ink">#16241F</color>
     <color name="muted">#54645D</color>
     <color name="line">#D3DEDA</color>

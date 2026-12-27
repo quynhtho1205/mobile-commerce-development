@@ -19,6 +19,7 @@ import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import vn.edu.uel.fridgemate.R;
 import vn.edu.uel.fridgemate.data.Account;
 import vn.edu.uel.fridgemate.databinding.ActivityLoginBinding;
+import vn.edu.uel.fridgemate.logic.Words;
 
 /** Đăng nhập, tạo tài khoản, hoặc dùng thử trên máy. */
 public class LoginActivity extends BaseActivity {
@@ -33,7 +34,7 @@ public class LoginActivity extends BaseActivity {
         view.signIn.setEnabled(ready);
         view.register.setEnabled(ready);
         view.forgot.setEnabled(ready);
-        if (!ready) say("Bản này chưa nối Firebase nên chưa đăng nhập được. Bạn vẫn dùng thử được đầy đủ trên máy.");
+        if (!ready) say(Words.get(R.string.login_no_firebase));
         view.signIn.setOnClickListener(v -> submit(false));
         view.register.setOnClickListener(v -> submit(true));
         view.forgot.setOnClickListener(v -> resetPassword());
@@ -51,14 +52,14 @@ public class LoginActivity extends BaseActivity {
     private String email() {
         String email = String.valueOf(view.email.getText()).trim();
         boolean ok = Patterns.EMAIL_ADDRESS.matcher(email).matches();
-        Ui.error(view.emailBox, ok ? null : "Nhập email đúng dạng ten@vidu.com");
+        Ui.error(view.emailBox, ok ? null : Words.get(R.string.error_email));
         return ok ? email : null;
     }
 
     private void submit(boolean register) {
         String email = email(), password = String.valueOf(view.password.getText());
         boolean longEnough = password.length() >= 6;
-        Ui.error(view.passwordBox, longEnough ? null : "Mật khẩu cần ít nhất 6 ký tự");
+        Ui.error(view.passwordBox, longEnough ? null : Words.get(R.string.error_password));
         if (email == null || !longEnough) return;
         busy(true);
         FirebaseAuth auth = FirebaseAuth.getInstance();
@@ -82,20 +83,20 @@ public class LoginActivity extends BaseActivity {
         busy(true);
         FirebaseAuth.getInstance().sendPasswordResetEmail(email).addOnCompleteListener(this, t -> {
             busy(false);
-            say(t.isSuccessful() ? "Nếu email này có tài khoản, thư đặt lại mật khẩu đã được gửi."
+            say(t.isSuccessful() ? Words.get(R.string.reset_sent)
                     : explain(t.getException()));
         });
     }
 
     static String explain(Exception e) {
-        if (e instanceof FirebaseNetworkException) return "Không có mạng. Kiểm tra kết nối rồi thử lại, hoặc dùng thử trên máy.";
-        if (e instanceof FirebaseTooManyRequestsException) return "Bạn thử quá nhiều lần. Đợi vài phút rồi thử lại.";
-        if (e instanceof FirebaseAuthWeakPasswordException) return "Mật khẩu quá dễ đoán, chọn mật khẩu dài hơn.";
-        if (e instanceof FirebaseAuthUserCollisionException) return "Email này đã có tài khoản. Bấm Đăng nhập.";
+        if (e instanceof FirebaseNetworkException) return Words.get(R.string.error_offline);
+        if (e instanceof FirebaseTooManyRequestsException) return Words.get(R.string.error_too_many);
+        if (e instanceof FirebaseAuthWeakPasswordException) return Words.get(R.string.error_weak);
+        if (e instanceof FirebaseAuthUserCollisionException) return Words.get(R.string.error_exists);
         if (e instanceof FirebaseAuthInvalidUserException || e instanceof FirebaseAuthInvalidCredentialsException) {
-            return "Email hoặc mật khẩu chưa đúng.";
+            return Words.get(R.string.error_wrong);
         }
-        return "Chưa thực hiện được. Thử lại sau ít phút.";
+        return Words.get(R.string.error_generic);
     }
 
     private void enter() {

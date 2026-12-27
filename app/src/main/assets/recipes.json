@@ -31,6 +31,12 @@
    "Cắt gà miếng vừa ăn, ướp nước mắm và tiêu 10 phút.",
    "Xào gà chín hẳn, cho cà rốt vào trước.",
    "Thêm bông cải, đảo thêm 3 phút rồi nêm lại."
+  ],
+  "nameEn": "Chicken and broccoli stir-fry",
+  "stepsEn": [
+   "Cut the chicken into bite-size pieces and marinate in fish sauce and pepper for 10 minutes.",
+   "Stir-fry until cooked through, adding the carrot first.",
+   "Add the broccoli, stir for 3 more minutes and season."
   ]
  },
  {
@@ -60,6 +66,12 @@
    "Luộc gà chín hẳn, vớt ra xé nhỏ.",
    "Nấu gạo với nước luộc gà đến khi nhừ.",
    "Cho gà vào, nêm vừa ăn."
+  ],
+  "nameEn": "Chicken rice porridge",
+  "stepsEn": [
+   "Boil the chicken until cooked through, then shred it.",
+   "Simmer the rice in the chicken stock until soft.",
+   "Return the chicken and season to taste."
   ]
  },
  {
@@ -94,6 +106,12 @@
    "Xào thịt với kimchi 3 phút.",
    "Thêm nước, nấu sôi 10 phút.",
    "Cho đậu hũ vào, nấu thêm 3 phút."
+  ],
+  "nameEn": "Kimchi tofu soup",
+  "stepsEn": [
+   "Fry the pork with the kimchi for 3 minutes.",
+   "Add water and boil for 10 minutes.",
+   "Add the tofu and cook for 3 more minutes."
   ]
  },
  {
@@ -123,6 +141,12 @@
    "Xào cà chua cho mềm.",
    "Đánh trứng, đổ vào chảo.",
    "Đảo nhẹ đến khi trứng chín."
+  ],
+  "nameEn": "Tomato omelette",
+  "stepsEn": [
+   "Fry the tomatoes until soft.",
+   "Beat the eggs and pour them into the pan.",
+   "Stir gently until the eggs are set."
   ]
  },
  {
@@ -152,6 +176,12 @@
    "Nhặt và rửa rau.",
    "Phi thơm tỏi.",
    "Xào lửa lớn 2 đến 3 phút, nêm vừa ăn."
+  ],
+  "nameEn": "Water spinach with garlic",
+  "stepsEn": [
+   "Pick over and wash the greens.",
+   "Fry the garlic until fragrant.",
+   "Stir-fry on high heat for 2 to 3 minutes and season."
   ]
  },
  {
@@ -181,6 +211,12 @@
    "Phi thơm hành.",
    "Cho tôm vào đảo đến khi chín.",
    "Thêm nước mắm, đường, rim đến khi sánh."
+  ],
+  "nameEn": "Shrimp in caramelised fish sauce",
+  "stepsEn": [
+   "Fry the onion until fragrant.",
+   "Add the shrimp and stir until cooked.",
+   "Add fish sauce and sugar and simmer until sticky."
   ]
  },
  {
@@ -215,6 +251,12 @@
    "Dùng cơm nguội, hoặc nấu cơm trước.",
    "Xào cà rốt cắt hạt lựu.",
    "Cho cơm và trứng vào, đảo tơi."
+  ],
+  "nameEn": "Egg and carrot fried rice",
+  "stepsEn": [
+   "Use leftover rice, or cook the rice first.",
+   "Fry the diced carrot.",
+   "Add the rice and eggs and toss until loose."
   ]
  },
  {
@@ -244,6 +286,12 @@
    "Chiên vàng đậu hũ.",
    "Nấu cà chua thành sốt.",
    "Cho đậu vào rim 5 phút."
+  ],
+  "nameEn": "Tofu in tomato sauce",
+  "stepsEn": [
+   "Fry the tofu until golden.",
+   "Cook the tomatoes down into a sauce.",
+   "Add the tofu and simmer for 5 minutes."
   ]
  },
  {
@@ -273,6 +321,12 @@
    "Ướp thịt với nước mắm và đường.",
    "Xào săn thịt, thêm nước.",
    "Cho trứng luộc vào, kho nhỏ lửa đến khi thịt mềm."
+  ],
+  "nameEn": "Braised pork with eggs",
+  "stepsEn": [
+   "Marinate the pork in fish sauce and sugar.",
+   "Sear the pork, then add water.",
+   "Add boiled eggs and simmer gently until the pork is tender."
   ]
  },
  {
@@ -306,6 +360,11 @@
   "steps": [
    "Nấu yến mạch với sữa 3 phút.",
    "Cắt chuối cho lên trên."
+  ],
+  "nameEn": "Banana milk oatmeal",
+  "stepsEn": [
+   "Cook the oats in milk for 3 minutes.",
+   "Slice the banana on top."
   ]
  },
  {
@@ -330,6 +389,12 @@
    "Ướp gà với muối, tiêu, tỏi 10 phút.",
    "Chiên không dầu, lật mặt giữa chừng.",
    "Cắt chỗ dày nhất để kiểm tra gà đã chín hẳn."
+  ],
+  "nameEn": "Air-fried chicken",
+  "stepsEn": [
+   "Marinate the chicken in salt, pepper and garlic for 10 minutes.",
+   "Air-fry, turning halfway.",
+   "Cut the thickest part to check that it is cooked through."
   ]
  },
  {
@@ -359,6 +424,12 @@
    "Ướp gà với nước mắm, gừng, ớt.",
    "Xào săn gà.",
    "Thêm nước, kho nhỏ lửa đến khi chín mềm."
+  ],
+  "nameEn": "Spicy ginger braised chicken",
+  "stepsEn": [
+   "Marinate the chicken in fish sauce, ginger and chilli.",
+   "Sear the chicken.",
+   "Add water and simmer gently until tender."
   ]
  },
  {
@@ -388,6 +459,12 @@
    "Giã sơ tôm, xào thơm.",
    "Thêm nước, nấu sôi.",
    "Cho rau vào, sôi lại là tắt bếp."
+  ],
+  "nameEn": "Water spinach and shrimp soup",
+  "stepsEn": [
+   "Lightly crush the shrimp and fry until fragrant.",
+   "Add water and bring to the boil.",
+   "Add the greens and turn off the heat once it boils again."
   ]
  },
  {
@@ -417,6 +494,12 @@
    "Thấm khô cá, rắc muối tiêu.",
    "Áp chảo mặt da trước, lật mặt đến khi chín.",
    "Luộc bông cải ăn kèm."
+  ],
+  "nameEn": "Pan-seared salmon with broccoli",
+  "stepsEn": [
+   "Pat the salmon dry and season with salt and pepper.",
+   "Sear skin side down, then turn until cooked.",
+   "Boil the broccoli to serve alongside."
   ]
  },
  {
@@ -446,6 +529,12 @@
    "Cắt cà rốt, xếp dưới cá.",
    "Nướng đến khi cá chín đều.",
    "Nêm lại rồi dọn ra."
+  ],
+  "nameEn": "Baked salmon with carrots",
+  "stepsEn": [
+   "Slice the carrots and lay them under the salmon.",
+   "Bake until the salmon is cooked evenly.",
+   "Season and serve."
   ]
  },
  {
@@ -475,6 +564,12 @@
    "Xào cà chua cho ra màu.",
    "Thêm nước, nấu sôi.",
    "Rót trứng đã đánh vào, khuấy nhẹ."
+  ],
+  "nameEn": "Egg and tomato soup",
+  "stepsEn": [
+   "Fry the tomatoes until they colour the oil.",
+   "Add water and bring to the boil.",
+   "Pour in the beaten eggs, stirring gently."
   ]
  },
  {
@@ -509,6 +604,12 @@
    "Thái mỏng thịt, ướp nước mắm.",
    "Xào thịt chín, để riêng.",
    "Xào cà rốt và hành, trộn thịt vào."
+  ],
+  "nameEn": "Pork and carrot stir-fry",
+  "stepsEn": [
+   "Slice the pork thinly and marinate in fish sauce.",
+   "Stir-fry the pork until cooked and set aside.",
+   "Fry the carrot and onion, then mix in the pork."
   ]
  },
  {
@@ -543,6 +644,12 @@
    "Dùng cơm nguội, hoặc nấu cơm trước.",
    "Xào kimchi cho thơm.",
    "Cho cơm vào đảo đều, thêm trứng chiên."
+  ],
+  "nameEn": "Kimchi fried rice",
+  "stepsEn": [
+   "Use leftover rice, or cook the rice first.",
+   "Fry the kimchi until fragrant.",
+   "Add the rice, toss well and top with a fried egg."
   ]
  },
  {
@@ -572,6 +679,12 @@
    "Áp chảo đậu hũ.",
    "Xào kimchi 3 phút.",
    "Trộn đều, rắc mè nếu có."
+  ],
+  "nameEn": "Stir-fried tofu and kimchi",
+  "stepsEn": [
+   "Pan-fry the tofu.",
+   "Fry the kimchi for 3 minutes.",
+   "Mix together and sprinkle with sesame if you have it."
   ]
  },
  {
@@ -600,6 +713,11 @@
   "steps": [
    "Nấu yến mạch với nước 5 phút.",
    "Đánh trứng vào, khuấy đến khi chín."
+  ],
+  "nameEn": "Savoury egg oatmeal",
+  "stepsEn": [
+   "Cook the oats in water for 5 minutes.",
+   "Stir in the beaten egg until cooked."
   ]
  },
  {
@@ -629,6 +747,12 @@
    "Xào tôm chín, để riêng.",
    "Xào bông cải với tỏi.",
    "Trộn tôm vào, nêm lại."
+  ],
+  "nameEn": "Shrimp and broccoli stir-fry",
+  "stepsEn": [
+   "Stir-fry the shrimp until cooked and set aside.",
+   "Fry the broccoli with garlic.",
+   "Mix in the shrimp and season."
   ]
  },
  {
@@ -657,6 +781,11 @@
   "steps": [
    "Cắt chuối.",
    "Xay cùng sữa đến khi mịn."
+  ],
+  "nameEn": "Banana smoothie",
+  "stepsEn": [
+   "Slice the banana.",
+   "Blend with the milk until smooth."
   ]
  },
  {
@@ -686,6 +815,12 @@
    "Thái mỏng bò, ướp tiêu và tỏi.",
    "Xào bò lửa lớn vừa chín tới, để riêng.",
    "Xào hành tây, trộn bò vào."
+  ],
+  "nameEn": "Beef and onion stir-fry",
+  "stepsEn": [
+   "Slice the beef thinly and marinate in pepper and garlic.",
+   "Stir-fry on high heat until just cooked and set aside.",
+   "Fry the onion, then mix in the beef."
   ]
  },
  {
@@ -720,6 +855,12 @@
    "Cắt khoai que, chiên vàng.",
    "Xào bò lửa lớn, để riêng.",
    "Xào ớt chuông, cho khoai và bò vào đảo đều."
+  ],
+  "nameEn": "Beef with potatoes and bell pepper",
+  "stepsEn": [
+   "Cut the potatoes into sticks and fry until golden.",
+   "Stir-fry the beef on high heat and set aside.",
+   "Fry the bell pepper, then toss in the potatoes and beef."
   ]
  },
  {
@@ -754,6 +895,12 @@
    "Hầm thịt với nước 15 phút.",
    "Cho khoai và cà rốt vào.",
    "Nấu đến khi mềm, nêm vừa ăn."
+  ],
+  "nameEn": "Potato and carrot soup",
+  "stepsEn": [
+   "Simmer the pork in water for 15 minutes.",
+   "Add the potatoes and carrot.",
+   "Cook until soft and season to taste."
   ]
  },
  {
@@ -783,6 +930,12 @@
    "Xào sơ thịt bằm.",
    "Thêm nước, nấu sôi 5 phút.",
    "Cho cải vào, sôi lại là tắt bếp."
+  ],
+  "nameEn": "Choy sum soup with minced pork",
+  "stepsEn": [
+   "Briefly fry the minced pork.",
+   "Add water and boil for 5 minutes.",
+   "Add the greens and turn off the heat once it boils again."
   ]
  },
  {
@@ -812,6 +965,12 @@
    "Chiên vàng đậu hũ.",
    "Cho nấm vào đảo với nước tương.",
    "Rim nhỏ lửa 10 phút."
+  ],
+  "nameEn": "Braised mushrooms and tofu",
+  "stepsEn": [
+   "Fry the tofu until golden.",
+   "Add the mushrooms and toss with soy sauce.",
+   "Simmer gently for 10 minutes."
   ]
  },
  {
@@ -841,6 +1000,12 @@
    "Thái sợi bắp cải.",
    "Xào cà chua cho ra nước.",
    "Cho bắp cải vào, đảo đến khi vừa mềm."
+  ],
+  "nameEn": "Cabbage and tomato stir-fry",
+  "stepsEn": [
+   "Shred the cabbage.",
+   "Fry the tomatoes until juicy.",
+   "Add the cabbage and stir until just tender."
   ]
  },
  {
@@ -875,6 +1040,12 @@
    "Nấu sôi nước, cho rau vào trần.",
    "Cho mì vào nấu 3 phút.",
    "Đập trứng vào, đậy nắp đến khi chín."
+  ],
+  "nameEn": "Egg noodle soup with greens",
+  "stepsEn": [
+   "Boil the water and blanch the greens.",
+   "Add the noodles and cook for 3 minutes.",
+   "Crack in the egg and cover until cooked."
   ]
  },
  {
@@ -909,6 +1080,12 @@
    "Luộc trứng chín, cắt múi.",
    "Rửa và cắt rau.",
    "Trộn với dầu, chanh và chút muối."
+  ],
+  "nameEn": "Cucumber and egg salad",
+  "stepsEn": [
+   "Hard-boil the eggs and cut into wedges.",
+   "Wash and cut the vegetables.",
+   "Toss with oil, lime and a little salt."
   ]
  },
  {
@@ -943,6 +1120,12 @@
    "Chiên trứng.",
    "Nướng bánh cho giòn.",
    "Kẹp trứng và phô mai vào bánh."
+  ],
+  "nameEn": "Egg and cheese sandwich",
+  "stepsEn": [
+   "Fry the egg.",
+   "Toast the bread until crisp.",
+   "Fill the bread with the egg and cheese."
   ]
  },
  {
@@ -976,6 +1159,11 @@
   "steps": [
    "Cắt nhỏ trái cây.",
    "Trộn với sữa chua, ăn lạnh."
+  ],
+  "nameEn": "Fruit yogurt",
+  "stepsEn": [
+   "Cut the fruit into small pieces.",
+   "Mix with the yogurt and serve cold."
   ]
  },
  {
@@ -1010,6 +1198,12 @@
    "Trần bún, để ráo.",
    "Xào bò lửa lớn với tỏi.",
    "Bày bún, dưa leo, bò, chan nước mắm pha."
+  ],
+  "nameEn": "Beef noodle salad",
+  "stepsEn": [
+   "Blanch the noodles and drain.",
+   "Stir-fry the beef on high heat with garlic.",
+   "Arrange the noodles, cucumber and beef and pour over the dipping sauce."
   ]
  }
 ]

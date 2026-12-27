@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<vn.edu.uel.fridgemate.ui.AdaptiveRow
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -35,4 +35,4 @@
         android:paddingStart="4dp"
         android:paddingEnd="4dp"
         android:text="@string/view_levels_none" />
-</LinearLayout>
+</vn.edu.uel.fridgemate.ui.AdaptiveRow>
