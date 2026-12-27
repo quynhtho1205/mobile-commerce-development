@@ -19,15 +19,32 @@ Các phần trên được thử với giao diện ver1, khi máy ảo còn đ�
 
 Với project Firebase thật, đã thử trên máy ảo: tạo tài khoản, chuyển dữ liệu dùng thử lên tài khoản, lưu lên Firestore, sửa khi mất mạng rồi tự gửi lên khi có mạng lại, tắt hẳn app rồi mở lại vẫn còn đăng nhập.
 
+## Kết quả nhận diện ảnh
+
+Thử ngày 27/12/2026 trên máy ảo với ảnh trong `docs/anh-thu`, mỗi ảnh tủ lạnh và hóa đơn một lần. Đúng hay sai do người thử nhìn ảnh rồi so, nên đây là số tham khảo, chưa phải phép đo độ chính xác.
+
+| Ảnh tủ lạnh | App ghi ra | Thấy đúng | Ghi chú |
+|---|---|---|---|
+| Hộp nhựa | 16 | 12 | Bắp cải thành cải thảo, 3 món chưa chắc |
+| Sốt và sữa | 13 | 13 | Sót rau và đồ trong ngăn kéo |
+| Hai cánh | 8 | 4 | Dứa nằm ngoài tủ, 3 món chưa chắc |
+| Đầy đồ | 11 | 7 | Trứng không có trong ảnh, 3 món chưa chắc |
+| Ảnh tối | 2 | 1 | Sót nhiều, 1 món chưa chắc |
+| Cộng | 50 | 37 | |
+
+Bốn ảnh mất 6 tới 7 giây, một ảnh mất 13 giây. Ba ảnh từng món (trứng, ớt chuông, táo) đều đúng.
+
+Hai hóa đơn: Big C ra đủ 7 món tươi, Co.opmart ra đúng 1 món. Bộ đọc hóa đơn đã được sửa dựa trên chính hai tờ này, nên hóa đơn của siêu thị khác có thể kém hơn. Táo tính theo quả nên số ký trên hóa đơn không được dùng.
+
 ## Chưa test được
 
 Cả 99 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng xuất rồi đăng nhập lại, mở cùng tài khoản trên máy thứ hai và đổi mật khẩu với project Firebase thật.
-3. Gemini nhận diện ảnh tủ lạnh thật và độ chính xác. Mới biết yêu cầu đi tới được máy chủ Google và lỗi khóa sai được xử lý.
+3. Gemini với ảnh tự chụp tại nhà và tên món tiếng Anh. Mới thử với 5 ảnh sưu tầm ở phần trên.
 4. Máy ảnh thật của OPPO.
-5. ML Kit đọc hóa đơn giấy thật. Mới thử với một ảnh hóa đơn tự tạo, chữ rõ. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.
+5. ML Kit đọc hóa đơn giấy chụp trực tiếp bằng OPPO. Mới thử với ảnh của hai hóa đơn thật. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.
 6. Thông báo tới đúng giờ, nhất là khi ColorOS tiết kiệm pin. Mới thử bằng nút gửi thông báo thử.
 7. Lấy vị trí thật từ điện thoại.
 8. TalkBack bằng tay và cỡ chữ lớn trên máy thật. Cỡ chữ mới thử trên máy ảo, nhãn đọc mới có test tự động soát.
