@@ -73,6 +73,7 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 9. **Dữ liệu lưu bằng tên tiếng Việt, chỉ dịch lúc hiển thị.** Đổi ngôn ngữ không phải sửa dữ liệu, và món mua khi dùng tiếng Anh vẫn gộp đúng với món cũ. Tên người dùng tự đặt thì giữ nguyên.
 10. **Đổi ngôn ngữ trong app thay vì theo máy.** Mặc định tiếng Việt kể cả khi điện thoại để tiếng Anh, và đổi được ngay lúc thuyết trình.
 11. **Nút trình diễn nằm ở trang riêng, mở từ tab Của tôi.** Không phải chờ tới giờ nhắc khi thuyết trình.
+12. **Mật khẩu mới phải mạnh.** Ít nhất 8 ký tự, có chữ hoa, chữ thường và ký tự đặc biệt. App chỉ kiểm tra lúc tạo tài khoản, nên tài khoản cũ vẫn đăng nhập được.
 
 ## 7. Nguồn dữ liệu
 
@@ -83,4 +84,4 @@ Firestore lưu tại `users/{uid}/{bảng}/{id}`, SQLite dùng cùng tên bảng
 
 ## 8. Kiểm thử
 
-94 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).
+95 test tự động chạy bằng JUnit và Robolectric, gồm quy tắc tính toán, lưu trữ, chuyển tài khoản, thông báo và từng màn hình. Có một nhóm test mở mọi màn hình ở hai ngôn ngữ, sáng và tối, cỡ chữ tới 200%, để bắt chữ chưa dịch, chữ bị cắt, nút quá nhỏ và nút thiếu nhãn đọc. Phần chưa thử được ghi trong [danh sách chưa làm và chưa test](chua-lam-va-chua-test.md).

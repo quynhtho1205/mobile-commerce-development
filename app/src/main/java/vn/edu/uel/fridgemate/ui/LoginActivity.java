@@ -58,9 +58,15 @@ public class LoginActivity extends BaseActivity {
 
     private void submit(boolean register) {
         String email = email(), password = String.valueOf(view.password.getText());
-        boolean longEnough = password.length() >= 6;
-        Ui.error(view.passwordBox, longEnough ? null : Words.get(R.string.error_password));
-        if (email == null || !longEnough) return;
+        // Chỉ đòi mật khẩu mạnh lúc tạo tài khoản, để tài khoản cũ vẫn đăng nhập được.
+        boolean ok = register ? isStrong(password) : !password.isEmpty();
+        Ui.error(view.passwordBox, ok ? null
+                : Words.get(register ? R.string.error_password : R.string.error_no_password));
+        if (email == null || !ok) {
+            // Không có trang đăng ký riêng nên người mới dễ bấm nút khi hai ô còn trống.
+            say(register ? Words.get(R.string.register_hint) : null);
+            return;
+        }
         busy(true);
         FirebaseAuth auth = FirebaseAuth.getInstance();
         Task<AuthResult> task = register ? auth.createUserWithEmailAndPassword(email, password)
@@ -75,6 +81,17 @@ public class LoginActivity extends BaseActivity {
             kitchen.signedIn(Account.uid(this));
             enter();
         });
+    }
+
+    /** Ít nhất 8 ký tự, có chữ hoa, chữ thường và ký tự đặc biệt. */
+    static boolean isStrong(String password) {
+        boolean upper = false, lower = false, special = false;
+        for (char c : password.toCharArray()) {
+            upper |= Character.isUpperCase(c);
+            lower |= Character.isLowerCase(c);
+            special |= !Character.isLetterOrDigit(c) && !Character.isWhitespace(c);
+        }
+        return password.length() >= 8 && upper && lower && special;
     }
 
     private void resetPassword() {

@@ -1,5 +1,6 @@
 package vn.edu.uel.fridgemate.ui;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.google.firebase.FirebaseNetworkException;
@@ -21,5 +22,11 @@ public class LoginErrorTest {
         assertTrue(LoginActivity.explain(new FirebaseAuthInvalidCredentialsException("X", "x")).contains("chưa đúng"));
         assertTrue(LoginActivity.explain(new FirebaseAuthUserCollisionException("X", "x")).contains("đã có tài khoản"));
         assertTrue(LoginActivity.explain(null).startsWith("Mình chưa làm được"));
+    }
+
+    @Test
+    public void newPasswordsMustBeStrong() {
+        for (String good : new String[]{"Abcdef1!", "Bepnha@Tui", "Mậtkhẩu#"}) assertTrue(good, LoginActivity.isStrong(good));
+        for (String bad : new String[]{"", "Abc1!", "abcdef1!", "ABCDEF1!", "Abcdefg1", "Abc defg"}) assertFalse(bad, LoginActivity.isStrong(bad));
     }
 }

@@ -19,7 +19,7 @@ Các phần trên được thử với giao diện ver1, khi máy ảo còn đ�
 
 ## Chưa test được
 
-Cả 94 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 95 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
 2. Đăng nhập, tạo tài khoản, đồng bộ Firestore với project Firebase thật. Phần chuyển dữ liệu mới thử với tài khoản giả lập. `firestore.rules` đã qua 4 test trên bộ giả lập nhưng chưa chạy trên project thật.

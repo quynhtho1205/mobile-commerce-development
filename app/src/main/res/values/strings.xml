@@ -191,7 +191,7 @@
     <string name="undo">Hoàn tác</string>
     <string name="login_no_firebase">Bản này chưa nối Firebase nên bạn chưa đăng nhập được. Bạn vẫn dùng thử đầy đủ trên máy nhé.</string>
     <string name="error_email">Bạn nhập email đúng dạng ten@vidu.com nhé</string>
-    <string name="error_password">Mật khẩu cần ít nhất 6 ký tự</string>
+    <string name="error_password">Mật khẩu cần ít nhất 8 ký tự, có chữ hoa, chữ thường và ký tự đặc biệt như ! hoặc @</string>
     <string name="reset_sent">Nếu email này có tài khoản, bạn sẽ nhận được thư đặt lại mật khẩu.</string>
     <string name="error_offline">Máy đang không có mạng. Bạn kiểm tra kết nối rồi thử lại, hoặc dùng thử trên máy nhé.</string>
     <string name="error_too_many">Bạn thử nhiều lần quá rồi. Bạn đợi vài phút rồi thử lại nhé.</string>
@@ -567,4 +567,7 @@
     <string name="item_dishes">Nấu gì với %1$s</string>
     <string name="already_have_some">Trong tủ đã có món này. Mình sẽ lưu phần mới thành lần mua riêng.</string>
     <string name="filters_more">Thêm lựa chọn khác</string>
+    <string name="register_hint">Bạn điền email và mật khẩu ở hai ô trên rồi bấm lại Tạo tài khoản mới nhé.</string>
+    <string name="error_no_password">Bạn nhập mật khẩu nhé</string>
+    <string name="password_rule">Mật khẩu mới cần ít nhất 8 ký tự, có chữ hoa, chữ thường và ký tự đặc biệt như ! hoặc @</string>
 </resources>

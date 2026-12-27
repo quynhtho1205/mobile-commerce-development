@@ -191,7 +191,7 @@
     <string name="undo">Undo</string>
     <string name="login_no_firebase">This build is not connected to Firebase, so sign-in is off. You can still try everything on this phone.</string>
     <string name="error_email">Enter an email like name@example.com</string>
-    <string name="error_password">The password needs at least 6 characters</string>
+    <string name="error_password">The password needs at least 8 characters, with an upper-case letter, a lower-case letter and a special character such as ! or @</string>
     <string name="reset_sent">If this email has an account, you will receive a reset link.</string>
     <string name="error_offline">There is no connection. Check it and try again, or use the app without an account.</string>
     <string name="error_too_many">That was too many attempts. Wait a few minutes and try again.</string>
@@ -591,4 +591,7 @@
     <string name="item_dishes">What to cook with %1$s</string>
     <string name="already_have_some">You already have this. I will save the new food as a separate purchase.</string>
     <string name="filters_more">More options</string>
+    <string name="register_hint">Fill in your email and a password in the two boxes above, then tap Create an account again.</string>
+    <string name="error_no_password">Enter your password</string>
+    <string name="password_rule">A new password needs at least 8 characters, with an upper-case letter, a lower-case letter and a special character such as ! or @</string>
 </resources>

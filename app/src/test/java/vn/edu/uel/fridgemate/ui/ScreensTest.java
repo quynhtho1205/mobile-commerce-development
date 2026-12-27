@@ -69,6 +69,10 @@ public class ScreensTest extends ScreenTestBase {
         assertFalse(login.findViewById(R.id.sign_in).isEnabled());
         assertShows(login, "chưa nối Firebase");
         shoot(login, "01-login");
+        login.findViewById(R.id.register).callOnClick();
+        settle();
+        assertShows(login, "Bạn điền email và mật khẩu ở hai ô trên");
+        shoot(login, "01-login-empty");
         click(login, R.id.guest);
         assertTrue(Account.isGuest(app));
         assertNext(MainActivity.class);
