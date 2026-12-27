@@ -40,6 +40,7 @@
         <activity android:name=".ui.CookedActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.StoreActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.OrdersActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.PasswordActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.DemoActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.NoticesActivity" android:screenOrientation="portrait" />
 

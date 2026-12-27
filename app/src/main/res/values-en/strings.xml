@@ -594,4 +594,13 @@
     <string name="register_hint">Fill in your email and a password in the two boxes above, then tap Create an account again.</string>
     <string name="error_no_password">Enter your password</string>
     <string name="password_rule">A new password needs at least 8 characters, with an upper-case letter, a lower-case letter and a special character such as ! or @</string>
+    <string name="password_title">Change password</string>
+    <string name="password_row">Change it if someone else may know your password.</string>
+    <string name="password_current">Current password</string>
+    <string name="password_new">New password</string>
+    <string name="password_again">New password again</string>
+    <string name="password_changed">Your password has been changed</string>
+    <string name="error_password_current">The current password is not correct</string>
+    <string name="error_password_same">The new password must be different from the current one</string>
+    <string name="error_password_again">The two passwords do not match</string>
 </resources>

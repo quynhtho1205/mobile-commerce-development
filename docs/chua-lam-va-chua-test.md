@@ -17,12 +17,14 @@ Ngày 27/12/2026, bản debug được cài và bấm thử trên máy ảo OPPO
 
 Các phần trên được thử với giao diện ver1, khi máy ảo còn đặt sai mật độ màn hình (320). Máy ảo nay để 480, cho màn hình rộng 360dp đúng như thiết kế. Số 480 suy ra từ thông số máy, cần đọc lại trên OPPO thật. Giao diện ver2 đã được bấm thử từng màn hình trên máy ảo ở mật độ này: tiếng Việt, tiếng Anh, nền tối, cỡ chữ 1.3 và 2.0, tủ trống, không bị văng. Các lỗi tìm thấy ở lượt đó đã sửa và qua test tự động.
 
+Với project Firebase thật, đã thử trên máy ảo: tạo tài khoản, chuyển dữ liệu dùng thử lên tài khoản, lưu lên Firestore, sửa khi mất mạng rồi tự gửi lên khi có mạng lại, tắt hẳn app rồi mở lại vẫn còn đăng nhập.
+
 ## Chưa test được
 
-Cả 95 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
+Cả 96 test tự động đều qua, nhưng chúng chạy trên máy tính, không phải trên điện thoại. Cần thử tay các phần sau trên OPPO:
 
 1. App chạy trên máy OPPO thật. Mới thử trên máy ảo như phần trên.
-2. Đăng nhập, tạo tài khoản, đồng bộ Firestore với project Firebase thật. Phần chuyển dữ liệu mới thử với tài khoản giả lập. `firestore.rules` đã qua 4 test trên bộ giả lập nhưng chưa chạy trên project thật.
+2. Đăng xuất rồi đăng nhập lại, mở cùng tài khoản trên máy thứ hai và đổi mật khẩu với project Firebase thật.
 3. Gemini nhận diện ảnh tủ lạnh thật và độ chính xác. Mới biết yêu cầu đi tới được máy chủ Google và lỗi khóa sai được xử lý.
 4. Máy ảnh thật của OPPO.
 5. ML Kit đọc hóa đơn giấy thật. Mới thử với một ảnh hóa đơn tự tạo, chữ rõ. Hóa đơn in mờ hoặc viết tắt lạ có thể sót món.

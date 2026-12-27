@@ -109,6 +109,7 @@ public class LooksTest extends ScreenTestBase {
         for (int i = 0; i < tabs.length; i++) check(tab(tabs[i]), names[i]);
         check(open(NoticesActivity.class), "20-notices");
         check(open(DemoActivity.class), "21-demo");
+        check(open(PasswordActivity.class), "22-password");
         kitchen.setPending(null);
         settle();
         check(tab(R.id.tab_today), "06-today-suggestion");

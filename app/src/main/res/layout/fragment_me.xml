@@ -48,6 +48,9 @@
             android:layout_width="match_parent"
             android:layout_height="12dp" />
         <include
+            android:id="@+id/password"
+            layout="@layout/row_setting" />
+        <include
             android:id="@+id/taste"
             layout="@layout/row_setting" />
         <include

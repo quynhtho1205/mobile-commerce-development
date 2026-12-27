@@ -79,6 +79,21 @@ public class ScreensTest extends ScreenTestBase {
     }
 
     @Test
+    public void changingPasswordChecksTheFieldsFirst() {
+        PasswordActivity page = open(PasswordActivity.class);
+        TextView current = page.findViewById(R.id.current), changed = page.findViewById(R.id.changed), again = page.findViewById(R.id.again);
+        click(page, R.id.save);
+        assertShows(page, "Bạn nhập mật khẩu nhé");
+        current.setText("Abcdef1!");
+        changed.setText("Abcdef1!");
+        again.setText("Abcdef2!");
+        click(page, R.id.save);
+        assertShows(page, "Mật khẩu mới phải khác mật khẩu hiện tại");
+        assertShows(page, "Hai lần nhập chưa giống nhau");
+        assertFalse(page.isFinishing());
+    }
+
+    @Test
     public void newKitchenGoesThroughTasteThenScan() {
         MainActivity main = tab(R.id.tab_today);
         assertNext(TasteActivity.class);

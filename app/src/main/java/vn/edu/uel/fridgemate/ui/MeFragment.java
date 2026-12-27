@@ -56,6 +56,8 @@ public class MeFragment extends BaseFragment {
         });
         view.notifyNote.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
+        setting(view.password, R.string.password_title, () -> startActivity(new Intent(requireContext(), PasswordActivity.class)));
+        view.password.value.setText(Words.get(R.string.password_row));
         setting(view.taste, R.string.taste_title, () -> startActivity(new Intent(requireContext(), TasteActivity.class)));
         view.rated.title.setText(Words.get(R.string.me_rated_title));
         Ui.show(view.rated.arrow, false);
@@ -87,6 +89,7 @@ public class MeFragment extends BaseFragment {
         view.accountNote.setText(email == null ? Words.get(R.string.guest_note)
                 : Words.get(R.string.account_note));
         view.accountAction.setText(email == null ? Words.get(R.string.sign_in_or_up) : Words.get(R.string.sign_out));
+        Ui.show(view.password.getRoot(), email != null);
         view.taste.value.setText(CookFragment.describe(kitchen, Words.get(R.string.taste_nothing)));
         List<String> liked = new ArrayList<>(), disliked = new ArrayList<>();
         for (Map.Entry<String, Integer> e : kitchen.ratings().entrySet()) {

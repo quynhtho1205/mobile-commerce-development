@@ -570,4 +570,13 @@
     <string name="register_hint">Bạn điền email và mật khẩu ở hai ô trên rồi bấm lại Tạo tài khoản mới nhé.</string>
     <string name="error_no_password">Bạn nhập mật khẩu nhé</string>
     <string name="password_rule">Mật khẩu mới cần ít nhất 8 ký tự, có chữ hoa, chữ thường và ký tự đặc biệt như ! hoặc @</string>
+    <string name="password_title">Đổi mật khẩu</string>
+    <string name="password_row">Bạn nên đổi nếu nghi có người khác biết mật khẩu.</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới</string>
+    <string name="password_again">Nhập lại mật khẩu mới</string>
+    <string name="password_changed">Mình đã đổi mật khẩu rồi nhé</string>
+    <string name="error_password_current">Mật khẩu hiện tại chưa đúng</string>
+    <string name="error_password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
+    <string name="error_password_again">Hai lần nhập chưa giống nhau</string>
 </resources>

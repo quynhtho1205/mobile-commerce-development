@@ -3,7 +3,9 @@ package vn.edu.uel.fridgemate.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -40,6 +42,13 @@ public final class Account {
     public static void signOut(Context context) {
         if (firebaseReady(context)) FirebaseAuth.getInstance().signOut();
         setGuest(context, false);
+    }
+
+    /** Xác nhận mật khẩu hiện tại rồi mới đổi, để người cầm nhờ máy không đổi được. */
+    public static Task<Void> changePassword(String current, String changed) {
+        FirebaseUser u = FirebaseAuth.getInstance().getCurrentUser();
+        return u.reauthenticate(EmailAuthProvider.getCredential(u.getEmail(), current))
+                .onSuccessTask(done -> u.updatePassword(changed));
     }
 
     private static SharedPreferences prefs(Context context) {
